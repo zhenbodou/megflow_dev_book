@@ -1,0 +1,7 @@
+{
+  "python": "Python 3.13.11",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cc": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+  "mdbook": "mdbook v0.5.4"
+}

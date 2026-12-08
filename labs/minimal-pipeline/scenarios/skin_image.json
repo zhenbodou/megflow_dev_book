@@ -1,0 +1,16 @@
+{
+  "_teaching_simulation": true,
+  "name": "skin_image",
+  "mode": "image",
+  "width": 1280,
+  "height": 720,
+  "fps": 1,
+  "frames": [
+    {"frame_id": 0, "pts": 0.0, "objects": [
+      {"category": "body", "rect": [100, 100, 300, 500], "score": 0.92, "track_id": 0,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.91, "coords": [0,0,1,1]}]}},
+      {"category": "vehicle", "rect": [400, 200, 800, 500], "score": 0.95, "track_id": 0,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.99, "coords": [0,0,1,1]}]}}
+    ]}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "_teaching_simulation": true,
+  "_source": "Simplified from megflow-building-std/configs/v3.0.0/bw10/video/fire_without_human.json; not a runtime config.",
+  "alarms": [
+    {
+      "event_type": {"ai-paas": "FLAME_WITHOUT_HUMAN", "legacy": "flame_without_human"},
+      "target_type": {"ai-paas": "FIRE", "legacy": "flame"},
+      "filters": [
+        {"process_name": "itemresult_filter", "params": {"expression": "category == 'body' || category == 'fire'"}}
+      ],
+      "output_type": "item"
+    }
+  ],
+  "alarm_type": "general_alarm",
+  "fps": 2,
+  "preprocess": [
+    {"process_type": "preprocess", "process_name": "set_frame_id"},
+    {"process_type": "preprocess", "process_name": "set_event_and_target"},
+    {"process_type": "preprocess", "process_name": "set_finished_track_ids"}
+  ],
+  "filters": [
+    {"process_name": "rect_size_filter", "params": {}},
+    {"process_name": "roi_filter", "params": {}},
+    {"process_name": "threshold_filter", "params": {"threshold_type": "model", "default_threshold": {"FLAME_WITHOUT_HUMAN__fire": 0.86}}},
+    {"process_name": "static_fp_box_filter", "params": {"category": "fire", "var_th": 12, "duration_frame": 24, "min_len": 8}},
+    {"process_name": "[megflow-mclz]flame_wo_human_filter", "params": {"human_category": "body"}},
+    {"process_name": "window_duration_filter", "params": {"with_track": false}},
+    {"process_name": "cooldown_filter", "params": {"with_track": false}}
+  ]
+}

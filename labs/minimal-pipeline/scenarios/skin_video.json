@@ -1,0 +1,50 @@
+{
+  "_teaching_simulation": true,
+  "name": "skin_video",
+  "mode": "video",
+  "width": 1280,
+  "height": 720,
+  "fps": 2,
+  "frames": [
+    {"frame_id": 0, "pts": 0.0, "objects": [
+      {"category": "body", "rect": [100, 100, 300, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.40, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 1, "pts": 0.5, "objects": [
+      {"category": "body", "rect": [102, 100, 302, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.91, "coords": [0,0,1,1]}, {"classname": "skin.uncovered", "score": 0.72, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 2, "pts": 1.0, "objects": [
+      {"category": "body", "rect": [104, 100, 304, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.90, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 3, "pts": 1.5, "objects": [
+      {"category": "body", "rect": [106, 100, 306, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.90, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 4, "pts": 2.0, "objects": [
+      {"category": "body", "rect": [108, 100, 308, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.90, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 5, "pts": 2.5, "objects": [
+      {"category": "body", "rect": [110, 100, 310, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.90, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 6, "pts": 3.0, "objects": [
+      {"category": "body", "rect": [112, 100, 312, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.90, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 7, "pts": 3.5, "objects": [
+      {"category": "body", "rect": [114, 100, 314, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.40, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 8, "pts": 4.0, "objects": [
+      {"category": "vehicle", "rect": [400, 200, 800, 500], "score": 0.95, "track_id": 2,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.99, "coords": [0,0,1,1]}]}}
+    ]},
+    {"frame_id": 9, "pts": 4.5, "objects": [
+      {"category": "body", "rect": [118, 100, 318, 500], "score": 0.92, "track_id": 1,
+       "metas": {"multi_crop_part_result": [{"classname": "skin.uncovered", "score": 0.93, "coords": [0,0,1,1]}]}}
+    ]}
+  ]
+}

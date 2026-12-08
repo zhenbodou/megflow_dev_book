@@ -1,0 +1,40 @@
+    async fn exec(&mut self) -> Result<()> {
+        if let Ok(envelope) = self.inp.recv().await {
+            if !self.skip(&envelope).await {
+                let mut output_images = HashMap::new();
+                let frame = envelope.get_ref();
+                {
+                    let frame = frame.read().await;
+
+                    debug!(
+                        "running encoder for frame {:?}, metas keys {:?}",
+                        frame.frame_id,
+                        frame.metas.keys().collect::<Vec<&String>>()
+                    );
+
+                    let has_alarm = {
+                        let mut alarm_found = false;
+                        for item in frame.items.values() {
+                            if item.has_alarm() {
+                                alarm_found = true;
+                                break;
+                            }
+                        }
+                        (alarm_found || frame.has_alarm()) && !self.is_image
+                    };
+                    if has_alarm {
+                        for target in &self.params.targets {
+                            let images = target.extract(&self.params, &frame);
+                            // 这里不会卡住，因为 encoder 目前不是并行节点，不会和别人争抢读写锁
+                            let mut worker = self.encoder.worker.lock().await;
+                            for (uri, image) in images {
+                                debug!("frame_id({}) encode image({uri})", frame.frame_id);
+                                let image = image.as_ref();
+                                if let Some(encoded_image) = worker.encode(image.as_mpp_ref()).await
+                                {
+                                    output_images.insert(
+                                        uri,
+                                        Image {
+                                            nbytes: encoded_image.len(),
+                                            stride: encoded_image.len(),
+                                            blob: encoded_image.into(),

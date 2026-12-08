@@ -1,0 +1,325 @@
+{
+  "scope": "book and CPU teaching experiments, not framework/device integration",
+  "group": "all",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "records": [
+    {
+      "label": "full-chain behavior",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/full-chain",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.969,
+      "stdout": "",
+      "stderr": "test_absence_and_revision_reset (test_chain.Tests) ... ok\ntest_actual_video_and_faults (test_chain.Tests) ... ok\ntest_alarm_boundaries (test_chain.Tests) ... ok\ntest_iou (test_chain.Tests) ... ok\ntest_nonfinite (test_chain.Tests) ... ok\ntest_restore_nms_and_threshold (test_chain.Tests) ... ok\ntest_rgb_nchw (test_chain.Tests) ... ok\ntest_service_validation (test_chain.Tests) ... ok\ntest_stride_padding (test_chain.Tests) ... ok\ntest_tracker_streams (test_chain.Tests) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.894s\n\nOK\n"
+    },
+    {
+      "label": "extensions behavior",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/extensions",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.08,
+      "stdout": "",
+      "stderr": "test_backends (test_extensions.Tests) ... ok\ntest_batch_identity (test_extensions.Tests) ... ok\ntest_revision (test_extensions.Tests) ... ok\ntest_rule (test_extensions.Tests) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.011s\n\nOK\n"
+    },
+    {
+      "label": "HTTP request integration",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_http.py"
+      ],
+      "exit": 0,
+      "seconds": 0.128,
+      "stdout": "HTTP integration: valid identity/box, five input rejections, unknown route passed\n",
+      "stderr": ""
+    },
+    {
+      "label": "incremental lesson code",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_walkthrough.py"
+      ],
+      "exit": 0,
+      "seconds": 0.536,
+      "stdout": "actual lesson snippet behavior passed: 4\nactual lesson snippet behavior passed: 5\nactual lesson snippet behavior passed: 6\nactual lesson snippet behavior passed: 7\nactual lesson snippet behavior passed: 8\nactual lesson snippet behavior passed: 9\nactual lesson snippet behavior passed: 10\nactual lesson snippet behavior passed: 11\n",
+      "stderr": ""
+    },
+    {
+      "label": "reference checkpoints",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_checkpoints.py"
+      ],
+      "exit": 0,
+      "seconds": 0.45,
+      "stdout": "complete baseline behavior passed; run boundary tests separately\nall seven checkpoint files compile; frame and complete behavior verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "inherited executable labs",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_labs.py"
+      ],
+      "exit": 0,
+      "seconds": 0.954,
+      "stdout": "[\n  {\n    \"label\": \"framework Rust compile-boundary tests\",\n    \"command\": \"/usr/bin/python3 -m unittest discover -s labs/framework-rust -q\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 2 tests in 0.156s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"expert temporal-state tests\",\n    \"command\": \"/usr/bin/python3 -m unittest discover -s labs/expert-state-machine -q\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 12 tests in 0.001s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"diagnosis-range regression tests\",\n    \"command\": \"/usr/bin/python3 -m unittest discover -s labs/diagnosis-range -q\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 4 tests in 0.012s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"source-study evidence tests\",\n    \"command\": \"/usr/bin/python3 -m unittest discover -s scripts -p test_source_study.py -q\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 4 tests in 0.001s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"foundation Python tests\",\n    \"command\": \"/usr/bin/python3 -m unittest -q test_threshold.py\",\n    \"cwd\": \"labs/foundations\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 3 tests in 0.000s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"review regression/negative cases\",\n    \"command\": \"/usr/bin/python3 -m unittest discover -s scripts -p test_review_tools.py -q\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 12 tests in 0.040s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"foundation Rust tests compile\",\n    \"command\": \"/home/douzhenbo/.cargo/bin/rustc --edition=2021 --test /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/foundations/threshold.rs -o /tmp/megflow-book-rust-er44afbo/tests\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": []\n  },\n  {\n    \"label\": \"foundation Rust tests\",\n    \"command\": \"/tmp/megflow-book-rust-er44afbo/tests\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [\n      \"running 3 tests\",\n      \"test tests::empty ... ok\",\n      \"test tests::strict_boundary ... ok\",\n      \"test tests::nonfinite ... ok\",\n      \"\",\n      \"test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\"\n    ],\n    \"stderr_tail\": []\n  },\n  {\n    \"label\": \"custom filter pure-rule Rust tests compile\",\n    \"command\": \"/home/douzhenbo/.cargo/bin/rustc --edition=2021 --test /data/algorithm_warehouse/megflow-framework-from-scratch-book/examples/custom_filter/multicrop_consistency_logic.rs -o /tmp/megflow-book-rust-4z7mj3qy/tests\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": []\n  },\n  {\n    \"label\": \"custom filter pure-rule Rust tests\",\n    \"command\": \"/tmp/megflow-book-rust-4z7mj3qy/tests\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [\n      \"test tests::maximum_is_preserved ... ok\",\n      \"test tests::more_than_available_is_rejected ... ok\",\n      \"test tests::nonfinite_scores_are_ignored ... ok\",\n      \"test tests::two_pass ... ok\",\n      \"test tests::one_is_rejected ... ok\",\n      \"test tests::zero_count_is_rejected ... ok\",\n      \"\",\n      \"test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\"\n    ],\n    \"stderr_tail\": []\n  },\n  {\n    \"label\": \"minimal-pipeline unit tests\",\n    \"command\": \"/usr/bin/python3 -m unittest -q test_sim.py\",\n    \"cwd\": \"labs/minimal-pipeline\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 8 tests in 0.005s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"performance view tests\",\n    \"command\": \"/usr/bin/python3 -m unittest -q test_nchw_view.py\",\n    \"cwd\": \"labs/performance\",\n    \"exit\": 0,\n    \"stdout_tail\": [],\n    \"stderr_tail\": [\n      \"----------------------------------------------------------------------\",\n      \"Ran 6 tests in 0.000s\",\n      \"\",\n      \"OK\"\n    ]\n  },\n  {\n    \"label\": \"model audit (active warehouse)\",\n    \"command\": \"/usr/bin/python3 /data/algorithm_warehouse/megflow-framework-from-scratch-book/examples/model_audit/audit_model.py /data/algorithm_warehouse/megflow-building-std/models/bw10/hvc_det\",\n    \"cwd\": \".\",\n    \"exit\": 0,\n    \"stdout_tail\": [\n      \"    }\",\n      \"  ],\",\n      \"  \\\"limits\\\": [\",\n      \"    \\\"does not inspect binary tensor metadata\\\",\",\n      \"    \\\"does not verify Filler registry, anchors semantics, NMS, preprocessing or device compatibility\\\"\",\n      \"  ]\",\n      \"}\",\n      \"STATIC AUDIT OK (runtime/model semantics unverified)\"\n    ],\n    \"stderr_tail\": []\n  }\n]\nLab summary: 13 executed checks passed, 0 skipped, 0 failed\n",
+      "stderr": ""
+    },
+    {
+      "label": "Rust graph compile",
+      "command": [
+        "rustc",
+        "--edition=2021",
+        "--test",
+        "labs/runtime-rust/runtime.rs",
+        "-o",
+        "/tmp/framework-course-a817zm0h/runtime-tests"
+      ],
+      "exit": 0,
+      "seconds": 0.26,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "Rust graph behavior",
+      "command": [
+        "/tmp/framework-course-a817zm0h/runtime-tests"
+      ],
+      "exit": 0,
+      "seconds": 0.004,
+      "stdout": "\nrunning 6 tests\ntest tests::backpressure ... ok\ntest tests::zero_rejected ... ok\ntest tests::invalid_registry ... ok\ntest tests::empty_closes ... ok\ntest tests::overflow_propagates ... ok\ntest tests::order_and_identity ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": ""
+    },
+    {
+      "label": "ABI compile Rust",
+      "command": [
+        "rustc",
+        "--edition=2021",
+        "--crate-type",
+        "cdylib",
+        "labs/c-abi/sdk.rs",
+        "-o",
+        "/tmp/framework-course-a817zm0h/liblesson.so"
+      ],
+      "exit": 0,
+      "seconds": 0.182,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ABI compile C",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "labs/c-abi/client.c",
+        "-L/tmp/framework-course-a817zm0h",
+        "-llesson",
+        "-Wl,-rpath,/tmp/framework-course-a817zm0h",
+        "-o",
+        "/tmp/framework-course-a817zm0h/client"
+      ],
+      "exit": 0,
+      "seconds": 0.044,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ABI callback lifecycle",
+      "command": [
+        "/tmp/framework-course-a817zm0h/client"
+      ],
+      "exit": 0,
+      "seconds": 0.002,
+      "stdout": "copied input; callback drained; count=1; closed send rejected\n",
+      "stderr": ""
+    },
+    {
+      "label": "ABI compile Rust_sequence",
+      "command": [
+        "rustc",
+        "--edition=2021",
+        "--crate-type",
+        "cdylib",
+        "labs/c-abi/sdk_sequence.rs",
+        "-o",
+        "/tmp/framework-course-a817zm0h/liblesson.so"
+      ],
+      "exit": 0,
+      "seconds": 0.19,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ABI compile C_sequence",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "labs/c-abi/client_sequence.c",
+        "-L/tmp/framework-course-a817zm0h",
+        "-llesson",
+        "-Wl,-rpath,/tmp/framework-course-a817zm0h",
+        "-o",
+        "/tmp/framework-course-a817zm0h/client_sequence"
+      ],
+      "exit": 0,
+      "seconds": 0.043,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ABI callback lifecycle_sequence",
+      "command": [
+        "/tmp/framework-course-a817zm0h/client_sequence"
+      ],
+      "exit": 0,
+      "seconds": 0.002,
+      "stdout": "copied input; callback drained; count=1; closed send rejected\n",
+      "stderr": ""
+    },
+    {
+      "label": "real MegFlow node lab",
+      "command": [
+        "bash",
+        "labs/megflow-node/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 30.022,
+      "stdout": "copying MegFlow source (excluding .git/target) to /tmp/megflow-node-lab.UTzMdA\n== START (expected failure) ==\n\nrunning 2 tests\ntest test_default_tag_is_zero ... FAILED\ntest test_probe_preserves_metadata_and_applies_tag ... FAILED\n\nfailures:\n\nfailures:\n    test_default_tag_is_zero\n    test_probe_preserves_metadata_and_applies_tag\n\ntest result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\nexit=101\n== SOLUTION (expected pass) ==\n\nrunning 2 tests\ntest test_default_tag_is_zero ... ok\ntest test_probe_preserves_metadata_and_applies_tag ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\nexit=0\nLAB OK: start failed, solution passed\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling proc-macro2 v1.0.106\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling cfg-if v1.0.4\n   Compiling libc v0.2.186\n   Compiling serde_core v1.0.228\n   Compiling once_cell v1.21.4\n   Compiling serde v1.0.228\n   Compiling memchr v2.8.1\n   Compiling itoa v1.0.18\n   Compiling autocfg v1.5.1\n   Compiling smallvec v1.15.1\n   Compiling log v0.4.32\n   Compiling pin-project-lite v0.2.17\n   Compiling futures-core v0.3.32\n   Compiling scopeguard v1.2.0\n   Compiling version_check v0.9.5\n   Compiling bytes v1.11.1\n   Compiling parking_lot_core v0.9.12\n   Compiling syn v1.0.109\n   Compiling crunchy v0.2.4\n   Compiling typenum v1.20.1\n   Compiling ucd-trie v0.1.7\n   Compiling tiny-keccak v2.0.2\n   Compiling zmij v1.0.21\n   Compiling rand_core v0.10.1\n   Compiling lock_api v0.4.14\n   Compiling getrandom v0.4.2\n   Compiling typeid v1.0.3\n   Compiling tracing-core v0.1.36\n   Compiling serde_json v1.0.150\n   Compiling regex-syntax v0.8.11\n   Compiling httparse v1.10.1\n   Compiling tower-service v0.3.3\n   Compiling cpufeatures v0.2.17\n   Compiling foldhash v0.2.0\n   Compiling cfg_aliases v0.2.1\n   Compiling ryu v1.0.23\n   Compiling same-file v1.0.6\n   Compiling erased-serde v0.4.10\n   Compiling hashbrown v0.12.3\n   Compiling tower-layer v0.3.3\n   Compiling hashbrown v0.14.5\n   Compiling nix v0.31.3\n   Compiling generic-array v0.14.7\n   Compiling hashbrown v0.16.1\n   Compiling futures-channel v0.3.32\n   Compiling num-traits v0.2.19\n   Compiling indexmap v1.9.3\n   Compiling unicase v2.9.0\n   Compiling walkdir v2.5.0\n   Compiling futures-task v0.3.32\n   Compiling object v0.37.3\n   Compiling parking_lot_core v0.8.6\n   Compiling pest v2.8.6\n   Compiling aho-corasick v1.1.4\n   Compiling httpdate v1.0.3\n   Compiling percent-encoding v2.3.2\n   Compiling lazy_static v1.5.0\n   Compiling equivalent v1.0.2\n   Compiling atomic-waker v1.1.2\n   Compiling hashbrown v0.17.1\n   Compiling http v1.4.2\n   Compiling powerfmt v0.2.0\n   Compiling crossbeam-utils v0.8.21\n   Compiling sync_wrapper v1.0.2\n   Compiling anyhow v1.0.102\n   Compiling mime v0.3.17\n   Compiling slab v0.4.12\n   Compiling winnow v1.0.3\n   Compiling zerocopy v0.8.52\n   Compiling deranged v0.5.8\n   Compiling form_urlencoded v1.2.2\n   Compiling mime_guess v2.0.5\n   Compiling encoding_rs v0.8.35\n   Compiling instant v0.1.13\n   Compiling gimli v0.32.3\n   Compiling cpufeatures v0.3.0\n   Compiling hashlink v0.11.1\n   Compiling unicode-segmentation v1.13.3\n   Compiling linked-hash-map v0.5.6\n   Compiling adler2 v2.0.1\n   Compiling num-conv v0.2.2\n   Compiling thiserror v2.0.18\n   Compiling syn v2.0.117\n   Compiling toml_write v0.1.2\n   Compiling arraydeque v0.5.1\n   Compiling portable-atomic v1.13.1\n   Compiling utf8parse v0.2.2\n   Compiling time-core v0.1.8\n   Compiling anstyle-parse v0.2.7\n   Compiling indexmap v2.14.0\n   Compiling yaml-rust v0.4.5\n   Compiling miniz_oxide v0.8.9\n   Compiling chacha20 v0.10.0\n   Compiling convert_case v0.6.0\n   Compiling ordered-float v2.10.1\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling http-body v1.0.1\n   Compiling digest v0.10.7\n   Compiling sharded-slab v0.1.7\n   Compiling tracing-log v0.2.0\n   Compiling http-body-util v0.1.3\n   Compiling thread_local v1.1.9\n   Compiling pathdiff v0.2.3\n   Compiling sha2 v0.10.9\n   Compiling rustc-demangle v0.1.27\n   Compiling anstyle-query v1.1.5\n   Compiling colorchoice v1.0.5\n   Compiling convert_case v0.4.0\n   Compiling event-listener v2.5.3\n   Compiling matchit v0.8.4\n   Compiling anstyle v1.0.14\n   Compiling termcolor v1.4.1\n   Compiling pest_meta v2.8.6\n   Compiling nu-ansi-term v0.50.3\n   Compiling rust-embed-utils v8.11.0\n   Compiling getrandom v0.2.17\n   Compiling errno v0.3.14\n   Compiling mio v1.2.1\n   Compiling socket2 v0.6.4\n   Compiling regex-automata v0.4.14\n   Compiling toml_parser v1.1.2+spec-1.1.0\n   Compiling const-random-macro v0.1.16\n   Compiling time v0.3.47\n   Compiling signal-hook-registry v1.4.8\n   Compiling atty v0.2.14\n   Compiling yaml-rust2 v0.11.0\n   Compiling is_terminal_polyfill v1.70.2\n   Compiling rustix v1.1.4\n   Compiling parking_lot v0.12.5\n   Compiling uuid v1.23.3\n   Compiling iana-time-zone v0.1.65\n   Compiling rand v0.10.1\n   Compiling anstream v0.6.21\n   Compiling const-random v0.1.18\n   Compiling parking_lot v0.11.2\n   Compiling dlv-list v0.5.2\n   Compiling rand_core v0.6.4\n   Compiling concurrent-queue v2.5.0\n   Compiling bitflags v2.13.0\n   Compiling serde_spanned v1.1.1\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling ordered-multimap v0.7.3\n   Compiling serde_path_to_error v0.1.20\n   Compiling fastrand v1.9.0\n   Compiling os_str_bytes v6.6.1\n   Compiling toml v1.1.2+spec-1.1.0\n   Compiling dotenv v0.15.0\n   Compiling rust-ini v0.21.3\n   Compiling linux-raw-sys v0.12.1\n   Compiling fixedbitset v0.4.2\n   Compiling futures-io v0.3.32\n   Compiling humantime v2.3.0\n   Compiling web-time v1.1.0\n   Compiling waker-fn v1.2.0\n   Compiling parking v2.2.1\n   Compiling base64 v0.13.1\n   Compiling petgraph v0.6.2 (registry `megvii`)\n   Compiling serde-untagged v0.1.9\n   Compiling addr2line v0.25.1\n   Compiling futures-lite v1.13.0\n   Compiling clap_lex v0.2.4\n   Compiling async-channel v1.9.0\n   Compiling async-broadcast v0.4.1\n   Compiling dashmap v5.5.3\n   Compiling fastrand v2.4.1\n   Compiling textwrap v0.16.2\n   Compiling oneshot v0.1.13\n   Compiling strsim v0.10.0\n   Compiling dyn-clone v1.0.20\n   Compiling bitflags v1.3.2\n   Compiling lazy-init v0.5.1\n   Compiling clap v3.2.25\n   Compiling pest_generator v2.8.6\n   Compiling ctor v0.1.26\n   Compiling templar_macros v0.5.2 (registry `megvii`)\n   Compiling flow-derive v0.8.42 (/tmp/megflow-node-lab.UTzMdA/flow-derive)\n   Compiling samotop-async-trait v0.2.1\n   Compiling serde_derive v1.0.228\n   Compiling tracing-attributes v0.1.31\n   Compiling tokio-macros v2.7.0\n   Compiling futures-macro v0.3.32\n   Compiling async-trait v0.1.89\n   Compiling ghost v0.1.21\n   Compiling rust-embed-impl v8.11.0\n   Compiling axum-macros v0.5.1\n   Compiling thiserror-impl v2.0.18\n   Compiling derive_more v0.99.20\n   Compiling matchers v0.2.0\n   Compiling regex v1.12.4\n   Compiling backtrace v0.3.76\n   Compiling minstant v0.1.9 (registry `megvii`)\n   Compiling tempfile v3.27.0\n   Compiling ppv-lite86 v0.2.21\n   Compiling pest_derive v2.8.6\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> flow-derive/src/utils.rs:24:21\n   |\n24 | pub fn fields(data: &syn::Data) -> syn::punctuated::Iter<syn::Field> {\n   |                     ^^^^^^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n   |                     |\n   |                     the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\n   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default\nhelp: use `'_` for type paths\n   |\n24 | pub fn fields(data: &syn::Data) -> syn::punctuated::Iter<'_, syn::Field> {\n   |                                                          +++\n\n   Compiling env_logger v0.9.3\n   Compiling inventory v0.2.3\n   Compiling rand_chacha v0.3.1\n   Compiling rust-embed v8.11.0\n   Compiling futures-util v0.3.32\n   Compiling rand v0.8.6\nwarning: `flow-derive` (lib) generated 1 warning (run `cargo fix --lib -p flow-derive` to apply 1 suggestion)\n   Compiling tracing v0.1.44\n   Compiling tokio v1.52.3\n   Compiling axum-core v0.5.6\n   Compiling tower-http v0.6.11\n   Compiling serde_spanned v0.6.9\n   Compiling toml_datetime v0.6.11\n   Compiling json5 v0.4.1\n   Compiling ron v0.12.1\n   Compiling tracing-serde v0.2.0\n   Compiling serde_urlencoded v0.7.1\n   Compiling unstructured v0.5.1\n   Compiling chrono v0.4.45\n   Compiling serde_yaml v0.8.26\n   Compiling os_info v3.15.0\n   Compiling toml v0.5.11\n   Compiling tracing-subscriber v0.3.23\n   Compiling toml_edit v0.22.27\n   Compiling templar v0.5.2 (registry `megvii`)\n   Compiling toml v0.8.23\n   Compiling config v0.15.23\n   Compiling human-panic v1.2.3\n   Compiling hyper v1.10.1\n   Compiling tower v0.5.3\n   Compiling hyper-util v0.1.20\n   Compiling axum v0.8.9\n   Compiling glider-monitor v0.1.4 (registry `megvii`)\n   Compiling flow-rs v0.8.42 (/tmp/megflow-node-lab.UTzMdA/flow-rs)\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> flow-rs/src/config/record.rs:40:17\n   |\n40 |     pub fn iter(&self) -> Iter {\n   |                 ^^^^^     ^^^^ the same lifetime is hidden here\n   |                 |\n   |                 the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\n   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default\nhelp: use `'_` for type paths\n   |\n40 |     pub fn iter(&self) -> Iter<'_> {\n   |                               ++++\n\nwarning: `flow-rs` (lib) generated 1 warning (run `cargo fix --lib -p flow-rs` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.22s\n     Running tests/lab_probe.rs (target/debug/deps/lab_probe-acf1054e4c60f8c2)\n\nthread 'test_default_tag_is_zero' (1476642) panicked at flow-rs/tests/lab_probe.rs:91:5:\nassertion `left == right` failed\n  left: None\n right: Some(0)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'test_probe_preserves_metadata_and_applies_tag' (1476643) panicked at flow-rs/tests/lab_probe.rs:59:5:\nassertion `left == right` failed: from_addr must survive\n  left: None\n right: Some(7)\nerror: test failed, to rerun pass `-p flow-rs --test lab_probe`\nwarning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> flow-derive/src/utils.rs:24:21\n   |\n24 | pub fn fields(data: &syn::Data) -> syn::punctuated::Iter<syn::Field> {\n   |                     ^^^^^^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n   |                     |\n   |                     the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\n   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default\nhelp: use `'_` for type paths\n   |\n24 | pub fn fields(data: &syn::Data) -> syn::punctuated::Iter<'_, syn::Field> {\n   |                                                          +++\n\nwarning: `flow-derive` (lib) generated 1 warning (run `cargo fix --lib -p flow-derive` to apply 1 suggestion)\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> flow-rs/src/config/record.rs:40:17\n   |\n40 |     pub fn iter(&self) -> Iter {\n   |                 ^^^^^     ^^^^ the same lifetime is hidden here\n   |                 |\n   |                 the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\n   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default\nhelp: use `'_` for type paths\n   |\n40 |     pub fn iter(&self) -> Iter<'_> {\n   |                               ++++\n\nwarning: `flow-rs` (lib) generated 1 warning (run `cargo fix --lib -p flow-rs` to apply 1 suggestion)\n   Compiling flow-rs v0.8.42 (/tmp/megflow-node-lab.UTzMdA/flow-rs)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.41s\n     Running tests/lab_probe.rs (target/debug/deps/lab_probe-acf1054e4c60f8c2)\n"
+    },
+    {
+      "label": "real pplcore-rs filter lab",
+      "command": [
+        "bash",
+        "labs/pplcore-rs-filter/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 43.258,
+      "stdout": "copying pplcore-rs source to /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/pplcore-rs-filter.TXrsjo\n== START (expected failure) ==\n\nrunning 5 tests\ntest quota_is_per_category ... ok\ntest non_finite_score_rejects_item ... ok\ntest min_score_and_missing_attribute_drop_items ... FAILED\ntest tie_breaks_by_smaller_item_id ... FAILED\ntest keeps_top_two_per_category ... FAILED\n\nfailures:\n\nfailures:\n    keeps_top_two_per_category\n    min_score_and_missing_attribute_drop_items\n    tie_breaks_by_smaller_item_id\n\ntest result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nexit=101\n== SOLUTION (expected pass) ==\n\nrunning 5 tests\ntest quota_is_per_category ... ok\ntest tie_breaks_by_smaller_item_id ... ok\ntest non_finite_score_rejects_item ... ok\ntest min_score_and_missing_attribute_drop_items ... ok\ntest keeps_top_two_per_category ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nexit=0\nLAB OK: start failed, solution passed\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling pplcore-rs v1.7.103 (/data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/pplcore-rs-filter.TXrsjo)\nwarning: field `name` is never read\n  --> src/general_alarm_v2/v2/filters/without_status/category_quota_filter.rs:11:5\n   |\n10 | pub struct CategoryQuotaFilter {\n   |            ------------------- field in this struct\n11 |     name: String,\n   |     ^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `pplcore-rs` (lib) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.62s\n     Running tests/lab_filter.rs (/data/code/megflow_stand/pplcore-rs/target/debug/deps/lab_filter-410e283e9e3eb3ba)\n\nthread 'tie_breaks_by_smaller_item_id' (1477659) panicked at tests/lab_filter.rs:75:5:\nassertion `left == right` failed\n  left: [7, 9]\n right: [7]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'min_score_and_missing_attribute_drop_items' (1477656) panicked at tests/lab_filter.rs:99:5:\nlow=1 missing=6\n\nthread 'keeps_top_two_per_category' (1477655) panicked at tests/lab_filter.rs:62:5:\nassertion `left == right` failed\n  left: [0, 4, 5]\n right: [0, 4]\nerror: test failed, to rerun pass `-p pplcore-rs --test lab_filter`\nwarning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling pplcore-rs v1.7.103 (/data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/pplcore-rs-filter.TXrsjo)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.32s\n     Running tests/lab_filter.rs (/data/code/megflow_stand/pplcore-rs/target/debug/deps/lab_filter-410e283e9e3eb3ba)\n"
+    },
+    {
+      "label": "real pplcore-std Filler lab",
+      "command": [
+        "bash",
+        "labs/pplcore-std-filler/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 20.01,
+      "stdout": "copying pplcore-rs-std source to /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/pplcore-std-filler.AUmjTB\n== START (expected failure) ==\n\nrunning 2 tests\ntest missing_registry_key_is_an_error ... ok\ntest registered_filler_writes_documented_regression_domain ... FAILED\n\nfailures:\n\nfailures:\n    registered_filler_writes_documented_regression_domain\n\ntest result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nexit=101\n== SOLUTION (expected pass) ==\n\nrunning 2 tests\ntest missing_registry_key_is_an_error ... ok\ntest registered_filler_writes_documented_regression_domain ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nexit=0\nLAB OK: start failed, solution passed\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling pplcore-std v0.6.63 (/data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/pplcore-std-filler.AUmjTB)\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/matrix.rs:109:17\n    |\n109 |     pub fn view(&self) -> MatView<T> {\n    |                 ^^^^^     ^^^^^^^^^^ the same lifetime is hidden here\n    |                 |\n    |                 the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\n    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default\nhelp: use `'_` for type paths\n    |\n109 |     pub fn view(&self) -> MatView<'_, T> {\n    |                                   +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/matrix.rs:193:19\n    |\n193 |     pub fn as_mpp(&self) -> mpp::TensorRef<f32> {\n    |                   ^^^^^     ^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n193 |     pub fn as_mpp(&self) -> mpp::TensorRef<'_, f32> {\n    |                                            +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/mpp_ext.rs:409:19\n    |\n409 |     fn as_mpp_ref(&self) -> mpp::ImageRef {\n    |                   ^^^^^     ^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n409 |     fn as_mpp_ref(&self) -> mpp::ImageRef<'_> {\n    |                                          ++++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/mpp_ext.rs:443:19\n    |\n443 |     fn as_mpp_mut(&mut self) -> mpp::TensorMut<T> {\n    |                   ^^^^^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n443 |     fn as_mpp_mut(&mut self) -> mpp::TensorMut<'_, T> {\n    |                                                +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/mpp_ext.rs:478:19\n    |\n478 |     fn as_mpp_ref(&self) -> mpp::TensorRef<T> {\n    |                   ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n478 |     fn as_mpp_ref(&self) -> mpp::TensorRef<'_, T> {\n    |                                            +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/models/model/mod.rs:625:19\n    |\n625 |     async fn exec(&mut self, datas: &BatchInput<'_>) -> Result<mpp::SessionResult> {\n    |                   ^^^^^^^^^ the lifetime is elided here        ^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n625 |     async fn exec(&mut self, datas: &BatchInput<'_>) -> Result<mpp::SessionResult<'_>> {\n    |                                                                                  ++++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> src/utils/batching.rs:40:22\n   |\n40 |     pub fn get_batch(&mut self, flush: bool) -> Option<Batch<T>> {\n   |                      ^^^^^^^^^                         ^^^^^^^^ the same lifetime is hidden here\n   |                      |\n   |                      the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n   |\n40 |     pub fn get_batch(&mut self, flush: bool) -> Option<Batch<'_, T>> {\n   |                                                              +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> src/utils/batching.rs:48:26\n   |\n48 |     fn get_batch_or_rest(&mut self) -> Batch<T> {\n   |                          ^^^^^^^^^     ^^^^^^^^ the same lifetime is hidden here\n   |                          |\n   |                          the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n   |\n48 |     fn get_batch_or_rest(&mut self) -> Batch<'_, T> {\n   |                                              +++\n\nwarning: `pplcore-std` (lib) generated 8 warnings (run `cargo fix --lib -p pplcore-std` to apply 8 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.58s\n     Running tests/lab_filler.rs (/data/code/megflow_stand/pplcore-rs-std/target/debug/deps/lab_filler-4f53b89cf93d7890)\n\nthread 'registered_filler_writes_documented_regression_domain' (1478904) panicked at tests/lab_filler.rs:39:10:\nconsumer reads lab_score\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `-p pplcore-std --test lab_filler`\nwarning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling pplcore-std v0.6.63 (/data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/pplcore-std-filler.AUmjTB)\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/matrix.rs:109:17\n    |\n109 |     pub fn view(&self) -> MatView<T> {\n    |                 ^^^^^     ^^^^^^^^^^ the same lifetime is hidden here\n    |                 |\n    |                 the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\n    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default\nhelp: use `'_` for type paths\n    |\n109 |     pub fn view(&self) -> MatView<'_, T> {\n    |                                   +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/matrix.rs:193:19\n    |\n193 |     pub fn as_mpp(&self) -> mpp::TensorRef<f32> {\n    |                   ^^^^^     ^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n193 |     pub fn as_mpp(&self) -> mpp::TensorRef<'_, f32> {\n    |                                            +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/mpp_ext.rs:409:19\n    |\n409 |     fn as_mpp_ref(&self) -> mpp::ImageRef {\n    |                   ^^^^^     ^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n409 |     fn as_mpp_ref(&self) -> mpp::ImageRef<'_> {\n    |                                          ++++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/mpp_ext.rs:443:19\n    |\n443 |     fn as_mpp_mut(&mut self) -> mpp::TensorMut<T> {\n    |                   ^^^^^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n443 |     fn as_mpp_mut(&mut self) -> mpp::TensorMut<'_, T> {\n    |                                                +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/core/mpp_ext.rs:478:19\n    |\n478 |     fn as_mpp_ref(&self) -> mpp::TensorRef<T> {\n    |                   ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |                   |\n    |                   the lifetime is elided here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n478 |     fn as_mpp_ref(&self) -> mpp::TensorRef<'_, T> {\n    |                                            +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n   --> src/models/model/mod.rs:625:19\n    |\n625 |     async fn exec(&mut self, datas: &BatchInput<'_>) -> Result<mpp::SessionResult> {\n    |                   ^^^^^^^^^ the lifetime is elided here        ^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n    |\n    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n    |\n625 |     async fn exec(&mut self, datas: &BatchInput<'_>) -> Result<mpp::SessionResult<'_>> {\n    |                                                                                  ++++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> src/utils/batching.rs:40:22\n   |\n40 |     pub fn get_batch(&mut self, flush: bool) -> Option<Batch<T>> {\n   |                      ^^^^^^^^^                         ^^^^^^^^ the same lifetime is hidden here\n   |                      |\n   |                      the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n   |\n40 |     pub fn get_batch(&mut self, flush: bool) -> Option<Batch<'_, T>> {\n   |                                                              +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n  --> src/utils/batching.rs:48:26\n   |\n48 |     fn get_batch_or_rest(&mut self) -> Batch<T> {\n   |                          ^^^^^^^^^     ^^^^^^^^ the same lifetime is hidden here\n   |                          |\n   |                          the lifetime is elided here\n   |\n   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n   |\n48 |     fn get_batch_or_rest(&mut self) -> Batch<'_, T> {\n   |                                              +++\n\nwarning: `pplcore-std` (lib) generated 8 warnings (run `cargo fix --lib -p pplcore-std` to apply 8 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.86s\n     Running tests/lab_filler.rs (/data/code/megflow_stand/pplcore-rs-std/target/debug/deps/lab_filler-4f53b89cf93d7890)\n"
+    },
+    {
+      "label": "real MMCV C harness lab",
+      "command": [
+        "bash",
+        "labs/mmcv-c-harness/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 0.154,
+      "stdout": "== START (expected failure) ==\ncallbacks=0\nexit=1\n== SOLUTION (expected pass) ==\ncallbacks=1\nexit=0\nLAB OK: start lost the callback, solution delivered it\n",
+      "stderr": ""
+    },
+    {
+      "label": "real Glider pipeline lab",
+      "command": [
+        "bash",
+        "labs/glider-pipeline/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 5.528,
+      "stdout": "copying glider-service source to /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/glider-pipeline.CKTTN4\n== START (expected failure) ==\n\nrunning 4 tests\ntest strict_accepts_registered_name ... ok\ntest non_strict_keeps_legacy_fallback ... ok\ntest strict_rejects_when_registry_is_empty ... FAILED\ntest strict_rejects_unknown_name_with_context ... FAILED\n\nfailures:\n\nfailures:\n    strict_rejects_unknown_name_with_context\n    strict_rejects_when_registry_is_empty\n\ntest result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nexit=101\n== SOLUTION (expected pass) ==\n\nrunning 4 tests\ntest non_strict_keeps_legacy_fallback ... ok\ntest strict_accepts_registered_name ... ok\ntest strict_rejects_unknown_name_with_context ... ok\ntest strict_rejects_when_registry_is_empty ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nexit=0\nLAB OK: start failed, solution passed\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\nwarning: virtual workspace defaulting to `resolver = \"1\"` despite one or more workspace members being on edition 2021 which implies `resolver = \"2\"`\n  |\n  = note: to keep the current resolver, specify `workspace.resolver = \"1\"` in the workspace root's manifest\n  = note: to use the edition 2021 resolver, specify `workspace.resolver = \"2\"` in the workspace root's manifest\n  = note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions\n   Compiling glider-service v1.0.48 (/data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/glider-pipeline.CKTTN4/glider-service)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.49s\n     Running tests/lab_pipeline.rs (/data/code/megflow_stand/glider-service/target/debug/deps/lab_pipeline-19089999dd18784c)\n\nthread 'strict_rejects_unknown_name_with_context' (1479574) panicked at glider-service/tests/lab_pipeline.rs:20:62:\ncalled `Result::unwrap_err()` on an `Ok` value: ()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'strict_rejects_when_registry_is_empty' (1479575) panicked at glider-service/tests/lab_pipeline.rs:28:5:\nassertion failed: select_pipeline_name(\"building_video_all\", &[], true).is_err()\nerror: test failed, to rerun pass `-p glider-service --test lab_pipeline`\nwarning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\nwarning: virtual workspace defaulting to `resolver = \"1\"` despite one or more workspace members being on edition 2021 which implies `resolver = \"2\"`\n  |\n  = note: to keep the current resolver, specify `workspace.resolver = \"1\"` in the workspace root's manifest\n  = note: to use the edition 2021 resolver, specify `workspace.resolver = \"2\"` in the workspace root's manifest\n  = note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions\n   Compiling glider-service v1.0.48 (/data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/glider-pipeline.CKTTN4/glider-service)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.58s\n     Running tests/lab_pipeline.rs (/data/code/megflow_stand/glider-service/target/debug/deps/lab_pipeline-19089999dd18784c)\n"
+    },
+    {
+      "label": "real warehouse slice lab",
+      "command": [
+        "bash",
+        "labs/warehouse-slice/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 4.93,
+      "stdout": "== START (expected failure: config only) ==\ncreated configs/v3.0.0/bw10/image/uncovered_skin_lab.json (graph.py NOT wired)\ncreated configs/v3.0.0/bw10/video/uncovered_skin_lab.json (graph.py NOT wired)\nFAIL: expected one uncovered_skin_lab AlarmV2 per mode (2), got 0; alarms=6\n   image uncovered_skin_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.nXzHgc/configs/v3.0.0/bw10/image/uncovered_skin.json\n   image uncleaned_car_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.nXzHgc/configs/v3.0.0/bw10/image/uncleaned_car.json\n   image fire_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.nXzHgc/configs/v3.0.0/bw10/image/fire.json\n   video uncovered_skin_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.nXzHgc/configs/v3.0.0/bw10/video/uncovered_skin.json\n   video uncleaned_car_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.nXzHgc/configs/v3.0.0/bw10/video/uncleaned_car.json\n   video fire_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.nXzHgc/configs/v3.0.0/bw10/video/fire.json\nexit=1\n== SOLUTION (expected pass: config + graph) ==\ncreated configs/v3.0.0/bw10/video/uncovered_skin_lab.json and wired AlertGraph\n{\"alarms\": 8, \"new_event\": {\"ai-paas\": \"UNCOVERED_SKIN_LAB\", \"legacy\": \"uncovered_skin_lab\"}, \"shared_skin_nodes\": 2}\nexit=0\nLAB OK: start missing card, solution reused skin stem and generated the new AlarmV2\n",
+      "stderr": ""
+    },
+    {
+      "label": "navigation and include targets",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_course.py"
+      ],
+      "exit": 0,
+      "seconds": 0.04,
+      "stdout": "course navigation targets: 131 guided lessons: 30 errors: 0\n",
+      "stderr": ""
+    },
+    {
+      "label": "walkthrough source hashes",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/source_walk.py",
+        "all",
+        "--check",
+        "meta/walkthrough-sources.json"
+      ],
+      "exit": 0,
+      "seconds": 0.038,
+      "stdout": "source hashes match: 35\n",
+      "stderr": ""
+    },
+    {
+      "label": "inherited source anchors",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_sources.py",
+        "--strict"
+      ],
+      "exit": 0,
+      "seconds": 0.034,
+      "stdout": "OK    building/Cargo.toml :: pplcore-std\nOK    building/Cargo.lock :: pplcore-rs\nOK    building/src/lib.rs :: pub fn export\nOK    building/src/models/bw10_fire_detector.rs :: BuildingBw10FireDetector\nOK    building/src/filters/multicrop_threshold_filter.rs :: register_filter_v2!\nOK    building/src/filters/template_relation_filter.rs :: SprayCounter\nOK    building/src/nodes/crop_skeleton_attr_inference.rs :: CropSkeletonAttrInference\nOK    building/src/postprocess/uncovered_skin_postprocess.rs :: multi_crop_reduced_score\nOK    building/ppls/v3.0.0/building_bw10.graph.py :: FireDetector\nOK    building/ppls/v3.0.0/bw10/building_all.toml :: model_type\nOK    building/specs/v3.0.0/bw10/project.toml :: publish.image.assets\nOK    building/specs/v3.0.0/mc40/project.toml :: aarch64-unknown-linux-gnu\nOK    building/configs/v3.0.0/bw10/video/uncovered_skin.json :: multicrop_threshold_filter\nOK    building/models/bw10/hvc_det/param.json :: DetectorAnchorBase\nOK    building/models/mc40/skin_20251024/param.json :: skin_20251024_mc40_bs4.neu\nOK    building/tests/pplinf.bw10.video.yaml :: glider_interface\nOK    stand:megflow/flow-message/src/algo_base/frame.rs :: FrameResult\nOK    stand:megflow/flow-message/src/algo_base/item.rs :: ItemResult\nOK    stand:megflow/flow-rs/src/node/mod.rs :: trait Actor\nOK    stand:megflow/flow-rs/src/channel/storage.rs :: bounded\nOK    stand:pplcore-rs/src/nodes/alarm_v2.rs :: AlarmV2\nOK    stand:pplcore-rs/src/general_alarm_v2/v2/filters/mod.rs :: describe_filter\nOK    stand:pplcore-rs/src/core/alarm.rs :: extra_rule\nOK    stand:pplcore-rs-std/src/models/mod.rs :: FillerRegistry\nOK    stand:pplcore-rs-std/src/nodes/sync_inference.rs :: SyncInference\nOK    stand:pplcore-rs-std/src/utils/inference_dump.rs :: PPLCORE_STD_DUMP_MODELS\nOK    stand:pplcore-template/pplcore_template/nodes/detector.py :: DetectorStd\nOK    stand:pplcore-template/pplcore_template/graphs/alert_graph.py :: AlertGraph\nOK    stand:pplpack/pplpack/scripts/compile_graph.py :: compile\nOK    stand:pplinf/pplinf/config.py :: class Config\nOK    stand:mpp-dev/include/mpp/api.h :: mppContext\nOK    stand:megsdk-mpp/include/mpp/mpp.h :: MPP_VERSION\nOK    stand:mmcv/mmcv-core/src/stream.rs :: release\nOK    stand:avrs/src/frame.rs :: display_width\nOK    stand:glider-service/glider-service/src/pipeline.rs :: trait Pipeline\nOK    stand:aissdk/ais/download.py :: download_whatever\nOK    building/Makefile :: -a $(IMAGE)\nOK    building/app/server.py :: dynamic_str = toml.dumps(config)\nOK    stand:megflow-mclz/src/filters/flame_wo_human_filter.rs :: human_category\nOK    building/src/filters/opened_mucktruck_filter.rs :: expectedCoveredRatio\nOK    building/scripts/generate_bw10_assets.py :: def main\nOK    building/scripts/prepare_bw10_tests.py :: def main\nOK    stand:pplcore-rs-std/src/core/registry.rs :: stringify!($elem)\nOK    stand:pplcore-rs-std/src/utils/parse/model.rs :: param_json_to_args\nOK    stand:megflow/flow-rs/src/node/shared/runner.rs :: load_static\nOK    stand:pplinf/pplinf/cli.py :: \"--algocabin\"\nOK    building/configs/v3.0.0/bw10/video/fire.json :: FIRE__FIRE__fire\nOK    building/tests/pplinf.bw10.verified.yaml :: hygon.com/dcu\n\nSource anchors: 48 anchor(s) checked across 14 existing root(s), 0 skipped anchor(s), 0 failure(s)\n",
+      "stderr": ""
+    },
+    {
+      "label": "mdBook build",
+      "command": [
+        "mdbook",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 0.426,
+      "stdout": "",
+      "stderr": " INFO Book building has started\n INFO Running the html backend\n INFO HTML book written to `/data/algorithm_warehouse/megflow-framework-from-scratch-book/book`\n"
+    },
+    {
+      "label": "rendered HTML links/fragments",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_html.py"
+      ],
+      "exit": 0,
+      "seconds": 0.874,
+      "stdout": "HTML CHECK: 0 missing link/asset/fragment(s)\n",
+      "stderr": ""
+    }
+  ]
+}

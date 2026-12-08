@@ -1,0 +1,40 @@
+pub struct MainGraph {
+    graph: Graph,
+    global_resources: ResourceCollection,
+    global_ctx: Option<AcContext>,
+}
+
+impl MainGraph {
+    pub(crate) fn new(
+        mut graph: Graph,
+        global_ctx: AcContext,
+        global_resources: ResourceCollection,
+    ) -> Result<MainGraph> {
+        let mut v = vec![];
+        for name in &graph.inputs {
+            v.push((name.clone(), graph.conns[name].make()?));
+        }
+        for name in &graph.outputs {
+            v.push((name.clone(), graph.conns[name].make()?));
+        }
+
+        for (name, conn) in v {
+            let info = config::PortInfo {
+                name,
+                ty: config::PortType::Unit,
+                mty: config::MsgType::any(),
+            };
+            graph.set_port(&info, None, &conn);
+        }
+        Ok(MainGraph {
+            graph,
+            global_ctx: Some(global_ctx),
+            global_resources,
+        })
+    }
+    pub fn ctx(&self) -> &Context {
+        self.graph.ctx()
+    }
+    /// Get an input port from the graph by name
+    pub fn input<T: 'static>(&self, name: &str) -> Option<SenderT<T>> {
+        self.graph

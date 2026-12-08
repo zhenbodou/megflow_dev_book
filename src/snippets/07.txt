@@ -1,0 +1,40 @@
+pub trait Parser<'a>: Deserialize<'a> {
+    fn from_str(cur: &std::path::Path, template: &str, dynamic: Option<&str>) -> Result<Self>;
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use anyhow::Result;
+    use flow_rs::prelude::Parser;
+    use serde::Deserialize;
+    use std::collections::*;
+    use std::io::Write;
+    use std::path::PathBuf;
+
+    #[derive(Deserialize, Debug, Parser)]
+    struct Config {
+        include: Vec<PathBuf>,
+        a: i32,
+        b: String,
+        c: Vec<i32>,
+        d: HashSet<i32>,
+        e: BTreeMap<String, i32>,
+    }
+
+    #[test]
+    fn test_basis() -> Result<()> {
+        let temp_dir = tempfile::tempdir()?;
+        let file2_path = temp_dir.path().join("b.toml");
+        let mut file2 = std::fs::File::create(&file2_path)?;
+        write!(
+            file2,
+            "{}",
+            r#"
+include=[]
+a=2
+b="string in b"
+c=[4,5,6]
+d=[1,2,3]
+e={c=3, b=4}"#
+        )?;

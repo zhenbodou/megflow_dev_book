@@ -1,0 +1,57 @@
+{
+  "edition": "one ordered source-to-output chain",
+  "scope": "CPU Rust reference and local book; no production framework/device/gRPC claim",
+  "records": [
+    {
+      "label": "finite warehouse graph audit cases",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/warehouse-slice",
+        "-p",
+        "test_check_card.py",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.204,
+      "stdout": "",
+      "stderr": "test_known_templates_and_card (test_check_card.Tests.test_known_templates_and_card) ... ok\ntest_missing_card (test_check_card.Tests.test_missing_card) ... ok\ntest_modes_must_both_exist (test_check_card.Tests.test_modes_must_both_exist) ... ok\ntest_unknown_template_rejected (test_check_card.Tests.test_unknown_template_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.143s\n\nOK\n"
+    },
+    {
+      "label": "single-chain structure, excerpts and shell syntax",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_course.py"
+      ],
+      "exit": 0,
+      "seconds": 0.31,
+      "stdout": "ONE ROAD: 40 ordered chapters, 40 source anchors, 46 targets, 0 errors\n",
+      "stderr": ""
+    },
+    {
+      "label": "mdBook build",
+      "command": [
+        "mdbook",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 0.21,
+      "stdout": "",
+      "stderr": " INFO Book building has started\n INFO Running the html backend\n INFO HTML book written to `/data/algorithm_warehouse/megflow-framework-from-scratch-book/book`\n"
+    },
+    {
+      "label": "HTML links/assets/fragments",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_html.py"
+      ],
+      "exit": 0,
+      "seconds": 0.246,
+      "stdout": "HTML CHECK: 0 missing link/asset/fragment(s)\n",
+      "stderr": ""
+    }
+  ]
+}

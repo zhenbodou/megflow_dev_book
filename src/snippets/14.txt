@@ -1,0 +1,40 @@
+    pub async fn send(&self, _: u64, mut req: proto::AnalyzeImageRequest) -> Result<()> {
+        //收到请求帧
+        self.profiler.inc_request_count().await;
+        let dec_status = self.stopping.lock().await;
+        if self.ppl_stopped.load(Ordering::Relaxed) {
+            return Err(Error::StreamTerminated);
+        }
+
+        if self.is_stopped.load(Ordering::Relaxed) {
+            return Err(Error::StreamTerminated);
+        }
+
+        if self.dec_send.is_closed() {
+            return Err(Error::StreamTerminated);
+        }
+
+        if req.header.is_none() {
+            info!("stream [{}] get a flush request.", self.name);
+            self.pair_s.close();
+            return Ok(());
+        }
+
+        let packet = utils::cvt_packet_info(self.codec_type, &mut req)?;
+        if self.key_decode && !matches!(packet.frame_type, avrs::FrameType::I) {
+            // log::debug!("stream [{}] get a non-key packet({})", self.name, packet.id);
+            let invalid_frame_result = (
+                packet.id as u64,
+                proto::AnalyzeImageResponse {
+                    retcode: Some(proto::BaseResponse {
+                        error_code: proto::BaseCode::InvalidFrame as i32,
+                        error_describe:
+                            "a fake frame constructed due to the decoder requiring more packets."
+                                .to_owned(),
+                    }),
+                    ..Default::default()
+                },
+            );
+            self.algo_result_send.send(invalid_frame_result).await.ok();
+            return Ok(());
+        }

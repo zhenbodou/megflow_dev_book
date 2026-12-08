@@ -1,0 +1,36 @@
+{
+  "_teaching_simulation": true,
+  "name": "fire_video",
+  "mode": "video",
+  "width": 1280,
+  "height": 720,
+  "fps": 2,
+  "frames": [
+    {"frame_id": 0, "pts": 0.0, "objects": [
+      {"category": "fire", "rect": [500, 300, 600, 400], "score": 0.90, "track_id": 10}
+    ]},
+    {"frame_id": 1, "pts": 0.5, "objects": [
+      {"category": "fire", "rect": [502, 300, 602, 400], "score": 0.90, "track_id": 10}
+    ]},
+    {"frame_id": 2, "pts": 1.0, "objects": [
+      {"category": "fire", "rect": [504, 300, 604, 400], "score": 0.50, "track_id": 10}
+    ]},
+    {"frame_id": 3, "pts": 1.5, "objects": [
+      {"category": "fire", "rect": [506, 300, 606, 400], "score": 0.90, "track_id": 10}
+    ]},
+    {"frame_id": 4, "pts": 2.0, "objects": [
+      {"category": "body", "rect": [100, 100, 300, 500], "score": 0.95, "track_id": 11},
+      {"category": "fire", "rect": [508, 300, 608, 400], "score": 0.90, "track_id": 10}
+    ]},
+    {"frame_id": 5, "pts": 2.5, "objects": [
+      {"category": "body", "rect": [102, 100, 302, 500], "score": 0.95, "track_id": 11},
+      {"category": "fire", "rect": [510, 300, 610, 400], "score": 0.90, "track_id": 10}
+    ]},
+    {"frame_id": 6, "pts": 3.0, "objects": [
+      {"category": "fire", "rect": [512, 300, 612, 400], "score": 0.90, "track_id": 10}
+    ]},
+    {"frame_id": 7, "pts": 3.5, "objects": [
+      {"category": "fire", "rect": [514, 300, 614, 400], "score": 0.90, "track_id": 10}
+    ]}
+  ]
+}

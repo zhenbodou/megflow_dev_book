@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">MegFlow 算法仓生态分层</title>
+  <desc id="desc">从平台、算法仓、PPLCore、MegFlow、MPP/AVRS/MMCV 到 Glider 的分层关系，旁边是 pplpack/pplinf/AIS 工具链。</desc>
+  <rect width="960" height="560" fill="#f7f9fc"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="22" fill="#1f2d3d">MegFlow 算法仓生态：运行时分层与工具链</text>
+  <g font-family="sans-serif" font-size="14">
+    <rect x="40" y="60" width="620" height="52" rx="8" fill="#e8f1fb" stroke="#4a7fb5"/>
+    <text x="56" y="82" fill="#1f2d3d">平台 / 算法卡片 / 布控（AIS · AI-PaaS · Pandora）</text>
+    <text x="56" y="101" fill="#5b6b7c">事件类型、目标类型、阈值、ROI、能力注册</text>
+
+    <rect x="40" y="128" width="620" height="82" rx="8" fill="#fff4e5" stroke="#c9822b"/>
+    <text x="56" y="150" fill="#1f2d3d">算法仓（warehouse）</text>
+    <text x="56" y="172" fill="#5b6b7c">Rust 插件：节点 / 过滤器 / Filler / 后处理</text>
+    <text x="56" y="192" fill="#5b6b7c">Python：graph.py / 打包 / 测试配置</text>
+
+    <rect x="40" y="226" width="620" height="66" rx="8" fill="#eaf7ee" stroke="#3f8f57"/>
+    <text x="56" y="248" fill="#1f2d3d">PPLCore</text>
+    <text x="56" y="270" fill="#5b6b7c">pplcore-std：标准视觉节点 / SyncInference / Filler</text>
+    <text x="56" y="288" fill="#5b6b7c">pplcore-rs：AlarmV2 / 过滤器 / legacy 推理</text>
+
+    <rect x="40" y="308" width="620" height="62" rx="8" fill="#eef0ff" stroke="#5b5fb5"/>
+    <text x="56" y="330" fill="#1f2d3d">MegFlow</text>
+    <text x="56" y="352" fill="#5b6b7c">flow-rs / flow-message / flow-derive / flow-plugins / flow-python</text>
+    <text x="56" y="369" fill="#5b6b7c">Actor 图 · Envelope · FrameResult · 共享节点 · 动态子图</text>
+
+    <rect x="40" y="386" width="620" height="62" rx="8" fill="#fdecec" stroke="#b54a4a"/>
+    <text x="56" y="408" fill="#1f2d3d">硬件与编解码</text>
+    <text x="56" y="430" fill="#5b6b7c">MPP（Rust FFI + C++） · AVRS（解复用/解码） · MMCV（嵌入式 C SDK）</text>
+    <text x="56" y="447" fill="#5b6b7c">T4 / Atlas / BW10 / MC / AX650N</text>
+
+    <rect x="40" y="464" width="620" height="52" rx="8" fill="#f2eef9" stroke="#7a5fa8"/>
+    <text x="56" y="486" fill="#1f2d3d">服务与设备运行时</text>
+    <text x="56" y="505" fill="#5b6b7c">Glider gRPC · 监控 HTTP · 设备 SDK / 容器</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13">
+    <rect x="700" y="60" width="220" height="456" rx="10" fill="#ffffff" stroke="#9aa7b5"/>
+    <text x="718" y="88" font-size="16" fill="#1f2d3d">工具链（在运行时旁）</text>
+    <text x="718" y="120" fill="#33475b">pplcore-template</text>
+    <text x="718" y="139" fill="#6b7c8f">图构建 DSL / 优化器</text>
+    <text x="718" y="172" fill="#33475b">pplpack</text>
+    <text x="718" y="191" fill="#6b7c8f">编图 / whl / 镜像 / pkg / tar</text>
+    <text x="718" y="224" fill="#33475b">pplinf</text>
+    <text x="718" y="243" fill="#6b7c8f">launcher / runner / 评测</text>
+    <text x="718" y="276" fill="#33475b">aissdk（ais）</text>
+    <text x="718" y="295" fill="#6b7c8f">模型 / 数据 / 算法包 / Kaniko</text>
+    <text x="718" y="328" fill="#33475b">repacker</text>
+    <text x="718" y="347" fill="#6b7c8f">安装 models / libs</text>
+    <text x="718" y="380" fill="#33475b">glider-interface</text>
+    <text x="718" y="399" fill="#6b7c8f">gRPC 客户端 / image_bench</text>
+    <text x="718" y="432" fill="#33475b">课本 Lab</text>
+    <text x="718" y="451" fill="#6b7c8f">教学模拟 / 审计 / 追踪</text>
+  </g>
+  <g stroke="#4a7fb5" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a7fb5"/>
+      </marker>
+    </defs>
+    <path d="M 350 112 L 350 128"/>
+    <path d="M 350 210 L 350 226"/>
+    <path d="M 350 292 L 350 308"/>
+    <path d="M 350 370 L 350 386"/>
+    <path d="M 350 448 L 350 464"/>
+  </g>
+</svg>

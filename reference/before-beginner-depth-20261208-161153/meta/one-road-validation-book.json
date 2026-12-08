@@ -1,0 +1,57 @@
+{
+  "edition": "one ordered source-to-output chain",
+  "scope": "CPU Rust reference and local book; no production framework/device/gRPC claim",
+  "records": [
+    {
+      "label": "finite warehouse graph audit cases",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/warehouse-slice",
+        "-p",
+        "test_check_card.py",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.195,
+      "stdout": "",
+      "stderr": "test_known_templates_and_card (test_check_card.Tests.test_known_templates_and_card) ... ok\ntest_missing_card (test_check_card.Tests.test_missing_card) ... ok\ntest_modes_must_both_exist (test_check_card.Tests.test_modes_must_both_exist) ... ok\ntest_unknown_template_rejected (test_check_card.Tests.test_unknown_template_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.135s\n\nOK\n"
+    },
+    {
+      "label": "single-chain structure, excerpts and shell syntax",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_course.py"
+      ],
+      "exit": 0,
+      "seconds": 0.285,
+      "stdout": "ONE ROAD: 40 ordered chapters, 40 source anchors, 46 targets, 0 errors\n",
+      "stderr": ""
+    },
+    {
+      "label": "mdBook build",
+      "command": [
+        "mdbook",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 0.137,
+      "stdout": "",
+      "stderr": " INFO Book building has started\n INFO Running the html backend\n WARN unclosed HTML tag `<m>` found in `chain/02.md` while exiting TableCell\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<frame>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<i64>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<i64>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<dyn>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/16.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<arcframeresult>` found in `chain/17.md` while exiting TableCell\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<tensor>` found in `chain/19.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<tensor>` found in `chain/22.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<arcframeresult>` found in `chain/34.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<u8>` found in `appendix/basics.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `appendix/basics.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `appendix/basics.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<detection>` found in `appendix/assessment.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n INFO HTML book written to `/data/algorithm_warehouse/megflow-framework-from-scratch-book/book`\n"
+    },
+    {
+      "label": "HTML links/assets/fragments",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_html.py"
+      ],
+      "exit": 0,
+      "seconds": 0.209,
+      "stdout": "HTML CHECK: 0 missing link/asset/fragment(s)\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+    pub async fn send(&self, id: u64, mut req: proto::AnalyzeImageRequest) -> Result<()> {
+        //收到帧请求
+        self.profiler.inc_request_count().await;
+        if self.ppl_stopped.load(Ordering::Relaxed) {
+            return Err(Error::StreamTerminated);
+        }
+
+        if self.is_stopped.load(Ordering::Relaxed) {
+            return Err(Error::StreamTerminated);
+        }
+
+        //batch=1：无批缓存，空请求（flush 信号）直接返回
+        if req.header.is_none() {
+            return Ok(());
+        }
+
+        let (ty, data) = utils::cvt_image_info(&mut req)?;
+
+        use image::io::Reader as ImageReader;
+        let mut reader = ImageReader::new(Cursor::new(&data));
+        if ty == proto::PackageType::UnknownImageFile as i32 {
+            reader = reader
+                .with_guessed_format()
+                .map_err(image::error::ImageError::IoError)?;
+        } else if ty == proto::PackageType::Jpeg as i32 {
+            reader.set_format(image::ImageFormat::Jpeg);
+        } else if ty == proto::PackageType::Png as i32 {
+            reader.set_format(image::ImageFormat::Png);
+        } else if ty == proto::PackageType::Bmp as i32 {
+            reader.set_format(image::ImageFormat::Bmp);
+        } else {
+            return Err(Error::AvrsError(avrs::error::Error::InvalidParams));
+        }
+        debug!(
+            "analyze_image req: {:?}, image format: {:?}",
+            req.header,
+            reader.format()
+        );
+
+        //往解码器发送帧

@@ -1,0 +1,9 @@
+[book]
+title = "一步一步开发算法仓与核心框架"
+authors = ["算法仓框架学习教程"]
+language = "zh-CN"
+src = "src"
+
+[output.html]
+default-theme = "light"
+fold = { enable = true, level = 1 }

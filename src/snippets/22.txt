@@ -1,0 +1,40 @@
+    async fn exec(&mut self, datas: &BatchInput<'_>) -> Result<mpp::SessionResult> {
+        let batch_size = datas.nbytes() / self.input_size();
+
+        let padding = self.padding;
+        let batch_size = if padding {
+            self.max_batch_size
+        } else {
+            batch_size
+        };
+        let mut config = match self.config.is_some() {
+            // borrow_input
+            true => self.config.take().unwrap(),
+            // bind_input
+            false => self.session.config(batch_size),
+        };
+
+        let image_mem = datas.to_tensor(&mut self.data.1, padding).await?;
+
+        // 在原 DataCache 预处理完成后读取真实 image_mem；随后原代码仍会绑定并执行同一 Tensor。
+        #[cfg(feature = "image_rs")]
+        if let Some(pending) = self.inference_dump.as_mut() {
+            // 保存全部真实 batch 样本，固定模型 batch 中额外的 padding 槽位不会落盘。
+            pending.capture_tensor(&image_mem.view(), self.axes_order, datas.batch_num());
+        }
+
+        // println!("img mem shape: {:?}", image_mem.shape());
+        if let Some((idx, tensor)) = self.idx.as_ref() {
+            // 带 tensor_cache indexed_tensor 的都是 bind 模式
+            // FIXME: wait for mpp to fix this type ambiguity
+            // println!("model input num: {:?}", config.count_inputs());
+            config.bind_input::<i32>(*idx, tensor.sub(0, 0, batch_size));
+        };
+
+        if self.debug_mode {
+            if self.axes_order == AxesOrder::NHWC && *PPLCORE_STD_INFERENCE_DUMP_IMAGE {
+                #[allow(unused_variables)]
+                let image = &datas.data()[0].0[0];
+                #[cfg(feature = "image_rs")]
+                if image.as_mpp_ref().dtype() == mpp::DTypeRef::uint8().into() {
+                    let image = image_mem.to_image(

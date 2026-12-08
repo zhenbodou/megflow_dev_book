@@ -1,0 +1,19 @@
+    pub async fn subscribe(&self) -> (u64, Listener) {
+        let (s, r) = oneshot::channel();
+        let id = self.id.fetch_add(1, Ordering::Relaxed);
+        self.subs.lock().await.insert(id, s);
+        (id, r)
+    }
+
+    pub async fn clear(&self) {
+        self.subs.lock().await.clear();
+    }
+
+    pub async fn dispatch(&self, id: u64, event: AnalyzeImageResponse) {
+        if let Some(sender) = self.subs.lock().await.remove(&id) {
+            sender.send((id, event)).ok();
+        } else {
+            log::error!("request disconnected!");
+        }
+    }
+}

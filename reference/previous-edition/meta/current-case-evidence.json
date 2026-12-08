@@ -1,0 +1,235 @@
+{
+  "status": "checked_existing_evidence",
+  "image": "ampregistry.megvii-inc.com/mf-building-bw10-video-image:3.0.0-A01.49e5ac1e.build20261208110104",
+  "digest_from_record": "sha256:57668f9b7ae080512f9a8635ff1c450259d266b3284145162e2607bd4016af45",
+  "remote_registry_rechecked": false,
+  "evidence": {
+    "configs/v3.0.0/bw10/image/fire.json": {
+      "bytes": 1590,
+      "sha256": "a568c84c6ad3065525eab443311a79d11c1202e72de42378112d3c3d42806a46"
+    },
+    "configs/v3.0.0/bw10/video/fire.json": {
+      "bytes": 2902,
+      "sha256": "ad7f49af726c2eac52de69d9f971d351ff8f9ce3c14eaca118513e92c8d4dcda"
+    },
+    "dist/bw10/pure-fire-delivery.json": {
+      "bytes": 5971,
+      "sha256": "27d758a0a9b6ee307d9f6ae02da1fe47e4b335cb7ffddeae1bfad65f91b3403a"
+    },
+    "dist/bw10/pure-fire-pack.log": {
+      "bytes": 38555,
+      "sha256": "cba8dbdd968578a61edc35dc046fc6e785a62c6e2ce55b4799c17a393269dcc9"
+    },
+    "dist/bw10/pure-fire-pplinf-image.log": {
+      "bytes": 10995,
+      "sha256": "dc3dc358ac1395ecb3e7f2f0ab20a107ed629db8f71de04e4aa19c24830b4012"
+    },
+    "dist/bw10/pure-fire-pplinf-video.log": {
+      "bytes": 11434,
+      "sha256": "d0eaf4768d3272f18558aa64d89b3f0513ef3927e7243adddc5b850fe7f6633f"
+    },
+    "dist/mf-building-bw10-video-image_V3.0.0.A01.build20261208110104/aipaas/mf-building-bw10-video-image-thin@3.0.0-A01.tar": {
+      "bytes": 163840,
+      "sha256": "f670588ac835c0412e111838d2cbc907057a33c2f1bb7ec4b2eb2c8c42430c7a"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/0.log": {
+      "bytes": 28326,
+      "sha256": "aa5d00b624ee47ef017c2b7d9195375d429837dcfbd3b40eb5953065e4190467"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/0.run.json": {
+      "bytes": 447,
+      "sha256": "65b35bcee893c387007d145acd356422b9a8aea441584ffdb8664beeb968d96f"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/1.log": {
+      "bytes": 2430,
+      "sha256": "309a4653c2d76ef3cef226337c59df0d846818b064e809f193611c23ba5c0a70"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/1.run.json": {
+      "bytes": 446,
+      "sha256": "53bfde2a85be19fd84351d36f9bce8550d3dc1cf39af621bbfda1d6691ea3135"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/2.log": {
+      "bytes": 2099,
+      "sha256": "7ddd1e5a07f3b9f34401b3f3865c355e0041bd2f053e4e60a3295146dde148b0"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/2.run.json": {
+      "bytes": 446,
+      "sha256": "f376f367492bf3bc58c4b29fe0d12485dbb1667b957bf3bf642361d0c1005738"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/3.log": {
+      "bytes": 2255,
+      "sha256": "4bef05532dd11c44aaa05695abb86cb82747c49e7156bfe1a1dcf3f681c306b9"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/pplinf_logs/3.run.json": {
+      "bytes": 447,
+      "sha256": "10b9138b04884e2e7c916866acfc4e31dfcf1d68a25072f71f5725ed79ca8e36"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/fire/output.cvp": {
+      "bytes": 246,
+      "sha256": "d9b46281ffb9130c9539420f8937a053224fa612ffc39d96b09d439b6cd32c07"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/joint/output.cvp": {
+      "bytes": 717,
+      "sha256": "3b894b37f8131fdce36e836338fce7fd102e5806c12567c5f832e25a654cc3c5"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/uncleaned_car/output.cvp": {
+      "bytes": 255,
+      "sha256": "aae152802dcd8cbe13b333a58e68e622feefef1cb5dadd6ee2d85c565edda06c"
+    },
+    "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/uncovered_skin/output.cvp": {
+      "bytes": 756,
+      "sha256": "609526b371884ff6a3118c201bbb4a564ac46b0e81a5ece67db8d0346781696d"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/0.log": {
+      "bytes": 336735,
+      "sha256": "53ef16c7f58a3d047377c33ac3d1db6c2d2393a07aa1cd3534d4097f521e5eba"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/0.run.json": {
+      "bytes": 446,
+      "sha256": "5f0eb01b74dc8912412ed896205f7a6c2aaa243855dfc0f37c9153a850c65bf2"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/1.log": {
+      "bytes": 112113,
+      "sha256": "1ef4c3b7b7db6eebdeb98975ec5465d983d8af1e8804fec259d894dde5369a97"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/1.run.json": {
+      "bytes": 447,
+      "sha256": "91c3992a7fd18084ed51f93ddbc35adec5eab24799d8e2b46637c7a60323c0ad"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/2.log": {
+      "bytes": 112530,
+      "sha256": "7965a6552d66ffb36a358b210919e480f448cbb6a24c1822ba7596485edccfd7"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/2.run.json": {
+      "bytes": 447,
+      "sha256": "b51f7188e2f8a3b0df96729a40eeb08d953c4a0e373b45c0921651f9cd916600"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/3.log": {
+      "bytes": 111075,
+      "sha256": "26604eb92fcbe461a36896b70eac73eb9d99c7e9a2d1ce265c9454f36cf61a39"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/pplinf_logs/3.run.json": {
+      "bytes": 446,
+      "sha256": "a4729391f6aeaff1f5458d2f5631aea59e35540ff8696a5ae299a30b6b4cc8d2"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/fire/output.cvp": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/joint/output.cvp": {
+      "bytes": 30055,
+      "sha256": "95d290146738447e3d243d285087eb5766a64b9af37f0e383653be17a4580271"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/uncleaned_car/output.cvp": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/uncovered_skin/output.cvp": {
+      "bytes": 29306,
+      "sha256": "b7310ea5afe9867f70e5cd0366c82a8f309b50c904584ba6325c7216383dc1f1"
+    },
+    "ppls/v3.0.0/building_bw10.graph.py": {
+      "bytes": 5319,
+      "sha256": "76a933a8bc5aea36ce3b6cb2207afa0c48d3bcda3786dc5b6b0111f169589497"
+    },
+    "ppls/v3.0.0/bw10/building_all.toml": {
+      "bytes": 60717,
+      "sha256": "3df0b9bfb569573b49853fbd4e174cc0b7db77e011cfc22b1441a425b255a92d"
+    },
+    "tests/pplinf.bw10.verified.yaml": {
+      "bytes": 2737,
+      "sha256": "6df9918c76193d8963caabb09df0bd5782b20237847a4dcdcf2d27b2f5e07840"
+    }
+  },
+  "cases": [
+    {
+      "mode": "image",
+      "case": "joint",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {
+        "UNCOVERED_SKIN": 1
+      },
+      "cvp_messages": 1,
+      "client_frames_from_record": 0,
+      "raw_detections": null,
+      "output": "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/joint/output.cvp"
+    },
+    {
+      "mode": "image",
+      "case": "uncovered_skin",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {
+        "UNCOVERED_SKIN": 1
+      },
+      "cvp_messages": 1,
+      "client_frames_from_record": 0,
+      "raw_detections": null,
+      "output": "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/uncovered_skin/output.cvp"
+    },
+    {
+      "mode": "image",
+      "case": "uncleaned_car",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {},
+      "cvp_messages": 1,
+      "client_frames_from_record": 0,
+      "raw_detections": null,
+      "output": "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/uncleaned_car/output.cvp"
+    },
+    {
+      "mode": "image",
+      "case": "fire",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {},
+      "cvp_messages": 1,
+      "client_frames_from_record": 0,
+      "raw_detections": null,
+      "output": "dist/test/bw10/image/inf/building_bw10_image_joint/testcases/fire/output.cvp"
+    },
+    {
+      "mode": "video",
+      "case": "joint",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {
+        "UNCOVERED_SKIN": 41
+      },
+      "cvp_messages": 41,
+      "client_frames_from_record": 1480,
+      "raw_detections": null,
+      "output": "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/joint/output.cvp"
+    },
+    {
+      "mode": "video",
+      "case": "uncovered_skin",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {
+        "UNCOVERED_SKIN": 40
+      },
+      "cvp_messages": 40,
+      "client_frames_from_record": 468,
+      "raw_detections": null,
+      "output": "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/uncovered_skin/output.cvp"
+    },
+    {
+      "mode": "video",
+      "case": "uncleaned_car",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {},
+      "cvp_messages": 0,
+      "client_frames_from_record": 487,
+      "raw_detections": null,
+      "output": "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/uncleaned_car/output.cvp"
+    },
+    {
+      "mode": "video",
+      "case": "fire",
+      "exit_code_from_run_json": 0,
+      "alarm_events_recounted": {},
+      "cvp_messages": 0,
+      "client_frames_from_record": 476,
+      "raw_detections": null,
+      "output": "dist/test/bw10/video/inf/building_bw10_video_joint/testcases/fire/output.cvp"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,40 @@
+impl FilterBase for RoiFilter {
+    fn new(name: String, params: Value) -> Self {
+        let judge_position_helper = JudgePositionHelper::get_judge_position_helper(&params);
+        Self {
+            name,
+            judge_position_helper,
+        }
+    }
+    fn name(&self) -> &str {
+        &self.name
+    }
+    fn run(
+        &mut self,
+        item_results: &mut ItemList<'_>,
+        _: &AlarmRule,
+        internal_info: &mut AlarmIntermediateInfo,
+        _: &mut RelatedItems,
+    ) {
+        item_results.retain(|item| {
+            let roi = internal_info.current_roi.as_ref().unwrap();
+            // 只有 Polygon roi 才可做 roi_filter，其他的默认不过滤
+            if roi.roi_type() != &RoiType::Polygon {
+                return true;
+            }
+            let (_, position_type) = self
+                .judge_position_helper
+                .judge_position_type(roi, &item.rect.into());
+            debug!(
+                "current roi {:?}, rect postion {:?}",
+                roi.id(),
+                position_type
+            );
+            let status = position_type == PositionType::InPolygon;
+            if *PPLCORE_RS_DESCRIBE {
+                describe_filter(self.name.to_owned(), item.item_id, status, internal_info);
+            }
+            status
+        })
+    }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" role="img" aria-labelledby="title desc">
+  <title id="title">AlarmV2 过滤链</title>
+  <desc id="desc">从 FrameResult items 到 itemresult、大小、mask、属性阈值、ROI、时长、冷却、后处理输出的顺序，以及 describe 证据。</desc>
+  <rect width="980" height="380" fill="#f8fafc"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="22" fill="#1f2d3d">AlarmV2：候选如何一步步变成报警</text>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3f8f57"/>
+    </marker>
+  </defs>
+  <g font-family="sans-serif" font-size="12">
+    <rect x="20" y="70" width="120" height="50" rx="7" fill="#e8f1fb" stroke="#4a7fb5"/>
+    <text x="32" y="92" fill="#1f2d3d">FrameResult</text>
+    <text x="32" y="109" fill="#5b6b7c">items</text>
+
+    <rect x="160" y="70" width="120" height="50" rx="7" fill="#fff4e5" stroke="#c9822b"/>
+    <text x="172" y="92" fill="#1f2d3d">itemresult</text>
+    <text x="172" y="109" fill="#5b6b7c">category</text>
+
+    <rect x="300" y="70" width="110" height="50" rx="7" fill="#fff4e5" stroke="#c9822b"/>
+    <text x="312" y="92" fill="#1f2d3d">size/mask</text>
+    <text x="312" y="109" fill="#5b6b7c">几何</text>
+
+    <rect x="430" y="70" width="120" height="50" rx="7" fill="#eaf7ee" stroke="#3f8f57"/>
+    <text x="442" y="92" fill="#1f2d3d">属性阈值</text>
+    <text x="442" y="109" fill="#5b6b7c">skin / clean</text>
+
+    <rect x="570" y="70" width="90" height="50" rx="7" fill="#eaf7ee" stroke="#3f8f57"/>
+    <text x="582" y="92" fill="#1f2d3d">ROI</text>
+    <text x="582" y="109" fill="#5b6b7c">区域</text>
+
+    <rect x="680" y="70" width="110" height="50" rx="7" fill="#eef0ff" stroke="#5b5fb5"/>
+    <text x="692" y="92" fill="#1f2d3d">时长/冷却</text>
+    <text x="692" y="109" fill="#5b6b7c">track/ROI</text>
+
+    <rect x="810" y="70" width="140" height="50" rx="7" fill="#f2eef9" stroke="#7a5fa8"/>
+    <text x="822" y="92" fill="#1f2d3d">postprocess</text>
+    <text x="822" y="109" fill="#5b6b7c">target / custom</text>
+
+    <g stroke="#3f8f57" stroke-width="2" marker-end="url(#f)">
+      <path d="M 140 95 L 158 95"/>
+      <path d="M 280 95 L 298 95"/>
+      <path d="M 410 95 L 428 95"/>
+      <path d="M 550 95 L 568 95"/>
+      <path d="M 660 95 L 678 95"/>
+      <path d="M 790 95 L 808 95"/>
+    </g>
+  </g>
+  <g font-family="sans-serif" font-size="13">
+    <rect x="24" y="160" width="920" height="80" rx="10" fill="#ffffff" stroke="#9aa7b5"/>
+    <text x="44" y="186" font-size="15" fill="#1f2d3d">describe：在 retain 之前记录每个候选</text>
+    <text x="44" y="210" fill="#33475b">candidate item=17 category=body score=0.92 track=42</text>
+    <text x="44" y="229" fill="#33475b">  multicrop_threshold_filter DROP reduced=0.42 thr=0.50</text>
+    <rect x="24" y="266" width="920" height="80" rx="10" fill="#fdecec" stroke="#b54a4a"/>
+    <text x="44" y="292" font-size="15" fill="#1f2d3d">零报警不是运行失败</text>
+    <text x="44" y="316" fill="#33475b">按层检查：服务 → 帧 → 检测 → 属性 → 过滤 → event^^target → 输出</text>
+    <text x="44" y="335" fill="#33475b">不要从“调低阈值”开始；先确定候选停在哪一层。</text>
+  </g>
+</svg>

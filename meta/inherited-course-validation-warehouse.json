@@ -1,0 +1,18 @@
+{
+  "scope": "book and CPU teaching experiments, not framework/device integration",
+  "group": "warehouse",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "records": [
+    {
+      "label": "real warehouse slice lab",
+      "command": [
+        "bash",
+        "labs/warehouse-slice/run_lab.sh"
+      ],
+      "exit": 0,
+      "seconds": 4.155,
+      "stdout": "== START (expected failure: config only) ==\ncreated configs/v3.0.0/bw10/image/uncovered_skin_lab.json (graph.py NOT wired)\ncreated configs/v3.0.0/bw10/video/uncovered_skin_lab.json (graph.py NOT wired)\nFAIL: expected one uncovered_skin_lab AlarmV2 per mode (2), got 0; alarms=6\n   image uncovered_skin_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.vW7Bcz/configs/v3.0.0/bw10/image/uncovered_skin.json\n   image uncleaned_car_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.vW7Bcz/configs/v3.0.0/bw10/image/uncleaned_car.json\n   image fire_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.vW7Bcz/configs/v3.0.0/bw10/image/fire.json\n   video uncovered_skin_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.vW7Bcz/configs/v3.0.0/bw10/video/uncovered_skin.json\n   video uncleaned_car_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.vW7Bcz/configs/v3.0.0/bw10/video/uncleaned_car.json\n   video fire_alert /data/algorithm_warehouse/megflow-framework-from-scratch-book/labs/.work/warehouse-slice.vW7Bcz/configs/v3.0.0/bw10/video/fire.json\nexit=1\n== SOLUTION (expected pass: config + graph) ==\ncreated configs/v3.0.0/bw10/video/uncovered_skin_lab.json and wired AlertGraph\n{\"alarms\": 8, \"new_event\": {\"ai-paas\": \"UNCOVERED_SKIN_LAB\", \"legacy\": \"uncovered_skin_lab\"}, \"shared_skin_nodes\": 2}\nexit=0\nLAB OK: start missing card, solution reused skin stem and generated the new AlarmV2\n",
+      "stderr": ""
+    }
+  ]
+}

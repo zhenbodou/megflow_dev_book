@@ -1,0 +1,40 @@
+pub(crate) fn load_static(
+    local_key: u64,
+    graph_name: &str,
+    config: &crate::config::interlayer::Node,
+) -> Result<Vec<Box<dyn Actor>>> {
+    let ty = &config.entity.ty;
+    if let Some(node) = NodeSlice::registry_local().get(local_key).get(ty) {
+        (0..config.cloned.unwrap_or(1))
+            .map(|_| (node.cons)(config.entity.name.clone(), &config.entity.args))
+            .collect()
+    } else if let Some(graph) = GraphSlice::registry_local().get(local_key).get(ty) {
+        (0..config.cloned.unwrap_or(1))
+            .map(|_| {
+                (graph.cons)(
+                    format!("{}::{}", graph_name, config.entity.name),
+                    &config.entity.args,
+                )
+            })
+            .map(|g| g.map(|g| Box::new(g) as Box<dyn Actor>))
+            .collect()
+    } else {
+        bail!("unexpected node type {:?}", config.entity.ty)
+    }
+}
+
+pub(crate) fn inputs(local_key: u64, ty: &str) -> Result<Vec<config::PortInfo>> {
+    if let Some(node) = NodeSlice::registry_local().get(local_key).get(ty) {
+        Ok(node.info.inputs.clone())
+    } else if let Some(graph) = GraphSlice::registry_local().get(local_key).get(ty) {
+        Ok(graph.info.inputs.clone())
+    } else {
+        bail!("unexpected node type [{}]", ty)
+    }
+}
+
+pub(crate) fn outputs(local_key: u64, ty: &str) -> Result<Vec<config::PortInfo>> {
+    if let Some(node) = NodeSlice::registry_local().get(local_key).get(ty) {
+        Ok(node.info.outputs.clone())
+    } else if let Some(graph) = GraphSlice::registry_local().get(local_key).get(ty) {
+        Ok(graph.info.outputs.clone())

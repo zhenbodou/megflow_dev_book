@@ -1,0 +1,40 @@
+[package]
+# 算法通用基本信息
+# 参考 package 一节定义 https://git-core.megvii-inc.com/coreteam/megflow-pack/-/tree/master/#package-required
+name = "mf-building-bw10-video-image" # 算法名称
+version = "3.0.0"                          # 算法版本
+device = "bw10"                           # 设备类型，例如 mc40, a2, bw10
+type = "server"                            # 包类型，embedded 为嵌入式，server 为服务端
+stage = "A01"
+authors = "megvii"                         # 作者名字
+format_name = false
+# 算法描述：算法的发版说明，wiki 链接等
+description = "Megflow Building Algo application"
+
+[publish]
+# 编译、打包相关参数
+# 参考 publish 一节定义 https://git-core.megvii-inc.com/coreteam/megflow-pack/-/tree/master/#asset
+target = "x86_64-unknown-linux-gnu"      # 目标平台
+docker_registry = "docker.megvii-inc.com" # 镜像仓库
+
+[publish.whl]
+# 编译 whl 包中的 megflow.so 时使用的镜像
+build_image = "docker.megvii-inc.com/ubuntu18.04-python3.8-rust:0.0.2"
+# 编译 whl 包中的 megflow.so 时，打开的 rust features
+features = ["python"]
+
+[publish.image]
+# 打包镜像时的基础 dockerfile 路径, type 为 image 时必填
+base_dockerfile = "specs/v3.0.0/bw10/Dockerfile"
+# 也可以使用一个镜像名替代 base_dockerfile
+# base_image = "docker.megvii-inc.com/cuda:10.1-cudnn7-trt6-devel-ubuntu18.04"
+# 为支持北安协，必须使用ubuntu20.04
+
+[publish.image.assets]
+# 算法依赖的资源文件，把哪些文件放进镜像中
+# 参考 assets 一节定义 https://git-core.megvii-inc.com/coreteam/megflow-pack/-/tree/master/#asset
+app = { path = "app", keep_layout = true }
+nodes = { path = "nodes", keep_layout = true }
+configs = { path = "configs/v3.0.0/bw10/", keep_layout = true }
+models = { path = "models/bw10", keep_layout = true }
+libs = { path = "libs/bw10", rename = "libs" }

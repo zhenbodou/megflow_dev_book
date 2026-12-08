@@ -1,0 +1,40 @@
+pub struct EnvelopeInfo {
+    /// A flag to represent whether skipped
+    pub skipped: bool,
+    /// Batching weight
+    pub weight: Option<usize>,
+    /// Sequence id, and could be repeat
+    pub partial_id: Option<u64>,
+    /// Address where the envelope comes from
+    pub from_addr: Option<u64>,
+    /// Address where the envelope send to
+    pub to_addr: Option<u64>,
+    /// Address where the envelope transfer to
+    pub transfer_addr: Option<u64>,
+    /// Extra data
+    pub extra_data: Option<Arc<dyn Any + Send + Sync>>,
+}
+/// `Envelope<M>` is a type that contains a info:`EnvelopeInfo` and a message:`M`
+///
+/// # Examples
+///
+/// ```
+/// # use std::error::Error;
+/// # use flow_rs::envelope::*;
+/// # fn main() -> Result<(), Box<dyn Error>>{
+/// let envelope = Envelope::new(1usize);
+/// let mut sealed_envelope = envelope.seal();
+/// assert!(sealed_envelope.downcast_mut::<Envelope<usize>>().is_some());
+/// let mut envelope = sealed_envelope.downcast_mut::<Envelope<usize>>().unwrap().take();
+/// let msg = envelope.unpack();
+/// assert_eq!(msg, 1);
+/// #
+/// #     Ok(())
+/// # }
+/// ```
+pub struct Envelope<M> {
+    info: EnvelopeInfo, // cow
+    msg: Option<M>,
+}
+
+impl<M> Envelope<M>

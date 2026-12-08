@@ -1,0 +1,40 @@
+    fn new(name: String, args: &Args) -> Result<Self> {
+        let args = param_json_to_args(args, true);
+        let mut params: Params = args["params"]
+            .clone()
+            .try_into()
+            .with_context(|| format!("in node {name}"))?;
+        let batch_size = params.batch_size;
+        let debug_mode = debug_inference(name.as_str(), &args);
+
+        // 是否使用 borrow_input 的模式处理模型前处理
+        // 默认使用 borrow_input 模式
+        let mut borrow_input = match args.get("borrow_input") {
+            Some(val) => val.as_bool().unwrap(),
+            None => true,
+        };
+
+        let mut model_params = params
+            .others
+            .as_table_mut()
+            .unwrap()
+            .remove("model_params")
+            .unwrap();
+
+        let model_param_info = model_params.clone();
+
+        if let Some(table) = model_params.as_table_mut() {
+            table.insert("batch_size".into(), Arg::Integer(params.batch_size as _));
+            table.insert("debug_mode".into(), Arg::Boolean(debug_mode));
+            table.insert("name".into(), Arg::String(name.clone()));
+        };
+
+        let model = Model::new(&name, model_params, borrow_input)
+            .with_context(|| format!("in node {name} when load model"))?;
+
+        // overwrite borrow_input
+        // ModelSession 会自动读取模型输入类型看是不是 UINT8 来决定能不能 borrow_input
+        borrow_input = model.borrow_input;
+
+        //monitor新增
+        let monitor_profiler = if monitor_actived() {

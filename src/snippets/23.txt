@@ -1,0 +1,40 @@
+pub trait Filler: Sync {
+    /// 返回当前 Filler 会写入 ItemResult 的分类域和回归域，供并发安全的推理图片转储精确筛选结果。
+    #[cfg(feature = "image_rs")]
+    fn inference_dump_domains(&self, _tag: &str) -> (Vec<String>, Vec<String>) {
+        // 非分类 Filler 默认没有需要声明的域，避免要求所有现有模型实现额外方法。
+        (Vec::new(), Vec::new())
+    }
+
+    /// 返回已处理输出的偏移量
+    #[allow(unused_variables)]
+    fn fill_frame(
+        &self,
+        result_view: &ResultView,
+        mat: &BlobProxy<f64>,
+        frame_result: &mut FrameResult,
+        bind_id: usize,
+    ) -> usize {
+        0
+    }
+
+    #[allow(unused_variables)]
+    fn fill_item(
+        &self,
+        result_view: &ResultView,
+        mat: &BlobProxy<f64>,
+        tag: &str,
+        item_result: &mut ItemResult,
+        frame_height: usize,
+        frame_width: usize,
+    ) {
+    }
+
+    async fn fill<'a>(
+        &self,
+        mut output_list: OutputList<'a>,
+        datas: &[(Vec<&'a Image>, &'a ArcFrameResult)],
+    ) {
+        if output_list.is_empty() || output_list[0].2 == 0 {
+            return;
+        }

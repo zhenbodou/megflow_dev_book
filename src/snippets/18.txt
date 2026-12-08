@@ -1,0 +1,40 @@
+pub trait FrameI {
+    fn id(&self) -> usize;
+    fn origin_width(&self) -> usize;
+    fn origin_height(&self) -> usize;
+    fn display_width(&self) -> usize;
+    fn display_height(&self) -> usize;
+
+    // avrs 中定义的 width / height 实际是 stride_width / stride_height
+    fn width(&self) -> usize;
+    fn height(&self) -> usize;
+    fn fmt(&self) -> PixelFormat;
+    fn pts(&self) -> usize;
+    fn device(&self) -> Device;
+    fn data(&self) -> *const u8;
+    fn set_pts(&mut self, pts: usize);
+
+    // 建议用户直接使用 stride_width / stride_height
+    fn stride_width(&self) -> usize {
+        self.width()
+    }
+
+    fn stride_height(&self) -> usize {
+        self.height()
+    }
+}
+
+pub type Frame = Box<dyn FrameI + Send + Sync>;
+
+pub struct Image {
+    pub data: *const u8,
+    pub device: Device,
+    pub format: PixelFormat,
+    // width, height
+    pub stride_size: (usize, usize),
+    pub display_size: (usize, usize),
+}
+
+unsafe impl Send for Image {}
+unsafe impl Sync for Image {}
+

@@ -1,0 +1,40 @@
+pub async fn pack(
+    id: u64,
+    frame_id: usize,
+    frame: avrs::Frame,
+    header: &proto::AnalyzeImageRequest,
+    task_info: MetaInfo,
+    video_stream_info: Option<&Value>,
+) -> Envelope<ArcFrameResult> {
+    let extra_data = ExtraData {
+        width: frame.width(),
+        height: frame.height(),
+        original_width: frame.origin_width(),
+        original_height: frame.origin_height(),
+        id: id as _,
+        stream_id: header.stream_id.clone(),
+        dev_id: header.device_id,
+    };
+
+    let pts = frame.pts();
+    let start = std::time::SystemTime::now();
+    let recv_ts = start
+        .duration_since(std::time::UNIX_EPOCH)
+        .expect("Time went backwards");
+
+    let mut builder = BlobProxy::builder();
+    if matches!(frame.device().ty, avrs::DeviceType::Cpu) {
+        builder = builder.host_ptr(frame.data() as _);
+    } else {
+        builder = builder.device_ptr(frame.data() as _);
+    }
+    let (width, height) = (frame.width(), frame.height());
+    let (pixel_format, nbytes, stride) = match frame.fmt() {
+        avrs::PixelFormat::BGR => (PixelFormat::BGR, 3 * width * height, 3 * width),
+        avrs::PixelFormat::NV12 => (PixelFormat::Nv12, 3 * width * height / 2, width),
+    };
+    let shape = pixel_format.to_shape(width, height);
+    let blob = builder
+        .shape(&[1, shape[0], shape[1], shape[2]])
+        .with_any(Box::new(frame))
+        .build()

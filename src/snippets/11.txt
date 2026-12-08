@@ -1,0 +1,40 @@
+message AnalyzeImageRequest {
+  Blob blob = 1;
+  string stream_id = 2;
+  // Header describes the information and analysis configuration for the input
+  oneof header {
+    MegStreamHeader stream_header = 3;
+    MegImageHeader image_header = 4;
+  }
+  int32 device_id = 5;
+}
+
+message AnalyzeImageResponse {
+  BaseResponse retcode = 1;
+  // stream_id is invalid on a single picture analysis mode.
+  string stream_id = 2;
+  int32 device_id = 3;
+  // the type of the result is determined by the "image_item.xxxx is Whether to
+  // set up".
+  oneof image_item {
+    // eg: detect result
+    // must in order
+    FrameResult frame_result = 4;
+    // eg: attribute result
+    ItemsResult items_result = 5;
+    // eg: bind_result, need push_bind_enabled == true.
+    BindItemResult bind_result = 6;
+    // only for algocabin
+    AlgoCabinResult algo_cabin_result = 7;
+  }
+  // the size of the original received image
+  // if retcode.error_code == FRAME_SIZE_CHANGE, original_width/original_heigh
+  // is reused as notification "frame size change"
+  uint32 original_width = 8;
+  uint32 original_height = 9;
+  // the size of the algorithm processe image
+  uint32 processed_width = 10;
+  uint32 processed_height = 11;
+  uint32 save_width = 12;
+  uint32 save_height = 13;
+  // only for mc40

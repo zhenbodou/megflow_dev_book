@@ -1,0 +1,40 @@
+    pub fn send(&self, port: &str, mut msg: Frame, user_data: usize) -> Result<()> {
+        msg.pts = msg.frame_id * (1000 / self.fps);
+        let frame_id = msg.frame_id as u64;
+        let resp = rt::block_on(async move { self.pipeline.send(port, msg, user_data).await });
+        if monitor_actived() {
+            if let Ok(_) = resp {
+                rt::block_on(async { self.profiler.prof_algo_send(frame_id).await });
+            }
+        }
+        resp
+    }
+
+    #[allow(dead_code)]
+    pub fn recv(&self, port: &str) -> Result<(AlgoResult, usize)> {
+        let resp = rt::block_on(async { self.pipeline.recv(port).await });
+        if monitor_actived() {
+            if let Ok((ref result, usize)) = resp {
+                let frame_id = result.frame_id as u64;
+                rt::block_on(async { self.profiler.prof_algo_recv(frame_id).await });
+            }
+        }
+        resp
+    }
+
+    pub fn try_recv(&self, port: &str, timeout: u64) -> Result<(AlgoResult, usize)> {
+        rt::block_on(async {
+            let timeout = flow_rs::rt::time::sleep(Duration::from_millis(timeout)).fuse();
+            let recv = self.pipeline.recv(port).fuse();
+            pin_mut!(timeout, recv);
+            select! {
+                _ = timeout => {
+                    Err(types::MMCV_RET_CODE_ENUM::MMCV_RET_EMPTY_RESULT)
+                }
+                msg = recv => {
+                    msg
+                }
+            }
+        })
+    }
+

@@ -1,0 +1,40 @@
+pub type BitWindowMap =
+    HashMap<Roi, HashMap<String, HashMap<String, (Option<usize>, usize, BigUint)>>>;
+
+#[derive(Clone, Default)]
+pub struct DisplayableBitWindowMap(pub BitWindowMap);
+
+impl DisplayableBitWindowMap {
+    fn clear_info_for_track(&mut self, track_id: &String) {
+        for (_roi, map) in self.iter_mut() {
+            for (_event, map) in map.iter_mut() {
+                if map.contains_key(track_id) {
+                    map.remove(track_id);
+                }
+            }
+        }
+    }
+}
+
+impl Display for DisplayableBitWindowMap {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
+        for (roi, inner_map) in &self.0 {
+            write!(f, "ROI: {:?}, ", roi.id())?;
+            for (key1, inner_inner_map) in inner_map {
+                write!(f, "{key1}: ")?;
+                for (key2, (_, curr_window_size, big_uint)) in inner_inner_map {
+                    write!(
+                        f,
+                        "{}, window_size: {}, count_number: {}; ",
+                        key2,
+                        curr_window_size,
+                        big_uint.count_ones()
+                    )?;
+                }
+            }
+        }
+        Ok(())
+    }
+}
+impl Deref for DisplayableBitWindowMap {
+    type Target = HashMap<Roi, HashMap<String, HashMap<String, (Option<usize>, usize, BigUint)>>>;

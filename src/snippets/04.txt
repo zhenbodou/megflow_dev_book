@@ -1,0 +1,40 @@
+//! ## 新版接口最小示例
+//!
+//! ```ignore
+//! #[inputs(inp)]
+//! #[outputs(out)]
+//! #[derive(Node)]
+//! struct MyNode {
+//!     name: String,
+//! }
+//!
+//! #[methods]
+//! impl MyNode {
+//!     // 插件创建函数
+//!     // name: 插件实例名
+//!     // args: 插件配置参数
+//!     fn new(name: String, args: &toml::value::Table) -> Self {
+//!         MyNode {
+//!             name,
+//!             inp: Default::default(),
+//!             out: Default::default(),
+//!         }
+//!     }
+//!
+//!     // 插件执行函数
+//!     async fn exec(&self) {
+//!         if let Ok(envelope) = self.inp.recv::<String>().await {
+//!             self.out.send(envelope).await;
+//!         }
+//!     }
+//! }
+//!
+//! node_register!("MyNode", MyNode);
+//! ```
+//!
+//! ## 新版接口详细说明
+//!
+//! 新版接口与旧版接口最大的不同在于引入了`#[methods]`, 正因如此, 新版接口允许开发者, 根据是否异步/是否返回Result/以及所需参数的不同, 自由组合出不同的接口签名, 这也意味着长期来看, 新版接口更容易保证兼容性, 以`exec`方法为例:
+//!
+//! ```ignore
+//! fn exec(&self, ctx: &Context, res: &ResourceCollection) -> Result<()>;

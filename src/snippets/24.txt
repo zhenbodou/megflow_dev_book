@@ -1,0 +1,40 @@
+struct BuildingBw10FireDetector {
+    params: Params,
+    output_tensor_anchors: HashMap<String, TensorAnchor>,
+    is_nhwc: bool,
+    class_names_enum: Vec<String>,
+}
+
+impl BuildingBw10FireDetector {
+    fn new(arg: Arg) -> Result<Self> {
+        let params: Params = arg.try_into()?;
+        // anchor path 和 model path 一样直接在 toml 里补全
+        let output_tensor_anchors =
+            parse_tensor_anchor(&params.anchor_file_infos, &params.output_infos);
+        // 保证输出和 anchor 的顺序对应
+        let mut anchors = vec![];
+        for output_name in params.output_names.iter() {
+            let Some(anchor) = output_tensor_anchors.get(output_name.as_str()) else {
+                continue;
+            };
+            anchors.push(anchor.array.view());
+        }
+        let is_nhwc = if let Some(output_format) = &params.output_infos[0].output_format {
+            matches!(output_format.as_str(), "NHWC" | "NMC")
+        } else {
+            true
+        };
+
+        let mut class_names_enum = vec![];
+        for output_info in params.output_infos.iter() {
+            let Some(classes) = &output_info.class_names_enum else {
+                continue;
+            };
+            if classes.is_empty() {
+                continue;
+            }
+            class_names_enum = classes.to_owned();
+            break;
+        }
+
+        Ok(Self {

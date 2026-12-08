@@ -1,0 +1,40 @@
+pub struct ChannelStorage {
+    storage: Arc<inner::Channel<SealedEnvelope>>,
+    tx_state: Arc<TxState>,
+    rx_state: Arc<RxState>,
+    name: String,
+}
+
+impl ChannelBase for ChannelStorage {
+    fn is_closed(&self) -> bool {
+        self.storage.queue.is_closed()
+    }
+    fn is_none(&self) -> bool {
+        false
+    }
+    fn close(&self) {
+        self.storage.close();
+    }
+}
+
+impl ChannelStorage {
+    pub fn new(cap: usize, ty: config::MsgTypeId, name: String) -> Result<Self> {
+        if matches!(ty, config::MsgTypeId::Template(_)) {
+            bail!("Unrecognized template type.");
+        }
+        Ok(ChannelStorage {
+            storage: if cap > 0 {
+                inner::bounded(cap)
+            } else {
+                inner::unbounded()
+            },
+            tx_state: Arc::new(TxState {
+                ty,
+                ..Default::default()
+            }),
+            rx_state: Arc::new(RxState {
+                ty,
+                ..Default::default()
+            }),
+            name,
+        })

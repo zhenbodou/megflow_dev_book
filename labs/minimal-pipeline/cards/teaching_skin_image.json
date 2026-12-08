@@ -1,0 +1,26 @@
+{
+  "_teaching_simulation": true,
+  "_source": "Simplified from megflow-building-std/configs/v3.0.0/bw10/image/uncovered_skin.json; temporal filters removed.",
+  "alarms": [
+    {
+      "event_type": {"ai-paas": "UNCOVERED_SKIN", "legacy": "uncovered_skin"},
+      "target_type": {"ai-paas": "PERSON", "legacy": "person"},
+      "filters": [
+        {"process_name": "itemresult_filter", "params": {"expression": "category == 'body'"}},
+        {"process_name": "rect_size_filter", "params": {"min_width": 20, "min_height": 40}}
+      ],
+      "output_type": "item"
+    }
+  ],
+  "alarm_type": "general_alarm",
+  "fps": 2,
+  "preprocess": [
+    {"process_type": "preprocess", "process_name": "set_frame_id"},
+    {"process_type": "preprocess", "process_name": "set_event_and_target"}
+  ],
+  "filters": [
+    {"process_name": "mask_filter", "params": {}},
+    {"process_name": "multicrop_threshold_filter", "params": {"attr_domain_name": "skin", "class_name": "skin.uncovered", "default_thr": 0.5}},
+    {"process_name": "roi_filter", "params": {}}
+  ]
+}

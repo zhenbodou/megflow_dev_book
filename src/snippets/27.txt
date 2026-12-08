@@ -1,0 +1,40 @@
+    fn run(
+        &mut self,
+        frame_result: &mut Dr<FrameResult>,
+        rule: &AlarmRule,
+        schema_version: &SchemaVersion,
+    ) {
+        debug!(
+            "executing frame_result.frame_id {:?}, frame_result.usr_frame_id {:?}",
+            frame_result.frame_id, frame_result.usr_frame_id
+        );
+
+        //monitor新增
+        if monitor_actived() {
+            if let Some(ref profile) = self.profile {
+                if !profile
+                    .is_associate_stream
+                    .load(std::sync::atomic::Ordering::Relaxed)
+                {
+                    let card_name = if !self.config.alarms.is_empty() {
+                        let event_type_schema = self.config.alarms[0].event_type.clone();
+                        event_type_schema.get(schema_version)
+                    } else {
+                        "未配置alarms".to_string()
+                    };
+
+                    let output_type = if !self.config.alarms.is_empty() {
+                        match self.config.alarms[0].output_type {
+                            AlarmOutputType::Frame => String::from("帧报警"),
+                            AlarmOutputType::Item => String::from("目标报警"),
+                        }
+                    } else {
+                        "未知".to_string()
+                    };
+                    let atom_fps = self.config.atom_fps;
+
+                    profile.record_card_name_and_output_type_fps(card_name, output_type, atom_fps);
+                    if let Some(stream_id) = frame_result.metas_record.get("stream_id") {
+                        if let Ok(config) = serde_json::to_value(self.config.clone()) {
+                            profile.record_filters(collect_general_alarm_filter_names(&config));
+                        }

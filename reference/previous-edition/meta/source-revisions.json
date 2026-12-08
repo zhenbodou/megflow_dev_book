@@ -1,0 +1,16 @@
+{
+  "building": "49e5ac1e949ae923127a08239a616bb22c937578",
+  "stand:aissdk": "5fe2a7e81a9ac58965d9682733c3e3b4496bb512",
+  "stand:avrs": "2a85b927e66a219501df3b40d85fbedf675a9ddb",
+  "stand:glider-service": "f269251dd1dd19308b55b55561d41925570e8069",
+  "stand:megflow": "95f870bfefd48fa31f9cf88320de4cc177985c72",
+  "stand:megflow-mclz": "8bd330766ebd3637fdc8315c36af390d36f1560c",
+  "stand:megsdk-mpp": "6f3c3f6296b5eabdab20efc97c27d358eca7b8e8",
+  "stand:mmcv": "8a9042d1b8c08451347f43cb741df230f6d325f1",
+  "stand:mpp-dev": "cb8db475a2e35a67ec72e74cb4e7fbe14dc3c241",
+  "stand:pplcore-rs": "76ee5a6e92dceb68b6fec0d42da139baaf6a667f",
+  "stand:pplcore-rs-std": "0a71d45f0435f63547fae3471aba50a25953ae98",
+  "stand:pplcore-template": "e5b56d6a6bfaf5f557ace63149a2c41f7d98f178",
+  "stand:pplinf": "fc4d9a4ffefb808983d694c6264fb4d74ed3af85",
+  "stand:pplpack": "4385c3e6856f0c65812d059bd03e6923709e5709"
+}

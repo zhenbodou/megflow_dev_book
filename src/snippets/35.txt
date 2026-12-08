@@ -1,0 +1,40 @@
+        let last_task_info = self.task_info();
+        let task_info = if self.reuse {
+            if task_info_str != last_task_info {
+                info!(
+                    "stream [{}, reuse] reset customSettings from send, task_info: {task_info_str}",
+                    self.name
+                );
+                *last_task_info = task_info_str.to_owned();
+                let mut full_task_info = parse_task_info(task_info_str);
+                let task_info = full_task_info.remove("custom_settings").unwrap();
+                let task_info = match task_info {
+                    serde_json::Value::Object(map) => map,
+                    _ => unreachable!(),
+                };
+                let mut reboot_count = self.reboot_count.lock().await;
+                // wait for pipeline to finish
+                let l = self.event.listen();
+                self.input().close();
+                l.await;
+
+                // create new pipeline
+                let mut args = self.args.clone();
+                args.insert("task_info".to_owned(), Arg::Table(jmap2tmap(task_info)));
+                let (inp, out) = self
+                    .builder
+                    .build_graph(args, self.pipeline_name.clone())
+                    .await
+                    .unwrap();
+
+                // swap pipeline
+                // it is safe because we keep the lock(reboot_count)
+                unsafe {
+                    let _ = Box::from_raw(
+                        self.inp
+                            .swap(Box::into_raw(Box::new(inp)), Ordering::SeqCst),
+                    );
+                    let _ = Box::from_raw(
+                        self.out
+                            .swap(Box::into_raw(Box::new(out)), Ordering::SeqCst),
+                    );

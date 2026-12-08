@@ -1,0 +1,40 @@
+    async fn create_stream(&self, req: proto::CreateStreamRequest) -> Result<()> {
+        let unexpected_in = |field: &str| Error::UnexpectedValueInField(field.to_owned());
+        let params = stream::StreamParams::new(
+            req.stream_info
+                .ok_or_else(|| unexpected_in("stream_info"))?,
+        );
+
+        let mut streams = self.streams.write().await;
+        if streams.is_stream_exists(&params.info.stream_id) {
+            error!("Stream has already exists,cannot create");
+        }
+
+        if self
+            .video_ppl
+            .as_ref()
+            .map(|name| name == &params.info.pipeline_name)
+            .unwrap_or(false)
+        {
+            let stream = self.build_pipeline(true, &params).await?;
+            streams.add_stream(params, stream);
+        } else if self
+            .image_ppl
+            .as_ref()
+            .map(|name| name == &params.info.pipeline_name)
+            .unwrap_or(false)
+        {
+            let stream = self.build_pipeline(false, &params).await?;
+            streams.add_stream(params, stream);
+        } else {
+            streams.add_lazy_stream(params);
+        }
+
+        Ok(())
+    }
+
+    async fn delete_stream(&self, req: proto::DeleteStreamRequest) -> Result<()> {
+        let stream_id = req.stream_id;
+
+        let mut streams = self.streams.write().await;
+        streams.async_stop(&stream_id).await;

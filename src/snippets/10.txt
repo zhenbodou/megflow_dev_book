@@ -1,0 +1,40 @@
+    g = Graph(
+        config_path=config_path,
+        plugin_path="./nodes",
+        dynamic_str=dynamic_str,
+        dump=False,
+        debug=debug_config,
+    )
+
+    print("Server started!!!")
+
+    g.wait()
+    finalize()
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--toml", help="toml path")
+    parser.add_argument("--port", default=8424)
+    parser.add_argument("--demod-addr", default="localhost:8423")
+    parser.add_argument("--decode-interval", default=0, help=" with frame count")
+    parser.add_argument("--max-streams", default=3)
+    parser.add_argument(
+        "--key-frame-only",
+        action="store_true",
+        help="whether to decode key frame only",
+    )
+    parser.add_argument("--glider", action="store_true", help="if use glider")
+    args = parser.parse_args()
+
+    decode_interval = int(args.decode_interval)
+
+    instance_id = os.environ.get("INSTANCE_ID", "")
+    port = os.environ.get("PORT", args.port)
+    gpu_id = os.environ.get("GPU_ID", [0])
+    profiling_mode = os.environ.get("PROFILING_MODE", None)
+
+    print("use cv-proto")
+
+    # TODO: apply key frame only param
+

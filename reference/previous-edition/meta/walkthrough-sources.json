@@ -1,0 +1,250 @@
+{
+  "scope": "ordered reading anchors; not effective dependency proof or learner completion",
+  "entries": [
+    {
+      "repo": "megflow",
+      "path": "flow-rs/src/config/parser.rs",
+      "root": "/data/code/megflow_stand/megflow",
+      "sha256": "90504143fc80717889a08fb6d815cf61c7b6b5eb218e99a67b2059dd60af3a4c",
+      "lines": 207
+    },
+    {
+      "repo": "megflow",
+      "path": "flow-rs/src/config/mod.rs",
+      "root": "/data/code/megflow_stand/megflow",
+      "sha256": "08962d458ac5c8ff5711b5c48be4fbc53027caada83d8f26d45afe8780357cc4",
+      "lines": 302
+    },
+    {
+      "repo": "megflow",
+      "path": "flow-rs/src/node/mod.rs",
+      "root": "/data/code/megflow_stand/megflow",
+      "sha256": "bdc1872d98da38a33fb62af3a392040830745ecb40e169b928b7ee84f4a942f5",
+      "lines": 181
+    },
+    {
+      "repo": "megflow",
+      "path": "flow-rs/src/node/shared/runner.rs",
+      "root": "/data/code/megflow_stand/megflow",
+      "sha256": "d5b2a9636a9181c6095b5b47e4f97842ced6b034e8d784fac0f5051714a4cbe0",
+      "lines": 235
+    },
+    {
+      "repo": "megflow",
+      "path": "flow-rs/src/channel/storage.rs",
+      "root": "/data/code/megflow_stand/megflow",
+      "sha256": "69be829b8b536110c3bec921c3369c4dadf76750091b186046bc2de55a33b512",
+      "lines": 227
+    },
+    {
+      "repo": "megflow",
+      "path": "flow-plugins/src/glider/pipeline.rs",
+      "root": "/data/code/megflow_stand/megflow",
+      "sha256": "b122f309bebeb1f66faafce2e1c46bef2bd8859d5d352b3e314c7afa4700d0f8",
+      "lines": 289
+    },
+    {
+      "repo": "pplcore-rs",
+      "path": "src/general_alarm_v2/v2/filters/mod.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "sha256": "b158327a569e3a25c82d17bb8b5bc3cdc0d7f24d26adc597010d0b42b7314416",
+      "lines": 171
+    },
+    {
+      "repo": "pplcore-rs",
+      "path": "src/general_alarm_v2/v2/general_alarm.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "sha256": "2e3cf058c51df23e430c4adb4df31d467c66b556bb7a9683335f3837edb7ba02",
+      "lines": 516
+    },
+    {
+      "repo": "pplcore-rs",
+      "path": "src/core/alarm.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "sha256": "7f61d7bde666b27f4c2f6a211382586374b36d42c417b486ac1df0cf0689b977",
+      "lines": 183
+    },
+    {
+      "repo": "pplcore-rs",
+      "path": "src/nodes/alarm_v2.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "sha256": "5e7e14bc0d8f597a8098e49a16b8a35ffe31f39e30b4074dff0f2e021f821e25",
+      "lines": 161
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/nodes/sync_inference.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "d6d80b2263d768a148bc08711f7692991ba22ff88188b81e6b9ab254b4333d89",
+      "lines": 365
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/models/model/mod.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "267b6971c670b0f17c09e8a681ef7445e486c742d9e2b4a8c7a6dd4fefd83893",
+      "lines": 740
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/models/model/batch_input.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "8f417415747613ff21d853955e25bb53795a21d3f056eab727e469681e5545e1",
+      "lines": 148
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/models/model/data_cache.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "76112325e261be7769d17b57a991e8e4c4d3cda753e8d4ad492cdf3a69035383",
+      "lines": 214
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/utils/parse/model.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "4bed32ed079e031120a4015feaaf64f3dd64d11522ada1c5fff13daddad25c31",
+      "lines": 590
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/core/registry.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "11bd59c8fa802bd21cd90eda636ce9099549f8297debe9eb813f1da6c8aff806",
+      "lines": 48
+    },
+    {
+      "repo": "pplcore-rs-std",
+      "path": "src/models/mod.rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "sha256": "ae58974a368db463f2547b3a8cc3c9b08d4f93ea148b3ef3cd17cd542741aaf0",
+      "lines": 185
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-common/include/interface.h",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "c90f97369a68a1102631fd2734a3c85c29a8a9153a20e334ab85748225eb5a36",
+      "lines": 129
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-common/include/common_struct.h",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "3f993710072bbdea5a704a627ab4db485202e7411cc2e7a5f84c0de47a062a7e",
+      "lines": 155
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-core/src/lib.rs",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "a128e6079e5d454dd26fa12b205c5fb03988a4041e2556cd9773c2d9252bf1f8",
+      "lines": 432
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-core/src/stream.rs",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "4a7dfcf81ebff36e95db899e91cd7ea857691384e3810723fb9187a7f0581706",
+      "lines": 252
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-core/src/dispatcher.rs",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "281ed4b5895a94d167de3cb0e210ea9392445d1a767cb3c4c20c2d368d7ce6b5",
+      "lines": 54
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-core/src/callback.rs",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "443b72f3ccce897b27f9b7f022cc81793b07e464344bf3fb8c12cafc01fd8158",
+      "lines": 21
+    },
+    {
+      "repo": "mmcv",
+      "path": "mmcv-core/src/convert.rs",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "sha256": "af1b5003038b70bb425172b345edb5560c6b6b3d82121dcbab609f94b5f08e9d",
+      "lines": 115
+    },
+    {
+      "repo": "glider-service",
+      "path": "glider-proto/proto/megsdk_service.proto",
+      "root": "/data/code/megflow_stand/glider-service",
+      "sha256": "22eec580f009a3f6b568bf34bfc0e7cbd314c3f2ee037f03339a14f9e5b3d511",
+      "lines": 292
+    },
+    {
+      "repo": "glider-service",
+      "path": "glider-proto/proto/megsdk.proto",
+      "root": "/data/code/megflow_stand/glider-service",
+      "sha256": "2c0fb6a0c113f8f3dc28da282c6da03a671f7631d90d62caae0ab822f7731195",
+      "lines": 992
+    },
+    {
+      "repo": "glider-service",
+      "path": "glider-service/src/service.rs",
+      "root": "/data/code/megflow_stand/glider-service",
+      "sha256": "2e3ea31bb0fe7ed2713e2c134b5826681b77ba4b543d090809d5c1994ecc68ab",
+      "lines": 641
+    },
+    {
+      "repo": "glider-service",
+      "path": "glider-service/src/stream/global_stream.rs",
+      "root": "/data/code/megflow_stand/glider-service",
+      "sha256": "1ab07776276afa0717a1152af7352d6d3525307311387659d7b479f986af3b64",
+      "lines": 158
+    },
+    {
+      "repo": "glider-service",
+      "path": "glider-service/src/pipeline.rs",
+      "root": "/data/code/megflow_stand/glider-service",
+      "sha256": "64c9aef7f7749a1569d09a0eeb2fada823250bc962075207ed2d0c82f24e14aa",
+      "lines": 15
+    },
+    {
+      "repo": "glider-service",
+      "path": "glider-monitor/src/inference_dump.rs",
+      "root": "/data/code/megflow_stand/glider-service",
+      "sha256": "6aa52173765161bf3d38e8abd1c37ccf0d0a39ab7a4a566d4612c1fbd9041859",
+      "lines": 1408
+    },
+    {
+      "repo": "avrs",
+      "path": "src/demux.rs",
+      "root": "/data/code/megflow_stand/avrs",
+      "sha256": "a4b688adf73cf1227b062d015785386aea3eb52afc64982d8a2731b91c38173f",
+      "lines": 18
+    },
+    {
+      "repo": "avrs",
+      "path": "src/codec.rs",
+      "root": "/data/code/megflow_stand/avrs",
+      "sha256": "c393d26631a7503943c2929fa8e1f4b2e3bfa18870d8925f1f926a45f32e124d",
+      "lines": 79
+    },
+    {
+      "repo": "avrs",
+      "path": "src/frame.rs",
+      "root": "/data/code/megflow_stand/avrs",
+      "sha256": "bd63ea40b1cc8f1b0eaff2e18de02afa905e06b6f07682a019e4a6bc602ce9c2",
+      "lines": 91
+    },
+    {
+      "repo": "avrs",
+      "path": "src/registry.rs",
+      "root": "/data/code/megflow_stand/avrs",
+      "sha256": "1695f9b9a416dcdc9c03613365c36a06e343cf689207b40834d7f47c2954fa44",
+      "lines": 44
+    },
+    {
+      "repo": "avrs",
+      "path": "src/backend/mavc/codec.rs",
+      "root": "/data/code/megflow_stand/avrs",
+      "sha256": "9bb1fb78f902656f2e415bd1b0394f0822f89351245ecaee82bf2e9bdc576a9b",
+      "lines": 848
+    }
+  ]
+}

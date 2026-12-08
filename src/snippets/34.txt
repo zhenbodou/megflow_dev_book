@@ -1,0 +1,40 @@
+    async fn recv(&self) -> Option<(u64, proto::AnalyzeImageResponse)> {
+        loop {
+            let out = self.output();
+            if let Ok(mut message) = out.recv().await {
+                let extra_data: &ExtraData = message
+                    .info()
+                    .extra_data
+                    .as_ref()
+                    .expect("extra data is lost")
+                    .downcast_ref()
+                    .expect("extra data is modified");
+                let id = extra_data.id;
+
+                let mut resp = proto::AnalyzeImageResponse {
+                    retcode: Some(ok()),
+                    image_item: None,
+                    stream_id: extra_data.stream_id.clone(),
+                    original_height: extra_data.original_height as _,
+                    original_width: extra_data.original_width as _,
+                    processed_height: extra_data.height as _,
+                    processed_width: extra_data.width as _,
+                    save_height: extra_data.height as _,
+                    save_width: extra_data.width as _,
+                    device_id: extra_data.dev_id,
+                    ..Default::default()
+                };
+
+                let frame_result = message.unpack().into_inner();
+                let frame_result = frame_result.read().await;
+                let message = if let Some(val) = frame_result.metas.get("__dirty__") {
+                    let mut metas = frame_result.metas.clone();
+                    for dirty_key in val.as_array().unwrap().as_slice() {
+                        let key = dirty_key.as_str().unwrap();
+                        metas.remove(key);
+                    }
+                    metas.remove("__dirty__");
+                    log::debug!(
+                        "response metas: {}",
+                        serde_json::to_string_pretty(&metas).unwrap()
+                    );

@@ -1,0 +1,40 @@
+def build(mode, configs_path, models_path):
+    human = Detector(node_type='pplcore-std', name='building_hvc',
+                     det_params_path=f'{models_path}/hvc_det',
+                     insert_workspace=True, sync_inference=True, parallelism=4)
+    car = tracked(human, 'building_car_track', ['vehicle'], mode)
+    clean = Attribute(node_type='pplcore-std', name='building_clean',
+                      attr_params_path=f'{models_path}/clean',
+                      process_class_names=['vehicle'], insert_workspace=True,
+                      sync_inference=True, parallelism=2)
+    car = DetectorTrackerAttribute('building_car_clean', car, clean)
+    person = tracked(human, 'building_person_track', ['body'], mode)
+    kps = KeyPointDetector(node_type='pplcore-std', name='building_skeleton',
+                          det_params_path=f'{models_path}/skeleton_skin/param.json',
+                          process_class_names=['body'], preprocess_op_type='CropResize',
+                          pad_mode={'name':'Distortion'}, insert_workspace=True,
+                          sync_inference=True, parallelism=1)
+    person = DetectorTrackerAttribute('building_person_skeleton', person, kps)
+    skin = Attribute(node_type='std-format-self-defined', name='building_skin',
+                     attr_params_path=f'{models_path}/skin', insert_workspace=True,
+                     sync_inference=True, parallelism=2, process_class_names=['body'],
+                     preprocess_params=dict(class_names=['body'],
+                         device=get_mpp_preprocess_device('BW10'),
+                         width=128, height=128, pixel_format='BGR',
+                         op_type='CropSkeletonPartByKps'),
+                     inference_entrypoint='CropSkeletonAttrInference',
+                     inference_entrypoint_params=dict(attr_domain_name='skin',
+                         attr_exclude_names=['skin.uncovered'],
+                         attr_exclude_scores=[0.9], skeleton_point_thr=0.5))
+    skin = CropKeypointAttributeStd('building_skin_parts', person, skin, cap=4)
+    fire = FireDetector(name='building_fire', det_params_path=f'{models_path}/fire',
+                        insert_workspace=True, sync_inference=True, parallelism=2)
+    if mode == 'video':
+        # Pure fire card from megflow-safety-std; no human detector or suppression.
+        fire = DetectorTracker('building_fire_track', fire, dict(
+            max_history_len=1, min_boxes=1, miss_tolerance=1,
+            sigma_h=0.0, sigma_iou=0.05, class_names=['fire'],
+            input_width=Template('WIDTH'), input_height=Template('HEIGHT')))
+    stems = {'uncovered_skin':skin, 'uncleaned_car':car, 'fire':fire}
+    graphs = {name: AlertGraph(node_type='pplcore-rs-v2', name=name,
+                    stem_graph=stem, event_params_path=f'{configs_path}/{mode}/{name}.json',

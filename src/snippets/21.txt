@@ -1,0 +1,40 @@
+pub struct BatchInput<'a> {
+    mem: Option<BlobProxy<u8>>,
+    memory_node: mpp::MemoryNode,
+    data: Vec<(Vec<&'a Image>, &'a ArcFrameResult)>,
+    nbytes: usize,
+    #[cfg(feature = "image_rs")]
+    dump_channels: Option<Vec<Option<u64>>>,
+}
+
+impl<'a> BatchInput<'a> {
+    pub fn new(
+        mem: Option<BlobProxy<u8>>,
+        data: Vec<(Vec<&'a Image>, &'a ArcFrameResult)>,
+    ) -> Self {
+        let mut nbytes = data
+            .iter()
+            .flat_map(|(images, _)| images.iter().map(|image| image.nbytes))
+            .sum();
+        if let Some(mem) = mem.as_ref() {
+            assert!(nbytes <= mem.nbytes());
+            // 固定内存模式，nbytes 应该是 bind_input/borrow_input 的内存大小
+            if nbytes != 0 {
+                nbytes = mem.nbytes();
+            }
+        }
+        let memory_node =
+            if let Some(image) = data.iter().flat_map(|(images, _)| images.iter()).next() {
+                if image.blob.device_ptr() != 0 {
+                    mpp::MemoryNode::default_device()
+                } else {
+                    mpp::MemoryNode::default_host()
+                }
+            } else {
+                mpp::MemoryNode::default_host()
+            };
+        Self {
+            mem,
+            memory_node,
+            data,
+            nbytes,

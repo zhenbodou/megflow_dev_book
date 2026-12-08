@@ -1,0 +1,40 @@
+        let raw_selectors = std::env::var("PPLCORE_STD_DUMP_MODELS").ok();
+        // 将可选环境变量解析为可选选择器；未配置或全空白都会严格返回 None。
+        let Some(selectors) = parse_optional_selectors(raw_selectors.as_deref())? else {
+            // 没有正式开关时不创建 Dumper，也不会同步设备 Tensor、创建目录或执行文件 IO。
+            return Ok(None);
+        };
+        // 优先使用专用输出目录，避免必须依赖算法全局输出目录。
+        let output_dir = std::env::var("PPLCORE_STD_DUMP_DIR")
+            // 用户提供的字符串直接转换为 PathBuf，目录稍后按样本惰性创建。
+            .map(PathBuf::from)
+            // 未设置专用目录时回退到 ALGO_OUTPUT_PATH/inference_images。
+            .unwrap_or_else(|_| {
+                // ALGO_OUTPUT_PATH 也未设置时保持仓库原有的 output 默认目录约定。
+                PathBuf::from(
+                    std::env::var("ALGO_OUTPUT_PATH").unwrap_or_else(|_| "output".to_owned()),
+                )
+                // 使用独立子目录，避免与旧 tensor debug 输出混在一起。
+                .join("inference_images")
+            });
+        // run_id 可由测试任务显式指定，便于一次任务的所有节点聚合到同一目录。
+        let run_id = std::env::var("PPLCORE_STD_DUMP_RUN_ID")
+            // 未设置变量属于正常情况，因此转换成 Option。
+            .ok()
+            // 空字符串没有区分运行的意义，按未设置处理。
+            .filter(|value| !value.trim().is_empty())
+            // 清洗用户输入，阻止斜杠和 `..` 改变目录层级。
+            .map(|value| sanitize_component(&value))
+            // 没有用户值时用时间戳和 pid 生成进程内稳定的默认值。
+            .unwrap_or_else(default_run_id);
+
+        // 所有字段校验通过后一次性构造不可变配置。
+        Ok(Some(Self {
+            // 保存已经校验过的选择器列表。
+            selectors,
+            // 保存解析后的输出根目录。
+            output_dir,
+            // 保存清洗后的运行标识。
+            run_id,
+            // 默认 0 表示不限制样本总数；只有用户显式配置正整数时才启用上限。
+            max_samples: parse_usize("PPLCORE_STD_DUMP_MAX_SAMPLES", DEFAULT_DUMP_MAX_SAMPLES)?,

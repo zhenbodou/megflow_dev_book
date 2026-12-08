@@ -1,0 +1,464 @@
+{
+  "verified_at": "2026-12-08",
+  "main_case": "megflow-building-std @49e5ac1 with current pure FIRE working-tree changes; see source-snapshot.json",
+  "references": [
+    {
+      "source": "codex-skill",
+      "file": "project-map.md",
+      "topics": [
+        "21 个顶层项目",
+        "职责边界",
+        "依赖解析"
+      ],
+      "chapters": [
+        "chapters/part1/08-ecosystem-map.md",
+        "chapters/part6/35-warehouse-family-map.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "warehouse-delivery.md",
+      "topics": [
+        "复用",
+        "打包",
+        "60 秒视频",
+        "联合图片",
+        "逐卡验收"
+      ],
+      "chapters": [
+        "chapters/part6/41-test-media-and-per-card-acceptance.md",
+        "chapters/part6/42-delivery-evidence-and-handover.md",
+        "chapters/part10/68-project-package-acceptance.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "algorithm-warehouse-maintenance.md",
+      "topics": [
+        "模型替换",
+        "事件改名",
+        "阈值维护",
+        "describe",
+        "best_attr_filter"
+      ],
+      "chapters": [
+        "chapters/part4/21-model-provenance.md",
+        "chapters/part4/26-model-replacement-validation.md",
+        "chapters/part5/33-event-rename-atomic-change.md",
+        "chapters/part5/34-describe-filter-evidence.md",
+        "chapters/part10/64-project-threshold-change.md",
+        "chapters/part10/65-project-replace-model.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "runtime-debugging.md",
+      "topics": [
+        "产物链",
+        "日志三分",
+        "动态库",
+        "镜像 tag",
+        "AIS/Kaniko 边界"
+      ],
+      "chapters": [
+        "chapters/part8/49-evidence-driven-debugging.md",
+        "chapters/part8/50-launcher-vs-runner.md",
+        "chapters/part8/51-model-load-dynamic-library.md",
+        "chapters/part8/52-config-deserialization.md",
+        "chapters/part6/42-delivery-evidence-and-handover.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "bw10-platform-adaptation.md",
+      "topics": [
+        "BW10 模型契约",
+        "clone 参考",
+        "Python 环境",
+        "解码设备与张量内存"
+      ],
+      "chapters": [
+        "chapters/part9/59-bw10-adaptation.md",
+        "chapters/part4/25-resolution-chain.md",
+        "chapters/part9/57-platform-landscape.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "custom-atlas-warehouse.md",
+      "topics": [
+        "定制仓契约",
+        "命名协调",
+        "Atlas ARM",
+        "GLIBC"
+      ],
+      "chapters": [
+        "chapters/part6/37-custom-warehouse-naming.md",
+        "chapters/part9/58-atlas-arm-cross-build.md",
+        "chapters/part10/67-project-custom-warehouse.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "glider-monitor-image-testing.md",
+      "topics": [
+        "监控 HTTP",
+        "gRPC 边界",
+        "image_bench",
+        "web image-test 版本边界"
+      ],
+      "chapters": [
+        "chapters/part7/47-glider-service-and-monitor.md",
+        "chapters/part8/56-glider-gallery-and-monitor-performance.md",
+        "chapters/part6/40-pplinf-and-test-configs.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "inference-artifact-dumping.md",
+      "topics": [
+        "dump 激活",
+        "NV12/stride",
+        "batch 配对",
+        "禁用路径零开销",
+        "画廊/清理"
+      ],
+      "chapters": [
+        "chapters/part8/54-inference-artifact-dump.md",
+        "chapters/part8/55-visualization-and-result-artifacts.md",
+        "chapters/part8/56-glider-gallery-and-monitor-performance.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "mc-embedded-model-lifecycle.md",
+      "topics": [
+        "batch1/4/8",
+        "图节点选择",
+        "延迟/吞吐",
+        "NPU 核心"
+      ],
+      "chapters": [
+        "chapters/part9/60-mc-batch-lifecycle.md",
+        "chapters/part9/61-performance-metrics-and-tuning.md",
+        "chapters/part9/57-platform-landscape.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "model-outputs-thresholds-and-video-sizing.md",
+      "topics": [
+        "分离 score/box",
+        "logits/概率",
+        "三层阈值",
+        "视频尺寸"
+      ],
+      "chapters": [
+        "chapters/part4/22-detector-postprocess-contracts.md",
+        "chapters/part4/24-threshold-layers.md",
+        "chapters/part4/25-resolution-chain.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "codex-skill",
+      "file": "ax650n-nchw-postprocess.md",
+      "topics": [
+        "NCHW/NCM",
+        "零拷贝视图",
+        "opt-in model_type",
+        "ModelExecInfo"
+      ],
+      "chapters": [
+        "chapters/part9/62-ax650n-nchw-postprocess.md",
+        "chapters/part10/70-project-performance-optimization.md",
+        "chapters/part4/22-detector-postprocess-contracts.md",
+        "chapters/part8/54-inference-artifact-dump.md"
+      ],
+      "status": "covered"
+    },
+    {
+      "source": "claude-skill",
+      "file": "architecture.md",
+      "topics": [
+        "Actor",
+        "Envelope",
+        "FrameResult",
+        "Glider 数据流"
+      ],
+      "chapters": [
+        "chapters/part2/10-megflow-graph-messages.md",
+        "chapters/part7/43-megflow-runtime-deep.md",
+        "chapters/part1/08-ecosystem-map.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    },
+    {
+      "source": "claude-skill",
+      "file": "pipeline-graph.md",
+      "topics": [
+        "graph.py DSL",
+        "生成 TOML",
+        "优化器"
+      ],
+      "chapters": [
+        "chapters/part3/15-graph-generator-bw10.md",
+        "chapters/part3/16-generated-toml-and-glider.md",
+        "chapters/part7/44-pplcore-std-rs-deep.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    },
+    {
+      "source": "claude-skill",
+      "file": "nodes-and-filters.md",
+      "topics": [
+        "节点目录",
+        "FilterBase",
+        "Filler",
+        "param.json",
+        "报警配置"
+      ],
+      "chapters": [
+        "chapters/part5/28-standard-filter-chain.md",
+        "chapters/part5/29-custom-filter-development.md",
+        "chapters/part4/20-param-json-contract.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    },
+    {
+      "source": "claude-skill",
+      "file": "model-and-events.md",
+      "topics": [
+        "provenance",
+        "双 registry",
+        "binding",
+        "事件改名",
+        "describe"
+      ],
+      "chapters": [
+        "chapters/part4/21-model-provenance.md",
+        "chapters/part4/22-detector-postprocess-contracts.md",
+        "chapters/part5/33-event-rename-atomic-change.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    },
+    {
+      "source": "claude-skill",
+      "file": "build-and-run.md",
+      "topics": [
+        "pplpack 链路",
+        "project.toml",
+        "repacker",
+        "pplinf"
+      ],
+      "chapters": [
+        "chapters/part6/38-packaging-chain.md",
+        "chapters/part6/39-ais-sdk-and-provenance.md",
+        "chapters/part6/40-pplinf-and-test-configs.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    },
+    {
+      "source": "claude-skill",
+      "file": "embedded-and-performance.md",
+      "topics": [
+        "batch 变体",
+        "延迟/吞吐",
+        "共享/NPU",
+        "AX650N"
+      ],
+      "chapters": [
+        "chapters/part9/60-mc-batch-lifecycle.md",
+        "chapters/part9/61-performance-metrics-and-tuning.md",
+        "chapters/part9/62-ax650n-nchw-postprocess.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    },
+    {
+      "source": "claude-skill",
+      "file": "runtime-debugging.md",
+      "topics": [
+        "补充排障资料，来源尚待重新定位；以 Codex 参考和源码为依据"
+      ],
+      "chapters": [
+        "chapters/part8/49-evidence-driven-debugging.md",
+        "chapters/part8/50-launcher-vs-runner.md"
+      ],
+      "status": "gap",
+      "gap_reason": "原稿记录为已读，复审环境未定位原件；对应知识已有正文和本地源码支撑，补充来源仍待核验"
+    }
+  ],
+  "required_topics": [
+    {
+      "part": "I",
+      "topic": "Linux/Git/Python/Rust/数据格式/图像 Tensor/视觉任务/生态地图",
+      "chapters": [
+        "chapters/part1/01-linux-foundations.md",
+        "chapters/part1/02-git-foundations.md",
+        "chapters/part1/03-python-foundations.md",
+        "chapters/part1/04-rust-foundations.md",
+        "chapters/part1/05-data-formats-and-templates.md",
+        "chapters/part1/06-images-video-tensors.md",
+        "chapters/part1/07-cv-tasks-and-alarm-semantics.md",
+        "chapters/part1/08-ecosystem-map.md"
+      ]
+    },
+    {
+      "part": "II",
+      "topic": "最小闭环：图片/视频、图节点消息、教学流水线、映射真实仓",
+      "chapters": [
+        "chapters/part2/09-pipeline-anatomy.md",
+        "chapters/part2/10-megflow-graph-messages.md",
+        "chapters/part2/11-minimal-pipeline-lab.md",
+        "chapters/part2/12-from-lab-to-real-warehouse.md"
+      ]
+    },
+    {
+      "part": "III",
+      "topic": "目录、三个配置平面、图生成、生成 TOML、spec、Schema/defaults、配置传递",
+      "chapters": [
+        "chapters/part3/13-repository-tour.md",
+        "chapters/part3/14-three-config-planes.md",
+        "chapters/part3/15-graph-generator-bw10.md",
+        "chapters/part3/16-generated-toml-and-glider.md",
+        "chapters/part3/17-specs-repacker-and-package.md",
+        "chapters/part3/18-card-schema-defaults-algo-yaml.md",
+        "chapters/part3/19-config-propagation-and-regeneration.md"
+      ]
+    },
+    {
+      "part": "IV",
+      "topic": "param.json、provenance、检测后处理、属性/关键点、三层阈值、分辨率、模型替换",
+      "chapters": [
+        "chapters/part4/20-param-json-contract.md",
+        "chapters/part4/21-model-provenance.md",
+        "chapters/part4/22-detector-postprocess-contracts.md",
+        "chapters/part4/23-attribute-classification-keypoints.md",
+        "chapters/part4/24-threshold-layers.md",
+        "chapters/part4/25-resolution-chain.md",
+        "chapters/part4/26-model-replacement-validation.md"
+      ]
+    },
+    {
+      "part": "V",
+      "topic": "AlarmV2、通用/自定义过滤器、状态、自定义参数、帧级报警、事件改名、describe",
+      "chapters": [
+        "chapters/part5/27-alarmv2-model.md",
+        "chapters/part5/28-standard-filter-chain.md",
+        "chapters/part5/29-custom-filter-development.md",
+        "chapters/part5/30-filter-state-and-image-video.md",
+        "chapters/part5/31-custom-params-dynamic-rules.md",
+        "chapters/part5/32-frame-level-absence-alarm.md",
+        "chapters/part5/33-event-rename-atomic-change.md",
+        "chapters/part5/34-describe-filter-evidence.md"
+      ]
+    },
+    {
+      "part": "VI",
+      "topic": "仓家族、跨仓复用、定制仓、pplpack、AIS、pplinf、素材验收、交付",
+      "chapters": [
+        "chapters/part6/35-warehouse-family-map.md",
+        "chapters/part6/36-cross-warehouse-reuse.md",
+        "chapters/part6/37-custom-warehouse-naming.md",
+        "chapters/part6/38-packaging-chain.md",
+        "chapters/part6/39-ais-sdk-and-provenance.md",
+        "chapters/part6/40-pplinf-and-test-configs.md",
+        "chapters/part6/41-test-media-and-per-card-acceptance.md",
+        "chapters/part6/42-delivery-evidence-and-handover.md"
+      ]
+    },
+    {
+      "part": "VII",
+      "topic": "MegFlow、PPLCore、MPP、MMCV/AVRS、Glider、Cargo 依赖",
+      "chapters": [
+        "chapters/part7/43-megflow-runtime-deep.md",
+        "chapters/part7/44-pplcore-std-rs-deep.md",
+        "chapters/part7/45-mpp-ffi-and-backends.md",
+        "chapters/part7/46-mmcv-and-avrs.md",
+        "chapters/part7/47-glider-service-and-monitor.md",
+        "chapters/part7/48-cargo-resolution-and-shipping.md"
+      ]
+    },
+    {
+      "part": "VIII",
+      "topic": "排障方法、launcher/runner、模型/动态库、反序列化、零报警、dump、可视化、画廊",
+      "chapters": [
+        "chapters/part8/49-evidence-driven-debugging.md",
+        "chapters/part8/50-launcher-vs-runner.md",
+        "chapters/part8/51-model-load-dynamic-library.md",
+        "chapters/part8/52-config-deserialization.md",
+        "chapters/part8/53-no-alarm-vs-failure.md",
+        "chapters/part8/54-inference-artifact-dump.md",
+        "chapters/part8/55-visualization-and-result-artifacts.md",
+        "chapters/part8/56-glider-gallery-and-monitor-performance.md"
+      ]
+    },
+    {
+      "part": "IX",
+      "topic": "平台版图、Atlas ARM、BW10、MC batch、性能、AX650N",
+      "chapters": [
+        "chapters/part9/57-platform-landscape.md",
+        "chapters/part9/58-atlas-arm-cross-build.md",
+        "chapters/part9/59-bw10-adaptation.md",
+        "chapters/part9/60-mc-batch-lifecycle.md",
+        "chapters/part9/61-performance-metrics-and-tuning.md",
+        "chapters/part9/62-ax650n-nchw-postprocess.md"
+      ]
+    },
+    {
+      "part": "X",
+      "topic": "八个综合项目",
+      "chapters": [
+        "chapters/part10/63-project-read-card.md",
+        "chapters/part10/64-project-threshold-change.md",
+        "chapters/part10/65-project-replace-model.md",
+        "chapters/part10/66-project-custom-filter.md",
+        "chapters/part10/67-project-custom-warehouse.md",
+        "chapters/part10/68-project-package-acceptance.md",
+        "chapters/part10/69-project-fault-diagnosis.md",
+        "chapters/part10/70-project-performance-optimization.md"
+      ]
+    },
+    {
+      "part": "XI",
+      "topic": "五核心项目开发维护、全代码学习账本、复杂仓设计、未知故障与个人独立考核",
+      "chapters": [
+        "chapters/part11/71-expert-contract.md",
+        "chapters/part11/72-source-study-atlas.md",
+        "chapters/part11/73-megflow-maintainer.md",
+        "chapters/part11/74-pplcore-rs-maintainer.md",
+        "chapters/part11/75-pplcore-std-maintainer.md",
+        "chapters/part11/76-mmcv-maintainer.md",
+        "chapters/part11/77-glider-maintainer.md",
+        "chapters/part11/78-complex-warehouse-design.md",
+        "chapters/part11/79-diagnostic-apprenticeship.md",
+        "chapters/part11/80-expert-assessment.md"
+      ]
+    }
+  ],
+  "gaps": [
+    "未执行真实 pplpack 打包、Kaniko 构建、AIS 下载或发布。",
+    "未训练/评测模型，无准确率结论。",
+    "MC40 图片配置引用的 uncovered_skin_filter 在当前 src/pplcore-rs 中未找到注册；当前 spec 不注册图片能力，未做运行时验证。",
+    "opened_mucktruck_filter 读取 extra_rule[uncoveredGround][expectedCoveredRatio]，而 sample 发 custom[UNCOVERED_GROUND][tarpaulin_coverage_thres]；静态键名不一致，运行时是否另有适配未验证。",
+    "AX650N 性能优化仅提供离线行序实验与流程，未在设备上实测。",
+    "参考仓版本可能漂移；书中以核查快照为准。",
+    "本次未重跑远程设备；已核查既有 8 用例烟测，车辆/火焰有效正例与真值效果评测仍缺。"
+  ],
+  "learner_goal": "独立开发维护MegFlow、pplcore-rs、pplcore-rs-std、MMCV、Glider并成为复杂算法仓开发与跨项目排障专家；构建通过不是达标证明"
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">三个配置平面</title>
+  <desc id="desc">构建期 project.toml/repacker/Dockerfile，图期 graph.py/param.json/生成 TOML，运行期报警配置/动态布控/启动模板。</desc>
+  <rect width="960" height="480" fill="#f8fafc"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="22" fill="#1f2d3d">三个配置平面：谁在什么时候生效</text>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a7fb5"/>
+    </marker>
+  </defs>
+  <g font-family="sans-serif" font-size="14">
+    <rect x="30" y="64" width="270" height="150" rx="10" fill="#e8f1fb" stroke="#4a7fb5"/>
+    <text x="48" y="90" font-size="17" fill="#1f2d3d">构建期</text>
+    <text x="48" y="116" fill="#33475b">project.toml</text>
+    <text x="48" y="138" fill="#33475b">repacker.toml / lock</text>
+    <text x="48" y="160" fill="#33475b">Dockerfile / requirements</text>
+    <text x="48" y="186" fill="#5b6b7c">决定：包名、版本、架构、</text>
+    <text x="48" y="204" fill="#5b6b7c">镜像、资源、依赖、图入口</text>
+
+    <rect x="345" y="64" width="270" height="150" rx="10" fill="#fff4e5" stroke="#c9822b"/>
+    <text x="363" y="90" font-size="17" fill="#1f2d3d">图期</text>
+    <text x="363" y="116" fill="#33475b">ppls/*.graph.py</text>
+    <text x="363" y="138" fill="#33475b">models/*/param.json</text>
+    <text x="363" y="160" fill="#33475b">生成 TOML</text>
+    <text x="363" y="186" fill="#5b6b7c">决定：节点、连接、模型、</text>
+    <text x="363" y="204" fill="#5b6b7c">预处理、并行度、报警节点</text>
+
+    <rect x="660" y="64" width="270" height="150" rx="10" fill="#eaf7ee" stroke="#3f8f57"/>
+    <text x="678" y="90" font-size="17" fill="#1f2d3d">运行期</text>
+    <text x="678" y="116" fill="#33475b">configs/**/{image,video}/*.json</text>
+    <text x="678" y="138" fill="#33475b">动态布控 customSettings</text>
+    <text x="678" y="160" fill="#33475b">app/server.py dynamic_str</text>
+    <text x="678" y="186" fill="#5b6b7c">决定：过滤链、阈值、ROI、</text>
+    <text x="678" y="204" fill="#5b6b7c">时长、冷却、事件/目标匹配</text>
+
+    <path d="M 300 139 L 343 139" stroke="#4a7fb5" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M 615 139 L 658 139" stroke="#4a7fb5" stroke-width="2" marker-end="url(#ar)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13">
+    <rect x="30" y="250" width="900" height="196" rx="10" fill="#ffffff" stroke="#9aa7b5"/>
+    <text x="48" y="278" font-size="16" fill="#1f2d3d">一个阈值的传递（以 UNCLEANED_CAR 为例）</text>
+    <g fill="#33475b">
+      <text x="48" y="310">defaults.json</text>
+      <text x="230" y="310">→ generate_bw10_assets.py</text>
+      <text x="470" y="310">→ Schema default / sample threshold</text>
+      <text x="48" y="340">报警配置 default_threshold</text>
+      <text x="300" y="340">→ AlarmV2</text>
+      <text x="420" y="340">→ threshold_filter / 自定义过滤器</text>
+      <text x="48" y="370">平台布控 extendParams.threshold</text>
+      <text x="320" y="370">→ AlarmRule.threshold</text>
+      <text x="520" y="370">→ 覆盖默认值</text>
+      <text x="48" y="400">证据：describe / item_metas / 日志</text>
+      <text x="330" y="400">→ 证明参数到达消费者</text>
+    </g>
+    <text x="48" y="428" fill="#b54a4a">注意：四处的键名/大小写/点号必须一致；不一致常常静默回退默认值。</text>
+  </g>
+</svg>

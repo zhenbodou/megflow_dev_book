@@ -1,0 +1,12 @@
+{"stream": "camera-1", "sequence": 0, "pts_seconds": 0.0, "revision": 1, "raw_count": 0, "detections": [], "alarms": []}
+{"stream": "camera-1", "sequence": 1, "pts_seconds": 0.25, "revision": 1, "raw_count": 0, "detections": [], "alarms": []}
+{"stream": "camera-1", "sequence": 2, "pts_seconds": 0.5, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": []}
+{"stream": "camera-1", "sequence": 3, "pts_seconds": 0.75, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": []}
+{"stream": "camera-1", "sequence": 4, "pts_seconds": 1.0, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": [{"event": "RED_OBJECT", "track": 1, "box": [16.0, 12.0, 40.0, 32.0], "score": 0.95}]}
+{"stream": "camera-1", "sequence": 5, "pts_seconds": 1.25, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": []}
+{"stream": "camera-1", "sequence": 6, "pts_seconds": 1.5, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": []}
+{"stream": "camera-1", "sequence": 7, "pts_seconds": 1.75, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": []}
+{"stream": "camera-1", "sequence": 8, "pts_seconds": 2.0, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": [{"event": "RED_OBJECT", "track": 1, "box": [16.0, 12.0, 40.0, 32.0], "score": 0.95}]}
+{"stream": "camera-1", "sequence": 9, "pts_seconds": 2.25, "revision": 1, "raw_count": 2, "detections": [{"box": [16.0, 12.0, 40.0, 32.0], "score": 0.95, "class": "red-object", "id": 1}], "alarms": []}
+{"stream": "camera-1", "sequence": 10, "pts_seconds": 2.5, "revision": 1, "raw_count": 0, "detections": [], "alarms": []}
+{"stream": "camera-1", "sequence": 11, "pts_seconds": 2.75, "revision": 1, "raw_count": 0, "detections": [], "alarms": []}

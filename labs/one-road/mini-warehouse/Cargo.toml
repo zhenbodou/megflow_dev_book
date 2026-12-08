@@ -1,0 +1,10 @@
+[package]
+name = "mini-warehouse"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mini-flow = { path = "../mini-flow" }
+mini-vision = { path = "../mini-vision" }
+mini-rules = { path = "../mini-rules" }
+mini-service = { path = "../mini-service" }

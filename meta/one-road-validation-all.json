@@ -1,0 +1,244 @@
+{
+  "edition": "one ordered source-to-output chain",
+  "scope": "CPU Rust reference and local book; no production framework/device/gRPC claim",
+  "records": [
+    {
+      "label": "Rust formatting",
+      "command": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "labs/one-road/Cargo.toml",
+        "--all",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.081,
+      "stdout": "",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n"
+    },
+    {
+      "label": "five-crate offline tests",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--manifest-path",
+        "labs/one-road/Cargo.toml"
+      ],
+      "exit": 0,
+      "seconds": 1.756,
+      "stdout": "\nrunning 5 tests\ntest tests::bad_graph ... ok\ntest tests::unknown_type ... ok\ntest tests::bounded_edge ... ok\ntest tests::graph_order_and_close ... ok\ntest tests::node_error_keeps_identity ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 5 tests\ntest tests::gap_resets ... ok\ntest tests::duplicate_and_revision ... ok\ntest tests::roi_excludes ... ok\ntest tests::two_stream_tracks ... ok\ntest tests::alarms_4_8 ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 2 tests\ntest tests::decode_error_has_no_pending_request ... ok\ntest tests::real_decode_and_dispatch ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n\n\nrunning 6 tests\ntest tests::invalid_png ... ok\ntest tests::bad_frame ... ok\ntest tests::stride ... ok\ntest tests::nonfinite ... ok\ntest tests::transform_and_nms ... ok\ntest tests::png_roundtrip ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s\n\n\nrunning 3 tests\ntest tests::json_escaping ... ok\ntest tests::wrong_order_is_observable ... ok\ntest tests::exact_pipeline_baseline ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling mini-vision v0.1.0 (/tmp/megflow-beginner-depth/labs/one-road/mini-vision)\n   Compiling mini-flow v0.1.0 (/tmp/megflow-beginner-depth/labs/one-road/mini-flow)\n   Compiling mini-rules v0.1.0 (/tmp/megflow-beginner-depth/labs/one-road/mini-rules)\n   Compiling mini-service v0.1.0 (/tmp/megflow-beginner-depth/labs/one-road/mini-service)\n   Compiling mini-warehouse v0.1.0 (/tmp/megflow-beginner-depth/labs/one-road/mini-warehouse)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s\n     Running unittests src/lib.rs (/tmp/one-road-validation-0bhihcy2/target/debug/deps/mini_flow-04346908d8a53744)\n     Running unittests src/lib.rs (/tmp/one-road-validation-0bhihcy2/target/debug/deps/mini_rules-6d97d72ff327bf27)\n     Running unittests src/lib.rs (/tmp/one-road-validation-0bhihcy2/target/debug/deps/mini_service-0e99ca8db8813570)\n     Running unittests src/lib.rs (/tmp/one-road-validation-0bhihcy2/target/debug/deps/mini_vision-66adeb5169c4f60d)\n     Running unittests src/lib.rs (/tmp/one-road-validation-0bhihcy2/target/debug/deps/mini_warehouse-e76a94095e9c90eb)\n     Running unittests src/main.rs (/tmp/one-road-validation-0bhihcy2/target/debug/deps/mini_warehouse-1aa1720489b8aea4)\n   Doc-tests mini_flow\n   Doc-tests mini_rules\n   Doc-tests mini_service\n   Doc-tests mini_vision\n   Doc-tests mini_warehouse\n"
+    },
+    {
+      "label": "beginner derivation message_walk",
+      "command": [
+        "cargo",
+        "run",
+        "--offline",
+        "--manifest-path",
+        "labs/one-road/Cargo.toml",
+        "-p",
+        "mini-flow",
+        "--example",
+        "message_walk"
+      ],
+      "exit": 0,
+      "seconds": 0.029,
+      "stdout": "request=17 sequence=2 value=5 trace=first,second drained=true\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running `/tmp/one-road-validation-0bhihcy2/target/debug/examples/message_walk`\n"
+    },
+    {
+      "label": "beginner derivation pixel_walk",
+      "command": [
+        "cargo",
+        "run",
+        "--offline",
+        "--manifest-path",
+        "labs/one-road/Cargo.toml",
+        "-p",
+        "mini-vision",
+        "--example",
+        "pixel_walk"
+      ],
+      "exit": 0,
+      "seconds": 0.027,
+      "stdout": "RGB byte=2352 NCHW indices=328,1352,2376 elements=3072 padding_top=4\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running `/tmp/one-road-validation-0bhihcy2/target/debug/examples/pixel_walk`\n"
+    },
+    {
+      "label": "beginner derivation time_walk",
+      "command": [
+        "cargo",
+        "run",
+        "--offline",
+        "--manifest-path",
+        "labs/one-road/Cargo.toml",
+        "-p",
+        "mini-rules",
+        "--example",
+        "time_walk"
+      ],
+      "exit": 0,
+      "seconds": 0.027,
+      "stdout": "sequence=0 pts_ms=0 targets=0 alarms=0\nsequence=1 pts_ms=250 targets=0 alarms=0\nsequence=2 pts_ms=500 targets=1 alarms=0\nsequence=3 pts_ms=750 targets=1 alarms=0\nsequence=4 pts_ms=1000 targets=1 alarms=1\nsequence=5 pts_ms=1250 targets=1 alarms=0\nsequence=6 pts_ms=1500 targets=1 alarms=0\nsequence=7 pts_ms=1750 targets=1 alarms=0\nsequence=8 pts_ms=2000 targets=1 alarms=1\nsequence=9 pts_ms=2250 targets=1 alarms=0\nsequence=10 pts_ms=2500 targets=0 alarms=0\nsequence=11 pts_ms=2750 targets=0 alarms=0\nalarm_sequences=4,8\n",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running `/tmp/one-road-validation-0bhihcy2/target/debug/examples/time_walk`\n"
+    },
+    {
+      "label": "build final application",
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "labs/one-road/Cargo.toml",
+        "-p",
+        "mini-warehouse"
+      ],
+      "exit": 0,
+      "seconds": 0.487,
+      "stdout": "",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n   Compiling mini-warehouse v0.1.0 (/tmp/megflow-beginner-depth/labs/one-road/mini-warehouse)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.47s\n"
+    },
+    {
+      "label": "real encoded ingress to alarm images",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_road_behavior.py",
+        "/tmp/one-road-validation-0bhihcy2/target/debug/mini-warehouse"
+      ],
+      "exit": 0,
+      "seconds": 3.122,
+      "stdout": "real codec end-to-end: exact counts, identity, box, URI/PNG; invalid order error and drain passed\n",
+      "stderr": ""
+    },
+    {
+      "label": "blank learner workspace",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/road.py",
+        "start",
+        "--dest",
+        "/tmp/one-road-validation-0bhihcy2/learner"
+      ],
+      "exit": 0,
+      "seconds": 0.046,
+      "stdout": "created five EMPTY learner crates: /tmp/one-road-validation-0bhihcy2/learner\n",
+      "stderr": ""
+    },
+    {
+      "label": "blank first crate compiles",
+      "command": [
+        "cargo",
+        "check",
+        "--offline",
+        "--manifest-path",
+        "/tmp/one-road-validation-0bhihcy2/learner/Cargo.toml",
+        "-p",
+        "mini-flow"
+      ],
+      "exit": 0,
+      "seconds": 0.058,
+      "stdout": "",
+      "stderr": "warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`\n    Checking mini-flow v0.1.0 (/tmp/one-road-validation-0bhihcy2/learner/mini-flow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\n"
+    },
+    {
+      "label": "Rust ABI compile",
+      "command": [
+        "rustc",
+        "--edition=2021",
+        "--crate-type",
+        "cdylib",
+        "labs/c-abi/sdk.rs",
+        "-o",
+        "/tmp/one-road-validation-0bhihcy2/liblesson.so"
+      ],
+      "exit": 0,
+      "seconds": 0.189,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "C ABI compile",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "labs/c-abi/client.c",
+        "-L/tmp/one-road-validation-0bhihcy2",
+        "-llesson",
+        "-Wl,-rpath,/tmp/one-road-validation-0bhihcy2",
+        "-o",
+        "/tmp/one-road-validation-0bhihcy2/client"
+      ],
+      "exit": 0,
+      "seconds": 0.05,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "C callback ownership and drain",
+      "command": [
+        "/tmp/one-road-validation-0bhihcy2/client"
+      ],
+      "exit": 0,
+      "seconds": 0.002,
+      "stdout": "copied input; callback drained; count=1; closed send rejected\n",
+      "stderr": ""
+    },
+    {
+      "label": "finite warehouse graph audit cases",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/warehouse-slice",
+        "-p",
+        "test_check_card.py",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.247,
+      "stdout": "",
+      "stderr": "test_known_templates_and_card (test_check_card.Tests.test_known_templates_and_card) ... ok\ntest_missing_card (test_check_card.Tests.test_missing_card) ... ok\ntest_modes_must_both_exist (test_check_card.Tests.test_modes_must_both_exist) ... ok\ntest_unknown_template_rejected (test_check_card.Tests.test_unknown_template_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.162s\n\nOK\n"
+    },
+    {
+      "label": "single-chain structure, excerpts and shell syntax",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_course.py"
+      ],
+      "exit": 0,
+      "seconds": 0.342,
+      "stdout": "ONE ROAD: 40 ordered chapters, 40 source anchors, 46 targets, 0 errors\n",
+      "stderr": ""
+    },
+    {
+      "label": "mdBook build",
+      "command": [
+        "mdbook",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 0.175,
+      "stdout": "",
+      "stderr": " INFO Book building has started\n INFO Running the html backend\n WARN unclosed HTML tag `<m>` found in `chain/02.md` while exiting TableCell\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<frame>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<i64>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<frame>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<i64>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<i64>` found in `chain/02.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<dyn>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/03.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `chain/16.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<arcframeresult>` found in `chain/17.md` while exiting TableCell\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<tensor>` found in `chain/19.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<modelfile>` found in `chain/22.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<tensor>` found in `chain/22.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<arcframeresult>` found in `chain/34.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<u8>` found in `appendix/basics.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `appendix/basics.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<t>` found in `appendix/basics.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n WARN unclosed HTML tag `<detection>` found in `appendix/assessment.md` while exiting Paragraph\nHTML tags must be closed before exiting a markdown element.\n INFO HTML book written to `/tmp/megflow-beginner-depth/book`\n"
+    },
+    {
+      "label": "HTML links/assets/fragments",
+      "command": [
+        "/home/douzhenbo/miniconda3/bin/python3",
+        "scripts/check_html.py"
+      ],
+      "exit": 0,
+      "seconds": 0.295,
+      "stdout": "HTML CHECK: 0 missing link/asset/fragment(s)\n",
+      "stderr": ""
+    }
+  ]
+}

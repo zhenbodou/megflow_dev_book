@@ -1,0 +1,40 @@
+pub trait FilterBase {
+    fn new(name: String, params: Value) -> Self
+    where
+        Self: Sized; // name from filter_type, params from params
+                     // 初始化，可以配置一些参数，支持有状态
+    fn run(
+        &mut self,
+        item_results: &mut ItemList<'_>,
+        rule: &AlarmRule,
+        internal_info: &mut AlarmIntermediateInfo,
+        related_items: &mut RelatedItems,
+    );
+    fn skip(&mut self, _frame_id: usize, _finished_track_ids: &[String]) {} // on skip, clear infos like track_ids
+    fn clear_finished_track_ids(&mut self, frame_id: usize, finished_track_ids: &[String]) {
+        self.skip(frame_id, finished_track_ids)
+    }
+    fn reset(&mut self) {} // on reset, clear everything
+    fn name(&self) -> &str {
+        "unamed_filter"
+    }
+}
+
+pub type DynFilterProcess = Box<dyn FilterBase + Send + Sync>;
+pub type FilterCreator = fn(filter_config_value: Value) -> DynFilterProcess;
+pub struct FilterItem(pub &'static str, pub FilterCreator);
+inventory::collect!(FilterItem);
+
+#[macro_export]
+macro_rules! register_filter_v2 {
+    ($name: expr, $cls: ty) => {
+        inventory::submit! {
+            $crate::general_alarm_v2::v2::filters::FilterItem(
+                $name,
+                |options| Box::new(<$cls>::new($name.to_string(), options))
+            )
+        }
+    };
+}
+
+pub fn make_filter(filter_type: &str, filter_config_value: Value) -> DynFilterProcess {

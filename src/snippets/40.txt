@@ -1,0 +1,40 @@
+pub trait Node {
+    fn set_port(
+        &mut self,
+        port_info: &config::PortInfo,
+        tag: Option<u64>,
+        channel: &ChannelStorage,
+    );
+    fn set_port_dynamic(&mut self, port_info: &config::PortInfo, config: DynPortsConfig);
+    /// perf status
+    fn make_stats(&self) -> Option<(PortStats, PortStats)> {
+        None
+    }
+    fn anchor(&mut self, _: ProfilerInfo) {}
+    // for Actor trait
+    fn close(&mut self);
+    fn is_allinp_closed(&self) -> bool;
+}
+
+/// Trait for interactiving with schedule, which can be derived by `#[derive(Actor)]`.
+pub trait Actor: Node + Send + 'static {
+    /// Run the actor
+    fn start(
+        self: Box<Self>,
+        _: Context,
+        _: ResourceCollection,
+        _: Arc<NodeStats>,
+    ) -> JoinHandle<Result<()>> {
+        unimplemented!()
+    }
+}
+
+pub(crate) fn load_static(
+    local_key: u64,
+    graph_name: &str,
+    config: &crate::config::interlayer::Node,
+) -> Result<Vec<Box<dyn Actor>>> {
+    let ty = &config.entity.ty;
+    if let Some(node) = NodeSlice::registry_local().get(local_key).get(ty) {
+        (0..config.cloned.unwrap_or(1))
+            .map(|_| (node.cons)(config.entity.name.clone(), &config.entity.args))

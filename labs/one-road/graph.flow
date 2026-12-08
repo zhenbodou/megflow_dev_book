@@ -1,0 +1,8 @@
+# A deliberately linear teaching format, NOT MegFlow TOML.
+pre:Preprocess
+model:Inference
+post:Postprocess
+track:Tracker
+alarm:Alarm
+output:Export
+encode:Encoder

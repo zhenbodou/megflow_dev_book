@@ -1,0 +1,8 @@
+[package]
+name = "mini-service"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mini-flow = { path = "../mini-flow" }
+mini-vision = { path = "../mini-vision" }

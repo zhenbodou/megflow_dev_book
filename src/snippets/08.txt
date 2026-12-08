@@ -1,0 +1,40 @@
+fn translate_conn(
+    p: presentation::Connection,
+    nodes: &mut HashMap<String, interlayer::Node>,
+    shared_nodes: &mut HashMap<String, interlayer::Node>,
+) -> Result<interlayer::Connection> {
+    let mut rx = vec![];
+    let mut tx = vec![];
+
+    if p.ports.is_empty() {
+        return Err(anyhow!("Encountered an unused connections, the connections field is empty, please check the graph toml."));
+    }
+
+    for port_s in p.ports {
+        let ((n, p), tag) = interlayer::Port::parse(port_s.as_str())?;
+        let mut parse = |node: &mut interlayer::Node| {
+            let mut port = interlayer::Port {
+                node_type: node.entity.ty.clone(),
+                node_name: node.entity.name.clone(),
+                port_info: interlayer::PortInfo {
+                    name: p.to_owned(),
+                    ty: interlayer::PortType::Unit,
+                    mty: interlayer::MsgType::any(),
+                },
+                port_tag: tag,
+            };
+            if let Some(info) = node.inputs.iter().find(|x| x.name == p) {
+                port.port_info.ty = info.ty;
+                port.port_info.mty = info.mty.clone();
+                rx.push(port);
+                Ok(())
+            } else if let Some(info) = node.outputs.iter().find(|x| x.name == p) {
+                port.port_info.ty = info.ty;
+                port.port_info.mty = info.mty.clone();
+                tx.push(port);
+                Ok(())
+            } else {
+                Err(anyhow!(
+                    "Port {} not found in Node {}.",
+                    port_s,
+                    node.entity.name

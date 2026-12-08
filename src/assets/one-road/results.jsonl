@@ -1,0 +1,12 @@
+{"stream":"camera-1","sequence":0,"pts_ms":0,"raw_count":0,"detections":0,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":1,"pts_ms":250,"raw_count":0,"detections":0,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":2,"pts_ms":500,"raw_count":2,"detections":1,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":3,"pts_ms":750,"raw_count":2,"detections":1,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":4,"pts_ms":1000,"raw_count":2,"detections":1,"alarmEvents":[{"event":"RED_OBJECT","track":1,"pts_ms":1000,"bbox":[16,12,40,32]}],"image_uri":"alarm-4.png"}
+{"stream":"camera-1","sequence":5,"pts_ms":1250,"raw_count":2,"detections":1,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":6,"pts_ms":1500,"raw_count":2,"detections":1,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":7,"pts_ms":1750,"raw_count":2,"detections":1,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":8,"pts_ms":2000,"raw_count":2,"detections":1,"alarmEvents":[{"event":"RED_OBJECT","track":1,"pts_ms":2000,"bbox":[16,12,40,32]}],"image_uri":"alarm-8.png"}
+{"stream":"camera-1","sequence":9,"pts_ms":2250,"raw_count":2,"detections":1,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":10,"pts_ms":2500,"raw_count":0,"detections":0,"alarmEvents":[],"image_uri":null}
+{"stream":"camera-1","sequence":11,"pts_ms":2750,"raw_count":0,"detections":0,"alarmEvents":[],"image_uri":null}

@@ -1,0 +1,40 @@
+impl ImageOp for CropResize {
+    fn pixel_format(&self, image: &Image) -> PixelFormat {
+        match &self.params.pixel_format {
+            Some(format) => match format.as_str() {
+                "gray" => match self.comp_node.name().as_str() == "venus" {
+                    false => PixelFormat::from(format.as_str()),
+                    true => match self.block_size {
+                        Some(block_size) => {
+                            let shape =
+                                PixelFormat::Gray.to_shape(self.params.width, self.params.height);
+                            let gray_size = shape.into_iter().product::<usize>();
+                            match gray_size == block_size {
+                                true => PixelFormat::Gray,
+                                false => PixelFormat::BGRA,
+                            }
+                        }
+                        None => PixelFormat::BGRA,
+                    },
+                },
+                _ => PixelFormat::from(format.as_str()),
+            },
+            None => image.pixel_format,
+        }
+    }
+
+    fn set_data_size(&mut self, size: usize) {
+        self.block_size.replace(size);
+    }
+
+    fn target_shape(&self, image: &Image) -> [usize; 3] {
+        self.pixel_format(image)
+            .to_shape(self.params.width, self.params.height)
+    }
+
+    async fn proc(
+        &mut self,
+        cache: &BlobProxy<u8>,
+        raw_image: &Image,
+        items: &[&ItemResult],
+    ) -> Result<Vec<Image>> {

@@ -1,0 +1,26 @@
+    stems = {'uncovered_skin':skin, 'uncleaned_car':car, 'fire':fire}
+    graphs = {name: AlertGraph(node_type='pplcore-rs-v2', name=name,
+                    stem_graph=stem, event_params_path=f'{configs_path}/{mode}/{name}.json',
+                    insert_workspace=True) for name,stem in stems.items()}
+    return optimize(make_main_graph(graphs, main_graph_name=mode), optimizers=[
+        {'func':flatten_dag_with_merge_node}, {'func':init_related_nodes},
+        {'func':insert_skip_node_v2,'params':{
+            'config_path':f'{configs_path}/{mode}/demux',
+            'server_exporter':'ToAlgoResultV2','add_encoder':True,'driver_type':''}},
+        {'func':insert_mem_pool,'params':{'device':'cma_uncached','force':True}},
+    ])
+
+
+def main(graph_type='server', configs_path='configs/v3.0.0/bw10',
+         models_path='models/bw10', device='bw10'):
+    if graph_type != 'server' or device != 'bw10':
+        raise ValueError('This entry builds BW10 server image/video graphs')
+    graphs = {f'building_{mode}_all':build(mode,configs_path,models_path)
+              for mode in ['image','video']}
+    return optimize(graphs,[{'func':add_glider_server,'params':{
+        'single_ppl_name':'building_video_all',
+        'video_option':dict(dev_id=Template('GPU_ID'),width=Template('WIDTH'),
+                            height=Template('HEIGHT'),keydecode=Template('KEY_FRAME_ONLY'),
+                            interval=Template('DECODE_INTERVAL'),block=True),
+        'image_option':{'batch_size':1}, 'need_converter':True,
+    }}])

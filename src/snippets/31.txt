@@ -1,0 +1,40 @@
+pub struct CooldownFilterSettings {}
+
+/// 报警冷却过滤器
+/// - 一般用来设定前后两次报警**最小**的时间间隔；
+/// - 会自动读取报警配置的 `cooldownDuration` 字段的值来控制最小间隔时间；
+#[derive(Clone, Default, Debug)]
+pub struct CooldownFilter {
+    name: String,
+    cooldown_dict: HashMap<Roi, HashMap<String, HashMap<String, isize>>>,
+    settings: CooldownFilterSettings,
+}
+
+impl FilterBase for CooldownFilter {
+    fn name(&self) -> &str {
+        &self.name
+    }
+    fn skip(&mut self, _frame_id: usize, finished_track_ids: &[String]) {
+        for (_roi, event_map) in self.cooldown_dict.iter_mut() {
+            for (_event, track_map) in event_map.iter_mut() {
+                for key in finished_track_ids {
+                    if track_map.contains_key(key) {
+                        track_map.remove(key);
+                    }
+                }
+            }
+        }
+    }
+
+    fn reset(&mut self) {
+        clear_fields!(self, cooldown_dict)
+    }
+
+    fn new(name: String, params: Value) -> Self
+    where
+        Self: Sized,
+    {
+        let settings = serde_json::from_value(params).unwrap();
+        Self {
+            name,
+            settings,

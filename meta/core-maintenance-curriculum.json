@@ -1,0 +1,692 @@
+{
+  "meaning": "learning tasks, no claim learner completed any task",
+  "units": [
+    {
+      "id": "MF01",
+      "repo": "megflow",
+      "title": "配置编译与类型系统",
+      "files": [
+        "flow-rs/src/config/graphviz.rs",
+        "flow-rs/src/config/insert.rs",
+        "flow-rs/src/config/interlayer.rs",
+        "flow-rs/src/config/mod.rs",
+        "flow-rs/src/config/optimizer/config_ext.rs",
+        "flow-rs/src/config/optimizer/indices.rs",
+        "flow-rs/src/config/optimizer/iso.rs",
+        "flow-rs/src/config/optimizer/matches.rs",
+        "flow-rs/src/config/optimizer/mod.rs",
+        "flow-rs/src/config/optimizer/pass.rs",
+        "flow-rs/src/config/optimizer/pass_manager.rs",
+        "flow-rs/src/config/optimizer/passes/insert.rs",
+        "flow-rs/src/config/optimizer/passes/mod.rs",
+        "flow-rs/src/config/optimizer/pattern.rs",
+        "flow-rs/src/config/optimizer/rewriter.rs",
+        "flow-rs/src/config/optimizer/util.rs",
+        "flow-rs/src/config/parser.rs",
+        "flow-rs/src/config/postprocess/conn_check.rs",
+        "flow-rs/src/config/postprocess/mod.rs",
+        "flow-rs/src/config/postprocess/type_infer.rs",
+        "flow-rs/src/config/preprocess/mod.rs",
+        "flow-rs/src/config/preprocess/port_info.rs",
+        "flow-rs/src/config/presentation.rs",
+        "flow-rs/src/config/record.rs",
+        "flow-rs/src/config/table.rs"
+      ],
+      "task": "对比模板渲染、include合并、翻译、优化、类型检查的输入输出；构造三个在不同阶段失败的最小图。",
+      "invariant": "优化前后可观察行为不变；诊断保留原始原因。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MF02",
+      "repo": "megflow",
+      "title": "过程宏与生成代码",
+      "files": [
+        "flow-derive/src/actor.rs",
+        "flow-derive/src/cvt_func.rs",
+        "flow-derive/src/internal.rs",
+        "flow-derive/src/lib.rs",
+        "flow-derive/src/lit.rs",
+        "flow-derive/src/methods.rs",
+        "flow-derive/src/node.rs",
+        "flow-derive/src/pass.rs",
+        "flow-derive/src/ports.rs",
+        "flow-derive/src/resource.rs",
+        "flow-derive/src/type_name.rs",
+        "flow-derive/src/utils.rs",
+        "flow-rs/src/node/mod.rs"
+      ],
+      "task": "分别解释Node、Actor、methods、Parser生成什么；给一个只有Node没有Actor的反例，写完整可编译节点。",
+      "invariant": "宏展开与实际注册/端口/生命周期契约一致。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MF03",
+      "repo": "megflow",
+      "title": "通道、反压与关闭",
+      "files": [
+        "flow-rs/src/channel/error.rs",
+        "flow-rs/src/channel/inner.rs",
+        "flow-rs/src/channel/mod.rs",
+        "flow-rs/src/channel/receiver.rs",
+        "flow-rs/src/channel/sender.rs",
+        "flow-rs/src/channel/storage.rs",
+        "flow-rs/src/rt/join_handle.rs",
+        "flow-rs/src/rt/mod.rs",
+        "flow-rs/src/rt/rwlock.rs",
+        "flow-rs/src/rt/spawn_pinned.rs",
+        "flow-rs/src/rt/task_ext.rs"
+      ],
+      "task": "画满队列、空队列、发送端关闭的等待图；解释cap=0的实际含义，复现一次可取消的阻塞。",
+      "invariant": "不丢路由/关闭信号；不得用sleep作为结束协议。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MF04",
+      "repo": "megflow",
+      "title": "共享节点与Envelope",
+      "files": [
+        "flow-rs/src/envelope/any_envelope.rs",
+        "flow-rs/src/envelope/envelope.rs",
+        "flow-rs/src/envelope/mod.rs",
+        "flow-rs/src/node/shared/mod.rs",
+        "flow-rs/src/node/shared/node.rs",
+        "flow-rs/src/node/shared/runner.rs"
+      ],
+      "task": "两流同frame_id且cloned=2时按transfer_addr追一帧往返；证明Actor数与模型缓存的区别。",
+      "invariant": "输出仍回到正确流，结果身份不靠到达顺序。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MF05",
+      "repo": "megflow",
+      "title": "图、资源与动态子图",
+      "files": [
+        "flow-rs/src/graph/channel.rs",
+        "flow-rs/src/graph/clip.rs",
+        "flow-rs/src/graph/context.rs",
+        "flow-rs/src/graph/debug.rs",
+        "flow-rs/src/graph/mod.rs",
+        "flow-rs/src/graph/node.rs",
+        "flow-rs/src/graph/subgraph.rs",
+        "flow-rs/src/node/demux.rs",
+        "flow-rs/src/resource/any_resource.rs",
+        "flow-rs/src/resource/collection.rs",
+        "flow-rs/src/resource/mod.rs",
+        "flow-rs/src/resource/storage.rs"
+      ],
+      "task": "追一次创建/更新/关流的资源引用和任务；说明何时释放、谁等待谁、异常中途退出如何清理。",
+      "invariant": "实例作用域和资源生命周期与需求一致。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MF06",
+      "repo": "megflow",
+      "title": "Python与CFFI加载",
+      "files": [
+        "flow-cffi/src/error.rs",
+        "flow-cffi/src/graph.rs",
+        "flow-cffi/src/lib.rs",
+        "flow-cffi/src/message.rs",
+        "flow-cffi/src/types.rs",
+        "flow-cffi/src/utils.rs",
+        "flow-python/src/lib.rs",
+        "flow-rs/src/loader/cffi/envelope.rs",
+        "flow-rs/src/loader/cffi/mod.rs",
+        "flow-rs/src/loader/cffi/node.rs",
+        "flow-rs/src/loader/cffi/port.rs",
+        "flow-rs/src/loader/cffi/utils.rs",
+        "flow-rs/src/loader/mod.rs",
+        "flow-rs/src/loader/python/channel.rs",
+        "flow-rs/src/loader/python/context.rs",
+        "flow-rs/src/loader/python/envelope.rs",
+        "flow-rs/src/loader/python/mod.rs",
+        "flow-rs/src/loader/python/node.rs",
+        "flow-rs/src/loader/python/port.rs",
+        "flow-rs/src/loader/python/unlimited.rs",
+        "flow-rs/src/loader/python/utils.rs"
+      ],
+      "task": "追模块/插件加载到注册，给出旁边checkout未被消费的反例，设计跨语言错误传播验证。",
+      "invariant": "模块来源、ABI和有效registry可证明。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "RS01",
+      "repo": "pplcore-rs",
+      "title": "动态规则与字段血缘",
+      "files": [
+        "src/core/alarm.rs",
+        "src/nodes/alarm_v2.rs",
+        "src/utils/dynamic_options.rs"
+      ],
+      "task": "任选threshold与custom字段，追schema/布控到AlarmRule及run；列默认/显式覆盖和schema_version分支。",
+      "invariant": "字段键、类型、单位、默认优先级一致。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "RS02",
+      "repo": "pplcore-rs",
+      "title": "GeneralAlarm与候选映射",
+      "files": [
+        "src/general_alarm_v2/v2/alarm_info.rs",
+        "src/general_alarm_v2/v2/general_alarm.rs"
+      ],
+      "task": "逐行记录一帧preprocess、event/target匹配、ROI、filter与postprocess的候选和状态变化。",
+      "invariant": "候选来源和frame/item输出语义明确。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "RS03",
+      "repo": "pplcore-rs",
+      "title": "有状态与无状态过滤器",
+      "files": [
+        "src/general_alarm_v2/v2/filters/mod.rs",
+        "src/general_alarm_v2/v2/filters/with_status/cooldown_filter.rs",
+        "src/general_alarm_v2/v2/filters/with_status/mod.rs",
+        "src/general_alarm_v2/v2/filters/with_status/model_relation_filter.rs",
+        "src/general_alarm_v2/v2/filters/with_status/sql_filter.rs",
+        "src/general_alarm_v2/v2/filters/with_status/static_fp_box_filter.rs",
+        "src/general_alarm_v2/v2/filters/with_status/static_fp_frame_filter.rs",
+        "src/general_alarm_v2/v2/filters/with_status/template_relation_filter.rs",
+        "src/general_alarm_v2/v2/filters/with_status/window_duration_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/best_attr_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/best_rect_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/combination_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/edge_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/hw_ratio_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/ir_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/itemresult_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/mask_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/mod.rs",
+        "src/general_alarm_v2/v2/filters/without_status/obj_count_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/rect_size_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/roi_filter.rs",
+        "src/general_alarm_v2/v2/filters/without_status/threshold_filter.rs"
+      ],
+      "task": "分类每个过滤器的状态键/比较式/清理点；选时长、冷却、best_attr各写边界和多流反例。",
+      "invariant": "重复/乱序/多ROI/结束不泄漏状态，describe保留丢弃证据。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "RS04",
+      "repo": "pplcore-rs",
+      "title": "旧推理与兼容边界",
+      "files": [
+        "src/models/agegender.rs",
+        "src/models/attr.rs",
+        "src/models/batching.rs",
+        "src/models/detector.rs",
+        "src/models/face_detector_on_fbb.rs",
+        "src/models/face_feature.rs",
+        "src/models/face_landmark.rs",
+        "src/models/fbb_detector.rs",
+        "src/models/mod.rs",
+        "src/models/pf_face.rs",
+        "src/models/pf_human.rs",
+        "src/models/poseblur.rs",
+        "src/models_v2/agegender.rs",
+        "src/models_v2/attr.rs",
+        "src/models_v2/batching.rs",
+        "src/models_v2/detector.rs",
+        "src/models_v2/face_detector_on_fbb.rs",
+        "src/models_v2/face_feature.rs",
+        "src/models_v2/face_landmark.rs",
+        "src/models_v2/fbb_detector.rs",
+        "src/models_v2/mod.rs",
+        "src/models_v2/pf_human.rs",
+        "src/nodes/inference.rs",
+        "src/nodes/inference_v2.rs"
+      ],
+      "task": "找一条旧InferenceV2路径，对照标准SyncInference；解释PF写入位置和下游属性读取为何可能不兼容。",
+      "invariant": "不能把不同registry同名类型当同一实现。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "ST01",
+      "repo": "pplcore-rs-std",
+      "title": "模型参数解析",
+      "files": [
+        "src/utils/parse/mod.rs",
+        "src/utils/parse/model.rs"
+      ],
+      "task": "追param到image_process/model_params；证明batch/文件/绑定关系如何展开，并让未知类型反例先失败。",
+      "invariant": "原契约与生成有效参数一致，新类型不破坏旧类型。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "ST02",
+      "repo": "pplcore-rs-std",
+      "title": "批处理与会话生命周期",
+      "files": [
+        "src/models/model/batch_input.rs",
+        "src/models/model/data_cache.rs",
+        "src/models/model/inference_dump_bridge.rs",
+        "src/models/model/mod.rs",
+        "src/models/model/shadow.rs",
+        "src/nodes/sync_inference.rs",
+        "src/utils/batching.rs",
+        "src/utils/timeout_scaler.rs"
+      ],
+      "task": "按sample身份画凑批、选session、补齐/分块、借入buffer与写回；演练不足批和跨流同frame_id。",
+      "invariant": "有效样本与容量分开；资源在异步最后使用之前不释放。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "ST03",
+      "repo": "pplcore-rs-std",
+      "title": "Filler与具体后处理",
+      "files": [
+        "src/models/binding.rs",
+        "src/models/binding_old.rs",
+        "src/models/classifier_with_reg.rs",
+        "src/models/detector/detector_with_anchor_file.rs",
+        "src/models/detector/detector_without_anchor_file.rs",
+        "src/models/detector/individual_detector_anchor_base.rs",
+        "src/models/detector/mod.rs",
+        "src/models/keypointer.rs",
+        "src/models/keypoints/heatmap.rs",
+        "src/models/keypoints/mod.rs",
+        "src/models/keypoints/regression.rs",
+        "src/models/mod.rs",
+        "src/models/segmentation/mod.rs",
+        "src/models/segmentation/solo_semantic.rs",
+        "src/models/segmentation/utils.rs"
+      ],
+      "task": "核对注册键、分数域、类别映射、anchor和NMS；实现一个独立opt-in变化并逐项对比数值。",
+      "invariant": "输出语义与身份不变，旧model_type仍可解析。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "ST04",
+      "repo": "pplcore-rs-std",
+      "title": "ImageOp、资源与内存域",
+      "files": [
+        "src/core/algo_base_ext.rs",
+        "src/core/matrix.rs",
+        "src/core/mod.rs",
+        "src/core/mpp_ext.rs",
+        "src/core/registry.rs",
+        "src/image_ops/crop_resize.rs",
+        "src/image_ops/crop_resize_align.rs",
+        "src/image_ops/crop_resize_batch.rs",
+        "src/image_ops/crop_resize_model.rs",
+        "src/image_ops/crop_resize_model_bs.rs",
+        "src/image_ops/cv.rs",
+        "src/image_ops/mean_lmk.rs",
+        "src/image_ops/mod.rs",
+        "src/resources/memory_pool.rs",
+        "src/resources/mod.rs"
+      ],
+      "task": "追裁剪/缩放/颜色/归一化到MPP，画stride和坐标投影；构造错色与框偏移的可区分反例。",
+      "invariant": "内存域、dtype/layout、可见尺寸和坐标系明确。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "ST05",
+      "repo": "pplcore-rs-std",
+      "title": "可选诊断与监控成本",
+      "files": [
+        "src/models/model/inference_dump_bridge.rs",
+        "src/nodes/monitor.rs",
+        "src/nodes/monitor_handler.rs",
+        "src/utils/inference_dump.rs"
+      ],
+      "task": "证明关闭时不触发昂贵工作；定位开启后预处理与结果配对，分离Filler耗时和磁盘IO。",
+      "invariant": "观测不改变推理语义；关闭路径无新增昂贵工作。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MC01",
+      "repo": "mmcv",
+      "title": "C ABI与转换",
+      "files": [
+        "mmcv-common/include/common_struct.h",
+        "mmcv-common/include/interface.h",
+        "mmcv-core/src/convert.rs",
+        "mmcv-core/src/lib.rs",
+        "mmcv-message/src/algo_result.rs",
+        "mmcv-message/src/blob.rs",
+        "mmcv-message/src/feature.rs",
+        "mmcv-message/src/frame.rs",
+        "mmcv-message/src/image.rs",
+        "mmcv-message/src/item_result.rs",
+        "mmcv-message/src/lib.rs"
+      ],
+      "task": "从C声明追Rust导出和结果，制作字段/指针/长度/释放对照，设计非法参数测试。",
+      "invariant": "ABI、返回码、所有权和释放责任相符。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MC02",
+      "repo": "mmcv",
+      "title": "流与dispatcher",
+      "files": [
+        "mmcv-core/src/dispatcher.rs",
+        "mmcv-core/src/pipeline/mod.rs",
+        "mmcv-core/src/pipeline/rust.rs",
+        "mmcv-core/src/stream.rs"
+      ],
+      "task": "画send/recv/try_recv、超时、flush与关流等待；定位PTS单位和fps输入约束。",
+      "invariant": "不因时间/队列/生命周期引入丢帧、死锁或错误结果关联。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MC03",
+      "repo": "mmcv",
+      "title": "回调与结果释放",
+      "files": [
+        "mmcv-core/src/callback.rs",
+        "mmcv-core/src/cvt_func.rs",
+        "mmcv-sample/src/capi.rs",
+        "mmcv-sample/src/config.rs",
+        "mmcv-sample/src/hal/device.rs",
+        "mmcv-sample/src/hal/host.rs",
+        "mmcv-sample/src/hal/mod.rs",
+        "mmcv-sample/src/main.rs",
+        "mmcv-sample/src/proc/eager.rs",
+        "mmcv-sample/src/proc/mod.rs",
+        "mmcv-sample/src/proc/stream.rs",
+        "mmcv-sample/src/proc/utils.rs",
+        "mmcv-sample/src/profiler.rs",
+        "mmcv-sample/src/source/mod.rs",
+        "mmcv-sample/src/source/repeat.rs",
+        "mmcv-sample/src/source/sequence.rs",
+        "mmcv-sample/src/source/utils.rs",
+        "mmcv-sample/src/source/video.rs",
+        "mmcv-sample/src/utils.rs"
+      ],
+      "task": "编写C调用方harness：慢回调、两流同frame_id、用户数据、flush/release；证明release语义。",
+      "invariant": "回调数据有效，user_data不串，结果不重复释放。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "MC04",
+      "repo": "mmcv",
+      "title": "线程优先级与嵌入式集成",
+      "files": [
+        "Cargo.toml",
+        "mmcv-core/src/monitor.rs",
+        "mmcv-core/src/monitor_handler.rs",
+        "mmcv-core/src/thread_priority.rs"
+      ],
+      "task": "解释依赖patch和优先级改变对运行影响；设计低吞吐时区分调度饥饿、模型瓶颈和监控成本的探针。",
+      "invariant": "构建依赖和目标设备调度行为可证明。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "GL01",
+      "repo": "glider-service",
+      "title": "协议、错误与客户端",
+      "files": [
+        "glider-interface/src/check_alive.rs",
+        "glider-interface/src/config.rs",
+        "glider-interface/src/image_bench.rs",
+        "glider-interface/src/main.rs",
+        "glider-interface/src/mmap.rs",
+        "glider-interface/src/profiler.rs",
+        "glider-interface/src/proto.rs",
+        "glider-proto/build.rs",
+        "glider-proto/proto/megsdk.proto",
+        "glider-proto/proto/megsdk_service.proto"
+      ],
+      "task": "从proto字段到服务与客户端，提出向后兼容的扩展，测试旧请求/新请求/缺字段/错误码。",
+      "invariant": "不直接手改生成代码，不破坏旧客户端语义。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "GL02",
+      "repo": "glider-service",
+      "title": "RPC与pipeline选择",
+      "files": [
+        "glider-service/src/pipeline.rs",
+        "glider-service/src/service.rs"
+      ],
+      "task": "追创建流、图片请求和pipeline选择，解释lazy/eager与fallback，维护一个显式严格模式需求。",
+      "invariant": "RPC成功不等于选图正确，响应身份与请求一致。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "GL03",
+      "repo": "glider-service",
+      "title": "global/图片/视频流",
+      "files": [
+        "glider-service/src/stream/dispatch.rs",
+        "glider-service/src/stream/global_stream.rs",
+        "glider-service/src/stream/image_stream.rs",
+        "glider-service/src/stream/map.rs",
+        "glider-service/src/stream/mod.rs",
+        "glider-service/src/stream/monitor.rs",
+        "glider-service/src/stream/monitor_handler.rs",
+        "glider-service/src/stream/video_stream.rs"
+      ],
+      "task": "画复用、错误重启、并发请求与取消/关流；对照MegFlow插件的监听-close-await-重建序列。",
+      "invariant": "不丢完成通知，不在锁上形成等待环。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    },
+    {
+      "id": "GL04",
+      "repo": "glider-service",
+      "title": "监控注册、状态和HTTP",
+      "files": [
+        "glider-monitor/frontend/src/App.css",
+        "glider-monitor/frontend/src/App.tsx",
+        "glider-monitor/frontend/src/components/DynamicUI.css",
+        "glider-monitor/frontend/src/components/DynamicUI.tsx",
+        "glider-monitor/frontend/src/components/Nav.css",
+        "glider-monitor/frontend/src/components/Nav.tsx",
+        "glider-monitor/frontend/src/components/SettingsModal.css",
+        "glider-monitor/frontend/src/components/SettingsModal.tsx",
+        "glider-monitor/frontend/src/index.css",
+        "glider-monitor/frontend/src/main.tsx",
+        "glider-monitor/frontend/src/pages/Home.css",
+        "glider-monitor/frontend/src/pages/Home.tsx",
+        "glider-monitor/frontend/src/pages/InferenceDump.css",
+        "glider-monitor/frontend/src/pages/InferenceDump.tsx",
+        "glider-monitor/frontend/src/pages/Monitor.css",
+        "glider-monitor/frontend/src/pages/Monitor.tsx",
+        "glider-monitor/frontend/src/pages/PluginPage.css",
+        "glider-monitor/frontend/src/pages/PluginPage.tsx",
+        "glider-monitor/frontend/src/services/api.ts",
+        "glider-monitor/frontend/src/types/index.ts",
+        "glider-monitor/src/common/error.rs",
+        "glider-monitor/src/common/mod.rs",
+        "glider-monitor/src/common/response.rs",
+        "glider-monitor/src/config.rs",
+        "glider-monitor/src/handler/health.rs",
+        "glider-monitor/src/handler/mod.rs",
+        "glider-monitor/src/handler/plugin.rs",
+        "glider-monitor/src/handler/settings.rs",
+        "glider-monitor/src/inference_dump.rs",
+        "glider-monitor/src/lib.rs",
+        "glider-monitor/src/logging.rs",
+        "glider-monitor/src/register.rs"
+      ],
+      "task": "追推理写入到HTTP handler和前端筛选；证明有效crate实例一致，定位重复模型与历史图像延迟。",
+      "invariant": "采集、查询与UI有同一身份/状态契约。",
+      "required_evidence": [
+        "explanation",
+        "call_chain",
+        "counterexample",
+        "patch",
+        "regression",
+        "effective_consumer"
+      ],
+      "learner_state": "unread"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+    async fn exec(&self) {
+        if let Ok(ea) = self.inp.recv().await {
+            let result = ea.get_ref();
+
+            {
+                let mut result = result.write().await;
+                let schema_version = self.dynamic_options.schema_version;
+                let algo_cabin_name = &self.dynamic_options.algo_cabin_name;
+                let uri = format!("{}.jpg", result.usr_frame_id);
+
+                // parse tags
+
+                let mut tags = {
+                    match schema_version {
+                        SchemaVersion::V1 => {
+                            // 不需要打 tag
+                            json!({
+                                "uri": uri,
+                            })
+                        }
+                        SchemaVersion::V2 => {
+                            json!({
+                                "algoCabinName": self.dynamic_options.algo_cabin_name,
+                                "version": self.dynamic_options.version,
+                                "streamId": self.dynamic_options.stream_id,
+                                "frameId": result.usr_frame_id.to_string(),
+                                "pts": result.pts.to_string(),
+                                "recvTs": result.recv_ts.to_string(),
+                                "uri": uri,
+                            })
+                        }
+                        _ => todo!(),
+                    }
+                };
+                let tags = tags.as_object_mut().unwrap();
+
+                // 把 Die track 往外传
+                let die_items = std::mem::take(&mut result.failed_tracks);
+                for die_item in die_items.iter() {
+                    let item = result.add_item(

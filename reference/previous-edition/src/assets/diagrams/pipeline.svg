@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" role="img" aria-labelledby="title desc">
+  <title id="title">视频与图片流水线</title>
+  <desc id="desc">输入、解码、图前处理、推理、跟踪、报警、合并编码、输出八个阶段，以及图片流水线省略跟踪和时序过滤的差异。</desc>
+  <rect width="980" height="360" fill="#f8fafc"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="22" fill="#1f2d3d">从输入到结果：八个阶段</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a7fb5"/>
+    </marker>
+  </defs>
+  <g font-family="sans-serif" font-size="13">
+    <g fill="#e8f1fb" stroke="#4a7fb5">
+      <rect x="20" y="70" width="100" height="56" rx="7"/>
+      <rect x="140" y="70" width="100" height="56" rx="7"/>
+      <rect x="260" y="70" width="110" height="56" rx="7"/>
+      <rect x="390" y="70" width="120" height="56" rx="7"/>
+      <rect x="530" y="70" width="110" height="56" rx="7"/>
+      <rect x="660" y="70" width="110" height="56" rx="7"/>
+      <rect x="790" y="70" width="120" height="56" rx="7"/>
+    </g>
+    <text x="30" y="94" fill="#1f2d3d">输入</text>
+    <text x="30" y="113" fill="#5b6b7c">图片/视频</text>
+    <text x="150" y="94" fill="#1f2d3d">解码</text>
+    <text x="150" y="113" fill="#5b6b7c">AVRS/MAVC</text>
+    <text x="270" y="94" fill="#1f2d3d">图前处理</text>
+    <text x="270" y="113" fill="#5b6b7c">设备/颜色/整帧</text>
+    <text x="400" y="94" fill="#1f2d3d">推理 + 后处理</text>
+    <text x="400" y="113" fill="#5b6b7c">SyncInference/Filler</text>
+    <text x="540" y="94" fill="#1f2d3d">跟踪</text>
+    <text x="540" y="113" fill="#5b6b7c">IoUTracker（视频）</text>
+    <text x="670" y="94" fill="#1f2d3d">过滤/报警</text>
+    <text x="670" y="113" fill="#5b6b7c">AlarmV2</text>
+    <text x="800" y="94" fill="#1f2d3d">合并/编码</text>
+    <text x="800" y="113" fill="#5b6b7c">Merge/ToAlgoResult/Encode</text>
+  </g>
+  <g stroke="#4a7fb5" stroke-width="2" marker-end="url(#a)">
+    <path d="M 120 98 L 138 98"/>
+    <path d="M 240 98 L 258 98"/>
+    <path d="M 370 98 L 388 98"/>
+    <path d="M 510 98 L 528 98"/>
+    <path d="M 640 98 L 658 98"/>
+    <path d="M 770 98 L 788 98"/>
+    <path d="M 910 98 L 936 98"/>
+  </g>
+  <text x="936" y="102" font-family="sans-serif" font-size="14" fill="#1f2d3d">输出</text>
+
+  <g font-family="sans-serif" font-size="13">
+    <rect x="70" y="190" width="820" height="52" rx="8" fill="#fff4e5" stroke="#c9822b"/>
+    <text x="88" y="212" fill="#1f2d3d">视频：有跟踪 → window_duration_filter → cooldown_filter；车辆还需要入口/出口 MULTI_LINE。</text>
+    <text x="88" y="231" fill="#5b6b7c">图片：无跟踪，配置移除时序过滤器；单图不能证明“持续”或“历史未清洗”。</text>
+
+    <rect x="70" y="266" width="820" height="56" rx="8" fill="#eaf7ee" stroke="#3f8f57"/>
+    <text x="88" y="288" fill="#1f2d3d">报警语义：event_type ≠ target_type ≠ category ≠ threshold key</text>
+    <text x="88" y="307" fill="#5b6b7c">例：FLAME_WITHOUT_HUMAN / FIRE / fire / FLAME_WITHOUT_HUMAN__fire</text>
+  </g>
+</svg>

@@ -1,0 +1,405 @@
+{
+  "scope": "40 ordered real-source excerpts; hashes do not prove deployed dependency or learner mastery",
+  "entries": [
+    {
+      "chapter": 1,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/node/mod.rs",
+      "anchor": "pub trait Actor:",
+      "start": 115,
+      "end": 154,
+      "sha256": "bdc1872d98da38a33fb62af3a392040830745ecb40e169b928b7ee84f4a942f5"
+    },
+    {
+      "chapter": 2,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/envelope/envelope.rs",
+      "anchor": "pub struct EnvelopeInfo",
+      "start": 31,
+      "end": 70,
+      "sha256": "08b6d3d021b8944faef600e70b590ccfcca386ec68426430cbf38da599b375da"
+    },
+    {
+      "chapter": 3,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/node/mod.rs",
+      "anchor": "pub(crate) fn load_static",
+      "start": 127,
+      "end": 166,
+      "sha256": "bdc1872d98da38a33fb62af3a392040830745ecb40e169b928b7ee84f4a942f5"
+    },
+    {
+      "chapter": 4,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-derive/src/lib.rs",
+      "anchor": "//! ## 新版接口最小示例",
+      "start": 5,
+      "end": 44,
+      "sha256": "cf3bc4d3f73feb4ba57f0e8fb0aa21ca1c3b7f5936a67c54dbd60d4623a7f4e4"
+    },
+    {
+      "chapter": 5,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/channel/storage.rs",
+      "anchor": "pub struct ChannelStorage",
+      "start": 72,
+      "end": 111,
+      "sha256": "69be829b8b536110c3bec921c3369c4dadf76750091b186046bc2de55a33b512"
+    },
+    {
+      "chapter": 6,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/graph/mod.rs",
+      "anchor": "pub struct MainGraph",
+      "start": 45,
+      "end": 84,
+      "sha256": "786a6996d53c53b7779566dd8744910a76ebdd8055946e28889633fc67547788"
+    },
+    {
+      "chapter": 7,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/config/parser.rs",
+      "anchor": "pub trait Parser",
+      "start": 67,
+      "end": 106,
+      "sha256": "90504143fc80717889a08fb6d815cf61c7b6b5eb218e99a67b2059dd60af3a4c"
+    },
+    {
+      "chapter": 8,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/config/mod.rs",
+      "anchor": "fn translate_conn",
+      "start": 59,
+      "end": 98,
+      "sha256": "08962d458ac5c8ff5711b5c48be4fbc53027caada83d8f26d45afe8780357cc4"
+    },
+    {
+      "chapter": 9,
+      "repo": "building",
+      "root": "/data/algorithm_warehouse/megflow-building-std",
+      "path": "ppls/v3.0.0/building_bw10.graph.py",
+      "anchor": "def build(",
+      "start": 31,
+      "end": 70,
+      "sha256": "76a933a8bc5aea36ce3b6cb2207afa0c48d3bcda3786dc5b6b0111f169589497"
+    },
+    {
+      "chapter": 10,
+      "repo": "building",
+      "root": "/data/algorithm_warehouse/megflow-building-std",
+      "path": "app/server.py",
+      "anchor": "    g = Graph(",
+      "start": 31,
+      "end": 70,
+      "sha256": "c199855f6a6897db18eaa48d23f7130b472a6b230906d1450542c6658adfd49e"
+    },
+    {
+      "chapter": 11,
+      "repo": "glider-service",
+      "root": "/data/code/megflow_stand/glider-service",
+      "path": "glider-proto/proto/megsdk_service.proto",
+      "anchor": "message AnalyzeImageRequest",
+      "start": 178,
+      "end": 217,
+      "sha256": "22eec580f009a3f6b568bf34bfc0e7cbd314c3f2ee037f03339a14f9e5b3d511"
+    },
+    {
+      "chapter": 12,
+      "repo": "glider-service",
+      "root": "/data/code/megflow_stand/glider-service",
+      "path": "glider-service/src/service.rs",
+      "anchor": "    async fn create_stream(",
+      "start": 112,
+      "end": 151,
+      "sha256": "2e3ea31bb0fe7ed2713e2c134b5826681b77ba4b543d090809d5c1994ecc68ab"
+    },
+    {
+      "chapter": 13,
+      "repo": "glider-service",
+      "root": "/data/code/megflow_stand/glider-service",
+      "path": "glider-service/src/stream/dispatch.rs",
+      "anchor": "    pub async fn subscribe(",
+      "start": 18,
+      "end": 36,
+      "sha256": "04836bfac4b9b477539794b0658f5b92a4fdf1e4e9bcbaa1a37c5c9128a8b064"
+    },
+    {
+      "chapter": 14,
+      "repo": "glider-service",
+      "root": "/data/code/megflow_stand/glider-service",
+      "path": "glider-service/src/stream/video_stream.rs",
+      "anchor": "    pub async fn send(",
+      "start": 254,
+      "end": 293,
+      "sha256": "2f3139c7cc757496846eace04d7f1ba0fcb28112b6e3aec7800ae57bae7f0b25"
+    },
+    {
+      "chapter": 15,
+      "repo": "avrs",
+      "root": "/data/code/megflow_stand/avrs",
+      "path": "src/codec.rs",
+      "anchor": "pub struct VDecOpt",
+      "start": 4,
+      "end": 43,
+      "sha256": "c393d26631a7503943c2929fa8e1f4b2e3bfa18870d8925f1f926a45f32e124d"
+    },
+    {
+      "chapter": 16,
+      "repo": "glider-service",
+      "root": "/data/code/megflow_stand/glider-service",
+      "path": "glider-service/src/stream/image_stream.rs",
+      "anchor": "    pub async fn send(",
+      "start": 78,
+      "end": 117,
+      "sha256": "d5de998fb743749df78614fdb8154a4910e37227804614b5dd2d2c1d0b273dd7"
+    },
+    {
+      "chapter": 17,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-plugins/src/glider/message.rs",
+      "anchor": "pub async fn pack(",
+      "start": 57,
+      "end": 96,
+      "sha256": "15888fb1ae18d2154803c0adccc6033f3c6f61ced9f6d2f0031abe3cbb93ad6d"
+    },
+    {
+      "chapter": 18,
+      "repo": "avrs",
+      "root": "/data/code/megflow_stand/avrs",
+      "path": "src/frame.rs",
+      "anchor": "pub trait FrameI",
+      "start": 5,
+      "end": 44,
+      "sha256": "bd63ea40b1cc8f1b0eaff2e18de02afa905e06b6f07682a019e4a6bc602ce9c2"
+    },
+    {
+      "chapter": 19,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/nodes/sync_inference.rs",
+      "anchor": "    fn new(",
+      "start": 71,
+      "end": 110,
+      "sha256": "d6d80b2263d768a148bc08711f7692991ba22ff88188b81e6b9ab254b4333d89"
+    },
+    {
+      "chapter": 20,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/image_ops/crop_resize.rs",
+      "anchor": "impl ImageOp",
+      "start": 113,
+      "end": 152,
+      "sha256": "e8c3fce268c11c47bb83a64a969602eb9ca8f80f62c93be99567951edf5fb2e4"
+    },
+    {
+      "chapter": 21,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/models/model/batch_input.rs",
+      "anchor": "pub struct BatchInput",
+      "start": 7,
+      "end": 46,
+      "sha256": "8f417415747613ff21d853955e25bb53795a21d3f056eab727e469681e5545e1"
+    },
+    {
+      "chapter": 22,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/models/model/mod.rs",
+      "anchor": "    async fn exec(&mut self, datas:",
+      "start": 625,
+      "end": 664,
+      "sha256": "267b6971c670b0f17c09e8a681ef7445e486c742d9e2b4a8c7a6dd4fefd83893"
+    },
+    {
+      "chapter": 23,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/models/mod.rs",
+      "anchor": "pub trait Filler:",
+      "start": 33,
+      "end": 72,
+      "sha256": "ae58974a368db463f2547b3a8cc3c9b08d4f93ea148b3ef3cd17cd542741aaf0"
+    },
+    {
+      "chapter": 24,
+      "repo": "building",
+      "root": "/data/algorithm_warehouse/megflow-building-std",
+      "path": "src/models/bw10_fire_detector.rs",
+      "anchor": "BuildingBw10FireDetector",
+      "start": 43,
+      "end": 82,
+      "sha256": "a4abc307d1ef7934a2d1cd6a7efcaae1de6d5a3a14c95eee3e08e649deafa083"
+    },
+    {
+      "chapter": 25,
+      "repo": "building",
+      "root": "/data/algorithm_warehouse/megflow-building-std",
+      "path": "ppls/v3.0.0/building_bw10.graph.py",
+      "anchor": "def tracked(",
+      "start": 21,
+      "end": 60,
+      "sha256": "76a933a8bc5aea36ce3b6cb2207afa0c48d3bcda3786dc5b6b0111f169589497"
+    },
+    {
+      "chapter": 26,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/nodes/alarm_v2.rs",
+      "anchor": "    pub fn new(",
+      "start": 40,
+      "end": 79,
+      "sha256": "5e7e14bc0d8f597a8098e49a16b8a35ffe31f39e30b4074dff0f2e021f821e25"
+    },
+    {
+      "chapter": 27,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/general_alarm_v2/v2/general_alarm.rs",
+      "anchor": "    fn run(",
+      "start": 210,
+      "end": 249,
+      "sha256": "2e3cf058c51df23e430c4adb4df31d467c66b556bb7a9683335f3837edb7ba02"
+    },
+    {
+      "chapter": 28,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/general_alarm_v2/v2/filters/mod.rs",
+      "anchor": "pub trait FilterBase",
+      "start": 15,
+      "end": 54,
+      "sha256": "b158327a569e3a25c82d17bb8b5bc3cdc0d7f24d26adc597010d0b42b7314416"
+    },
+    {
+      "chapter": 29,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/general_alarm_v2/v2/filters/without_status/roi_filter.rs",
+      "anchor": "impl FilterBase",
+      "start": 46,
+      "end": 85,
+      "sha256": "edafe6ef459859c0eca3de21c21ae75b0bf9e1f2867ac445080d39320fcabba7"
+    },
+    {
+      "chapter": 30,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/general_alarm_v2/v2/filters/with_status/window_duration_filter.rs",
+      "anchor": "pub type BitWindowMap",
+      "start": 22,
+      "end": 61,
+      "sha256": "8f07a27ffe948957d3600afe42ac7766e4ee1680cbbf86fb4bdd3332110e30e1"
+    },
+    {
+      "chapter": 31,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/general_alarm_v2/v2/filters/with_status/cooldown_filter.rs",
+      "anchor": "pub struct CooldownFilter",
+      "start": 15,
+      "end": 54,
+      "sha256": "03becf760a688d684b841328c723bdb3919c53b721d376538612079d891a847a"
+    },
+    {
+      "chapter": 32,
+      "repo": "pplcore-rs",
+      "root": "/data/algorithm_warehouse/pplcore-rs",
+      "path": "src/nodes/to_algo_result_v2.rs",
+      "anchor": "    async fn exec(",
+      "start": 87,
+      "end": 126,
+      "sha256": "b2f4ed880cf30b2cb8db79a7eaffd85cbfcfadc04dbdeddfd9a178fa29b106d6"
+    },
+    {
+      "chapter": 33,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/nodes/encode.rs",
+      "anchor": "    async fn exec(",
+      "start": 80,
+      "end": 119,
+      "sha256": "43c0760c09b3e4a0d0b8ce4f128e098763d693737ed1058fb5140a66fb1f5d6a"
+    },
+    {
+      "chapter": 34,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-plugins/src/glider/pipeline.rs",
+      "anchor": "    async fn recv(",
+      "start": 130,
+      "end": 169,
+      "sha256": "b122f309bebeb1f66faafce2e1c46bef2bd8859d5d352b3e314c7afa4700d0f8"
+    },
+    {
+      "chapter": 35,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-plugins/src/glider/pipeline.rs",
+      "anchor": "        let last_task_info = self.task_info();",
+      "start": 61,
+      "end": 100,
+      "sha256": "b122f309bebeb1f66faafce2e1c46bef2bd8859d5d352b3e314c7afa4700d0f8"
+    },
+    {
+      "chapter": 36,
+      "repo": "mmcv",
+      "root": "/data/algorithm_warehouse/mmcv",
+      "path": "mmcv-core/src/stream.rs",
+      "anchor": "    pub fn send(",
+      "start": 189,
+      "end": 228,
+      "sha256": "4a7dfcf81ebff36e95db899e91cd7ea857691384e3810723fb9187a7f0581706"
+    },
+    {
+      "chapter": 37,
+      "repo": "pplcore-rs-std",
+      "root": "/data/algorithm_warehouse/pplcore-rs-std",
+      "path": "src/utils/inference_dump.rs",
+      "anchor": "PPLCORE_STD_DUMP",
+      "start": 95,
+      "end": 134,
+      "sha256": "dfb9a784e6d4d1bf1fe8ff6006e63dfcafcb14216b92f250d11249bed83f7397"
+    },
+    {
+      "chapter": 38,
+      "repo": "building",
+      "root": "/data/algorithm_warehouse/megflow-building-std",
+      "path": "specs/v3.0.0/bw10/project.toml",
+      "anchor": "[",
+      "start": 1,
+      "end": 40,
+      "sha256": "d1221cc45d713be8b28f2296a771ae011c1f445bbb5fbc84ac747b6159be6a47"
+    },
+    {
+      "chapter": 39,
+      "repo": "building",
+      "root": "/data/algorithm_warehouse/megflow-building-std",
+      "path": "ppls/v3.0.0/building_bw10.graph.py",
+      "anchor": "    stems =",
+      "start": 68,
+      "end": 93,
+      "sha256": "76a933a8bc5aea36ce3b6cb2207afa0c48d3bcda3786dc5b6b0111f169589497"
+    },
+    {
+      "chapter": 40,
+      "repo": "megflow",
+      "root": "/data/code/megflow_stand/megflow",
+      "path": "flow-rs/src/node/mod.rs",
+      "anchor": "pub trait Node",
+      "start": 96,
+      "end": 135,
+      "sha256": "bdc1872d98da38a33fb62af3a392040830745ecb40e169b928b7ee84f4a942f5"
+    }
+  ]
+}

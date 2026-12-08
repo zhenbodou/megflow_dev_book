@@ -1,0 +1,40 @@
+    pub fn new(name: String, args: &Args) -> Result<Self> {
+        let args: MetaInfo = Arg::Table(args.clone()).try_into()?;
+        let node_id = str2addr(&name);
+        let alarm_event_path = args["event_config_path"].as_str().unwrap();
+        let mut dynamic_options = DynamicAlarmConfigs::new(&args)?;
+        let config = {
+            let mut binding = read_json(&Path::new(alarm_event_path)).unwrap();
+            let event_config_value = binding.as_object_mut().unwrap();
+            for (key, config) in args.iter() {
+                if is_alarm(key) {
+                    dynamic_options.parse(key, config.as_object().unwrap())?;
+                    event_config_value.insert("customSettings".into(), config.clone());
+                }
+            }
+            if !event_config_value.contains_key("customSettings") {
+                event_config_value.insert("customSettings".into(), json!({}));
+            }
+            json!(event_config_value)
+        };
+        let alarm_type = config.get("alarm_type").unwrap().as_str().unwrap();
+        let mut inner = make_alarm(alarm_type, node_id, json!(config)).unwrap_or_else(|| {
+            panic!(
+                "Got an incorrect alarm_type: {alarm_type}, valid AlarmV2 types are: \n
+                    New param.json: general_alarm \n
+                    Old param.json: general_human_attr, general_roi"
+            )
+        });
+        inner.set_node_name(&name);
+
+        Ok(AlarmV2 {
+            name,
+            inner,
+            dynamic_options,
+            inp: Default::default(),
+            out: Default::default(),
+        })
+    }
+
+    #[validator(DynamicAlarmConfigs::validator_toml)]
+    #[filter(is_alarm)]

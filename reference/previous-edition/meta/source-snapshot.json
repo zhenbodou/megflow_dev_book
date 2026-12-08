@@ -1,0 +1,294 @@
+{
+  "verified_at": "2026-12-08",
+  "note": "working-tree source fingerprints, not a deployed-image SBOM",
+  "anchors": [
+    {
+      "repo": "building",
+      "path": "Cargo.toml",
+      "symbol": "pplcore-std",
+      "sha256": "17de18f504143fb7f8d2b7c4684ab7016d2b26259cb867b0b400cb3a64a7db23"
+    },
+    {
+      "repo": "building",
+      "path": "Cargo.lock",
+      "symbol": "pplcore-rs",
+      "sha256": "b70bc5ff1481c322106484dd5d9667587b7083608a2d00592f1cd64bdf30ea09"
+    },
+    {
+      "repo": "building",
+      "path": "src/lib.rs",
+      "symbol": "pub fn export",
+      "sha256": "0c62087e5717a0f0ffc5297064bab10be62a6ac304213d9065087b1500c6fdee"
+    },
+    {
+      "repo": "building",
+      "path": "src/models/bw10_fire_detector.rs",
+      "symbol": "BuildingBw10FireDetector",
+      "sha256": "a4abc307d1ef7934a2d1cd6a7efcaae1de6d5a3a14c95eee3e08e649deafa083"
+    },
+    {
+      "repo": "building",
+      "path": "src/filters/multicrop_threshold_filter.rs",
+      "symbol": "register_filter_v2!",
+      "sha256": "be653ac749e3bbf2951d5d065d4d46c7f2115884da8fd1de812cc670dac22145"
+    },
+    {
+      "repo": "building",
+      "path": "src/filters/template_relation_filter.rs",
+      "symbol": "SprayCounter",
+      "sha256": "f174feac1d5518aca446ee1124eeea49a639fc72c78aa7a73d64cdf69e582dad"
+    },
+    {
+      "repo": "building",
+      "path": "src/nodes/crop_skeleton_attr_inference.rs",
+      "symbol": "CropSkeletonAttrInference",
+      "sha256": "c44da88129da967d17c477e30fa49a492d738b0829fe8c844fe7b46d87826a93"
+    },
+    {
+      "repo": "building",
+      "path": "src/postprocess/uncovered_skin_postprocess.rs",
+      "symbol": "multi_crop_reduced_score",
+      "sha256": "04366c0475f1385b9ad9b0b9d28af47690b44df572e6536e6f1d15f505812fef"
+    },
+    {
+      "repo": "building",
+      "path": "ppls/v3.0.0/building_bw10.graph.py",
+      "symbol": "FireDetector",
+      "sha256": "76a933a8bc5aea36ce3b6cb2207afa0c48d3bcda3786dc5b6b0111f169589497"
+    },
+    {
+      "repo": "building",
+      "path": "ppls/v3.0.0/bw10/building_all.toml",
+      "symbol": "model_type",
+      "sha256": "3df0b9bfb569573b49853fbd4e174cc0b7db77e011cfc22b1441a425b255a92d"
+    },
+    {
+      "repo": "building",
+      "path": "specs/v3.0.0/bw10/project.toml",
+      "symbol": "publish.image.assets",
+      "sha256": "d1221cc45d713be8b28f2296a771ae011c1f445bbb5fbc84ac747b6159be6a47"
+    },
+    {
+      "repo": "building",
+      "path": "specs/v3.0.0/mc40/project.toml",
+      "symbol": "aarch64-unknown-linux-gnu",
+      "sha256": "40009f3843bfdcdb7a3036951d6119be3bcdd67e29c7973f2ba2b5aee4288552"
+    },
+    {
+      "repo": "building",
+      "path": "configs/v3.0.0/bw10/video/uncovered_skin.json",
+      "symbol": "multicrop_threshold_filter",
+      "sha256": "73157b7d6398f80233f1769f991b23a4cd46cf9f38431212614bf5b2b12faecf"
+    },
+    {
+      "repo": "building",
+      "path": "models/bw10/hvc_det/param.json",
+      "symbol": "DetectorAnchorBase",
+      "sha256": "c171079c33bf3207ff681d9309d673ffc26e6b44bbe9c126eb41fc6549bb846a"
+    },
+    {
+      "repo": "building",
+      "path": "models/mc40/skin_20251024/param.json",
+      "symbol": "skin_20251024_mc40_bs4.neu",
+      "sha256": "a6753237c1eab67e732a55ab325b67b0d1baebad33fc0ff4bee01c784216a6b9"
+    },
+    {
+      "repo": "building",
+      "path": "tests/pplinf.bw10.video.yaml",
+      "symbol": "glider_interface",
+      "sha256": "12cec6a92ef651d72b3f3f798d6746375514283ba48f0eb4df5ad9489b6b05f3"
+    },
+    {
+      "repo": "stand:megflow",
+      "path": "flow-message/src/algo_base/frame.rs",
+      "symbol": "FrameResult",
+      "sha256": "9d88d0adb4edbf53ff65e70cd4135da76093e672c309e3460f53da4c6be0b272"
+    },
+    {
+      "repo": "stand:megflow",
+      "path": "flow-message/src/algo_base/item.rs",
+      "symbol": "ItemResult",
+      "sha256": "0e6f08e98e01c838cf3b78f79471be804195c02ce0638436e41955b01cf2a7c9"
+    },
+    {
+      "repo": "stand:megflow",
+      "path": "flow-rs/src/node/mod.rs",
+      "symbol": "trait Actor",
+      "sha256": "bdc1872d98da38a33fb62af3a392040830745ecb40e169b928b7ee84f4a942f5"
+    },
+    {
+      "repo": "stand:megflow",
+      "path": "flow-rs/src/channel/storage.rs",
+      "symbol": "bounded",
+      "sha256": "69be829b8b536110c3bec921c3369c4dadf76750091b186046bc2de55a33b512"
+    },
+    {
+      "repo": "stand:pplcore-rs",
+      "path": "src/nodes/alarm_v2.rs",
+      "symbol": "AlarmV2",
+      "sha256": "5e7e14bc0d8f597a8098e49a16b8a35ffe31f39e30b4074dff0f2e021f821e25"
+    },
+    {
+      "repo": "stand:pplcore-rs",
+      "path": "src/general_alarm_v2/v2/filters/mod.rs",
+      "symbol": "describe_filter",
+      "sha256": "b158327a569e3a25c82d17bb8b5bc3cdc0d7f24d26adc597010d0b42b7314416"
+    },
+    {
+      "repo": "stand:pplcore-rs",
+      "path": "src/core/alarm.rs",
+      "symbol": "extra_rule",
+      "sha256": "7f61d7bde666b27f4c2f6a211382586374b36d42c417b486ac1df0cf0689b977"
+    },
+    {
+      "repo": "stand:pplcore-rs-std",
+      "path": "src/models/mod.rs",
+      "symbol": "FillerRegistry",
+      "sha256": "ae58974a368db463f2547b3a8cc3c9b08d4f93ea148b3ef3cd17cd542741aaf0"
+    },
+    {
+      "repo": "stand:pplcore-rs-std",
+      "path": "src/nodes/sync_inference.rs",
+      "symbol": "SyncInference",
+      "sha256": "d6d80b2263d768a148bc08711f7692991ba22ff88188b81e6b9ab254b4333d89"
+    },
+    {
+      "repo": "stand:pplcore-rs-std",
+      "path": "src/utils/inference_dump.rs",
+      "symbol": "PPLCORE_STD_DUMP_MODELS",
+      "sha256": "94f727fa8c0a4c99326563e2b472b533e948d44302ae3b3806a123b1c0994834"
+    },
+    {
+      "repo": "stand:pplcore-template",
+      "path": "pplcore_template/nodes/detector.py",
+      "symbol": "DetectorStd",
+      "sha256": "fd01b4281fecd8aa3af59dcdd4e2ccb46f6d99f4f36825131499c3097252c236"
+    },
+    {
+      "repo": "stand:pplcore-template",
+      "path": "pplcore_template/graphs/alert_graph.py",
+      "symbol": "AlertGraph",
+      "sha256": "935d1710ae50e14c55a3a73cb02e23c44217fd7785235dca858680c0b562653d"
+    },
+    {
+      "repo": "stand:pplpack",
+      "path": "pplpack/scripts/compile_graph.py",
+      "symbol": "compile",
+      "sha256": "c4fb21b0d9616f8498492e5bb85252e72d2fe5b54fb1665e7818ccc6aed94a7b"
+    },
+    {
+      "repo": "stand:pplinf",
+      "path": "pplinf/config.py",
+      "symbol": "class Config",
+      "sha256": "c61616add48059eb35d6d47b0cfed1569bc582958c470efed228c0178fad5840"
+    },
+    {
+      "repo": "stand:mpp-dev",
+      "path": "include/mpp/api.h",
+      "symbol": "mppContext",
+      "sha256": "9555b276142f166df7a5c4903bdf4a77de7b451ac183d9b5def5ee4415360699"
+    },
+    {
+      "repo": "stand:megsdk-mpp",
+      "path": "include/mpp/mpp.h",
+      "symbol": "MPP_VERSION",
+      "sha256": "f5095ca6e09fa0b74027379c39eafb63d0ff70851687df116fcab9b88664e56d"
+    },
+    {
+      "repo": "stand:mmcv",
+      "path": "mmcv-core/src/stream.rs",
+      "symbol": "release",
+      "sha256": "4a7dfcf81ebff36e95db899e91cd7ea857691384e3810723fb9187a7f0581706"
+    },
+    {
+      "repo": "stand:avrs",
+      "path": "src/frame.rs",
+      "symbol": "display_width",
+      "sha256": "bd63ea40b1cc8f1b0eaff2e18de02afa905e06b6f07682a019e4a6bc602ce9c2"
+    },
+    {
+      "repo": "stand:glider-service",
+      "path": "glider-service/src/pipeline.rs",
+      "symbol": "trait Pipeline",
+      "sha256": "64c9aef7f7749a1569d09a0eeb2fada823250bc962075207ed2d0c82f24e14aa"
+    },
+    {
+      "repo": "stand:aissdk",
+      "path": "ais/download.py",
+      "symbol": "download_whatever",
+      "sha256": "6c9f1973e02052e109f850cbd933fd3f1fec36bec2ff5c674302d8a13ed3cf49"
+    },
+    {
+      "repo": "building",
+      "path": "Makefile",
+      "symbol": "-a $(IMAGE)",
+      "sha256": "91acbb1241a96f86cc5152b55e3fc1b72f82a34c97448d30ca5c15431e1bae89"
+    },
+    {
+      "repo": "building",
+      "path": "app/server.py",
+      "symbol": "dynamic_str = toml.dumps(config)",
+      "sha256": "c199855f6a6897db18eaa48d23f7130b472a6b230906d1450542c6658adfd49e"
+    },
+    {
+      "repo": "stand:megflow-mclz",
+      "path": "src/filters/flame_wo_human_filter.rs",
+      "symbol": "human_category",
+      "sha256": "bd75236da27206745e796451810995839268b8170f8806e290ec6aade6716829"
+    },
+    {
+      "repo": "building",
+      "path": "src/filters/opened_mucktruck_filter.rs",
+      "symbol": "expectedCoveredRatio",
+      "sha256": "dce059bb1ca2e080dec57a1a4ac38a86a66eb0b9c1f3f5b7cc05805f0e4af36e"
+    },
+    {
+      "repo": "building",
+      "path": "scripts/generate_bw10_assets.py",
+      "symbol": "def main",
+      "sha256": "8dac30aad92d61715c601310696cde9d761aa69b5b8c43dba3f2a44b93b1123f"
+    },
+    {
+      "repo": "building",
+      "path": "scripts/prepare_bw10_tests.py",
+      "symbol": "def main",
+      "sha256": "5019b1e97030354de109cbf7b1be8177a3f0f1a52099263270540aae69b886c9"
+    },
+    {
+      "repo": "stand:pplcore-rs-std",
+      "path": "src/core/registry.rs",
+      "symbol": "stringify!($elem)",
+      "sha256": "11bd59c8fa802bd21cd90eda636ce9099549f8297debe9eb813f1da6c8aff806"
+    },
+    {
+      "repo": "stand:pplcore-rs-std",
+      "path": "src/utils/parse/model.rs",
+      "symbol": "param_json_to_args",
+      "sha256": "4bed32ed079e031120a4015feaaf64f3dd64d11522ada1c5fff13daddad25c31"
+    },
+    {
+      "repo": "stand:megflow",
+      "path": "flow-rs/src/node/shared/runner.rs",
+      "symbol": "load_static",
+      "sha256": "d5b2a9636a9181c6095b5b47e4f97842ced6b034e8d784fac0f5051714a4cbe0"
+    },
+    {
+      "repo": "stand:pplinf",
+      "path": "pplinf/cli.py",
+      "symbol": "\"--algocabin\"",
+      "sha256": "88ee0e2c36c5aa4b479e1588046cc7e8a9de0d748123221131bd68bff091b36a"
+    },
+    {
+      "repo": "building",
+      "path": "configs/v3.0.0/bw10/video/fire.json",
+      "symbol": "FIRE__FIRE__fire",
+      "sha256": "ad7f49af726c2eac52de69d9f971d351ff8f9ce3c14eaca118513e92c8d4dcda"
+    },
+    {
+      "repo": "building",
+      "path": "tests/pplinf.bw10.verified.yaml",
+      "symbol": "hygon.com/dcu",
+      "sha256": "6df9918c76193d8963caabb09df0bd5782b20237847a4dcdcf2d27b2f5e07840"
+    }
+  ]
+}

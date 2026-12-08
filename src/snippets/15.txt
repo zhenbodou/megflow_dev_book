@@ -1,0 +1,40 @@
+pub struct VDecOpt {
+    pub device: Device,
+    pub target_device: Device,
+    // width, height
+    pub target_size: (usize, usize),
+    pub target_format: PixelFormat,
+    pub block: bool,
+    pub interval: usize,
+    pub keydecode: bool,
+}
+
+#[async_trait::async_trait]
+pub trait VDecSendI {
+    fn stream_info(&self) -> error::Result<StreamInfo>;
+    fn close(&self) -> error::Result<()>;
+    fn is_closed(&self) -> bool;
+    async fn send<'a>(&self, packet: Packet) -> error::Result<()>;
+    async fn wait_vdec_stream_destroy(&self);
+}
+
+#[async_trait::async_trait]
+pub trait VDecRecvI {
+    async fn recv(&self) -> error::Result<Frame>;
+}
+
+pub type VDecSend = Box<dyn VDecSendI + Send + Sync>;
+pub type VDecRecv = Box<dyn VDecRecvI + Send + Sync>;
+
+#[derive(Default)]
+pub struct IDecOpt {
+    pub device: Device,
+    pub target_device: Device,
+    // width, height
+    pub target_size: (usize, usize),
+    pub target_format: PixelFormat,
+}
+
+#[async_trait::async_trait]
+pub trait IDecI {
+    async fn decode(&self, datas: Vec<Box<[u8]>>) -> error::Result<Vec<Frame>>;
