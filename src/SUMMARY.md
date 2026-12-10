@@ -1,3 +1,19 @@
+# 从零实现 MegFlow 框架核心（新增实战篇）
+
+- [实战篇：学习方式与环境](runtime-core/index.md)
+- [01 框架分工与真实源码地图](runtime-core/01-architecture.md)
+- [02 第一条流水线：队列、线程和背压](runtime-core/02-pipeline.md)
+- [03 信封与消息身份](runtime-core/03-envelope.md)
+- [04 异步节点、工厂和注册表](runtime-core/04-node.md)
+- [05 TOML 配置与图校验](runtime-core/05-config.md)
+- [06 异步运行器与第一张图](runtime-core/06-runtime.md)
+- [07 分支合流与共享资源](runtime-core/07-branch-resource.md)
+- [08 增量重排与缺号协议](runtime-core/08-reorder.md)
+- [09 错误、取消和收尾](runtime-core/09-lifecycle.md)
+- [10 自定义节点与注册宏](runtime-core/10-extension.md)
+- [11 契约测试与真实源码对照](runtime-core/11-verification.md)
+- [本次交付记录](runtime-core/delivery.md)
+
 # 一条执行链，从源码走到结果
 
 - [读前约定与同一份工程](index.md)

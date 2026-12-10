@@ -1,0 +1,58 @@
+{
+  "source_root": "/data/code/megflow_stand/megflow",
+  "head": "95f870bfefd48fa31f9cf88320de4cc177985c72",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "1033b3eb013caa7df9a6329f11125b844a03e806eba5b6da16f2dad35162cdf8"
+    },
+    {
+      "path": "flow-rs/Cargo.toml",
+      "sha256": "9bdc7fb0dc2363f5bbc0c677facd518b3091ff1fe8f79b7af8c53a1c4e84048e"
+    },
+    {
+      "path": "flow-rs/src/lib.rs",
+      "sha256": "11111d1e4ea48f6f0180d6ea56d93887052a7c2b972c0ce0b379fb8894fd8c77"
+    },
+    {
+      "path": "flow-rs/src/envelope/envelope.rs",
+      "sha256": "08b6d3d021b8944faef600e70b590ccfcca386ec68426430cbf38da599b375da"
+    },
+    {
+      "path": "flow-rs/src/channel/storage.rs",
+      "sha256": "69be829b8b536110c3bec921c3369c4dadf76750091b186046bc2de55a33b512"
+    },
+    {
+      "path": "flow-rs/src/node/mod.rs",
+      "sha256": "bdc1872d98da38a33fb62af3a392040830745ecb40e169b928b7ee84f4a942f5"
+    },
+    {
+      "path": "flow-rs/src/graph/mod.rs",
+      "sha256": "786a6996d53c53b7779566dd8744910a76ebdd8055946e28889633fc67547788"
+    },
+    {
+      "path": "flow-rs/src/rt/mod.rs",
+      "sha256": "e49b6e5e5950c151f46c21a230b59560b18accf697a4cd0766ca8c30fdd9529a"
+    },
+    {
+      "path": "flow-rs/src/node/bcast.rs",
+      "sha256": "d584108227a04e838a722c3264db631741d5b135843d6a1a5db2e45cae0b3fd9"
+    },
+    {
+      "path": "flow-rs/src/node/reorder.rs",
+      "sha256": "740fca4ff2b897fb85e12a28c8a0754856d152fd96153ebf6de136ad2d8f1132"
+    },
+    {
+      "path": "flow-rs/src/resource/collection.rs",
+      "sha256": "4bfdc25f56a856408efad1d4ea4b6043133af4a35132bd06a87f995563fa7a68"
+    },
+    {
+      "path": "flow-derive/src/actor.rs",
+      "sha256": "10b8bd19572bab99071c6a368362c0d8412b74b0211b2f15c7c6117e78e4ee29"
+    },
+    {
+      "path": "flow-rs/src/loader/python/node.rs",
+      "sha256": "260b9ea3680711f3d38456caa19c0471ea2c624a61e4909949a4096e37fb410a"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+capacity = 2
+entry = "plus"
+exit = "double"
+
+[[nodes]]
+name = "plus"
+ty = "add"
+value = 1
+
+[[nodes]]
+name = "double"
+ty = "multiply"
+value = 2
+
+[[edges]]
+from = "plus"
+to = "double"

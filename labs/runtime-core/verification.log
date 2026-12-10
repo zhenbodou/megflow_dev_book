@@ -1,0 +1,83 @@
++ cargo fmt --manifest-path labs/runtime-core/Cargo.toml -- --check
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
++ cargo test --offline --locked --manifest-path labs/runtime-core/Cargo.toml
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (/tmp/megflow-book-work/labs/runtime-core/target/debug/deps/mini_megflow_runtime-4208cd3143f352a9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contracts.rs (/tmp/megflow-book-work/labs/runtime-core/target/debug/deps/contracts-6ac39f043fd50153)
+
+running 11 tests
+test envelope_preserves_identity_across_type_change ... ok
+test bounded_queue_reports_full_and_drains_after_close ... ok
+test reorder_streams_ready_prefix_and_rejects_gaps_duplicates_and_overflow ... ok
+test overflow_is_a_reported_node_failure ... ok
+test unknown_type_does_not_start_a_partial_graph ... ok
+test explicit_cancel_stops_a_graph_waiting_for_input ... ok
+test failure_cancels_blocked_upstream_and_returns_root_cause ... ok
+test task_panic_is_reported_and_peers_are_joined ... ok
+test rejects_bad_graphs_before_execution ... ok
+test linear_handles_more_messages_than_capacity_and_empty_input ... ok
+test diamond_preserves_both_branches_and_shares_resources ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests mini_megflow_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 01_pipeline
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+seq=0, result=0
+seq=1, result=2
+seq=2, result=4
+seq=3, result=6
+seq=4, result=8
+验证通过：消息完整、顺序正确、元信息保留，所有节点正常退出。
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 02_envelope
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+Envelope { seq: 7, data: "value=6", route: ["source"] }
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 03_node
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+seq=0, result=4
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 04_linear
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+Envelope { seq: 0, data: 2, route: ["plus", "double"] }
+Envelope { seq: 1, data: 4, route: ["plus", "double"] }
+Envelope { seq: 2, data: 6, route: ["plus", "double"] }
+Envelope { seq: 3, data: 8, route: ["plus", "double"] }
+Envelope { seq: 4, data: 10, route: ["plus", "double"] }
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 05_diamond
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+Envelope { seq: 0, data: 2, route: ["fork", "right", "merge"] }
+Envelope { seq: 0, data: 11, route: ["fork", "left", "merge"] }
+Envelope { seq: 1, data: 4, route: ["fork", "right", "merge"] }
+Envelope { seq: 1, data: 12, route: ["fork", "left", "merge"] }
+Envelope { seq: 2, data: 6, route: ["fork", "right", "merge"] }
+Envelope { seq: 2, data: 13, route: ["fork", "left", "merge"] }
+processed=15
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 06_cancel
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+图已取消
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 07_reorder
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+[0, 10, 20, 30]
++ cargo run --offline --locked --quiet --manifest-path labs/runtime-core/Cargo.toml --example 08_plugin
+warning: both `/home/douzhenbo/.cargo/config` and `/home/douzhenbo/.cargo/config.toml` exist. Using `/home/douzhenbo/.cargo/config`
+[4, 9, 16]
++ mdbook build --dest-dir /tmp/megflow-mdbook-check-n8p1e2d2/book
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/tmp/megflow-mdbook-check-n8p1e2d2/book`
+runtime-core: 13 HTML pages, source includes and local file links passed
++ mdbook build
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/data/algorithm_warehouse/megflow-framework-from-scratch-book/book`
+runtime-core: format, contracts, 8 examples and mdBook build passed

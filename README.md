@@ -1,5 +1,17 @@
 # 从MegFlow源码到算法仓输出：一条执行链逐步复写
 
+## 新增：手把手实现 MegFlow 框架核心
+
+从[核心实战篇](src/runtime-core/index.md)开始：11章详细讲解，8个可运行示例，同一份完整Rust参考工程。覆盖线程流水线、消息信封、异步节点、TOML建图、DAG校验、分支合流、共享资源、流式重排、错误取消和注册扩展。代码直接嵌入mdBook，含练习与答案，并标明与真实MegFlow的差异。
+
+```bash
+python3 scripts/verify_runtime_core.py
+mdbook serve --hostname 127.0.0.1 --port 3000
+```
+
+配套实现位于 `labs/runtime-core`，本篇可独立学习。原有40章继续保留完整算法服务主线。
+
+
 本版已按你的顺序重写为40章，只有一条主线、同一份逐章补全的Rust工程。原版资料归档在reference/previous-edition，不再拼在正文后面。
 
 从[读前约定](src/index.md)进入[第1章MegFlow Actor](src/chain/01.md)，按[目录](src/SUMMARY.md)一路读下去：

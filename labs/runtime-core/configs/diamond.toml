@@ -1,0 +1,35 @@
+capacity = 1
+entry = "fork"
+exit = "merge"
+
+[[nodes]]
+name = "fork"
+ty = "identity"
+
+[[nodes]]
+name = "left"
+ty = "add"
+value = 10
+delay_ms = 5
+
+[[nodes]]
+name = "right"
+ty = "multiply"
+value = 2
+
+[[nodes]]
+name = "merge"
+ty = "identity"
+
+[[edges]]
+from = "fork"
+to = "left"
+[[edges]]
+from = "fork"
+to = "right"
+[[edges]]
+from = "left"
+to = "merge"
+[[edges]]
+from = "right"
+to = "merge"
